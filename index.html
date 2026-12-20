@@ -1,0 +1,2908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Shot | جرعة إنجليزي يومية</title>
+  <!-- SEO & Social Sharing Metadata for Google, Telegram & WhatsApp -->
+  <meta name="description" content="English Shot - جرعة إنجليزي يومية مركّزة، مصطلحات الهندسة والطب، اختبارات صوتية ونصية، وكروت مراجعة تفاعلية." />
+  <meta property="og:title" content="English Shot | جرعة إنجليزي يومية" />
+  <meta property="og:description" content="تعلّم الإنجليزية يومياً في دقيقة واحدة مع مصطلحات الهندسة والطب واختبارات تفاعلية وكروت مراجعة ذكية." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#050505" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ================= DESIGN TOKENS & BASE ================= */
+    :root {
+      --bg-obsidian: #050505;
+      --bg-elevated: #0b0b0e;
+      --gold-1: #fde047;
+      --gold-2: #fbbf24;
+      --gold-3: #d97706;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f4f4f5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 24%, rgba(56, 189, 248, 0.07), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.06), transparent 38%);
+      background-attachment: fixed;
+    }
+
+    .en-text {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ================= GLASSMORPHISM SURFACES ================= */
+    .glass-nav {
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 10px 36px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(251, 191, 36, 0.28);
+      box-shadow:
+        0 14px 42px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(251, 191, 36, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-chip {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .glass-chip:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    /* ================= GOLD ACCENTS & BUTTONS ================= */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #050505;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.32);
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* ================= 3D FLASHCARD ================= */
+    .perspective {
+      perspective: 1200px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-panel {
+      animation: tabFadeIn 0.32s ease;
+    }
+
+    @keyframes soundPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); }
+      50% { box-shadow: 0 0 0 18px rgba(251, 191, 36, 0); }
+    }
+
+    .pulse-ring {
+      animation: soundPulse 2s infinite;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .toast-enter {
+      animation: toastIn 0.28s ease;
+    }
+
+    @keyframes xpPop {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.85); }
+      20% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+      80% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -34px) scale(0.95); }
+    }
+
+    .xp-pop {
+      animation: xpPop 1.45s ease forwards;
+    }
+
+    /* Scrollbar styling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.32);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-24 -right-20 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-amber-500/10 blur-[120px]"></div>
+    <div class="absolute top-1/3 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-sky-500/10 blur-[130px]"></div>
+    <div class="absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-emerald-500/8 blur-[120px]"></div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-400/20 via-zinc-900 to-black border border-amber-400/45 flex items-center justify-center shadow-lg shrink-0">
+          <!-- Custom SVG Logo Mark -->
+          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 6C13.5 6 6 12.8 6 21.8C6 26.6 8.3 30.8 12 33.7L10 42L18.4 37.5C20.2 37.8 22.1 38 24 38C34.5 38 42 31.2 42 22.2C42 13.2 34.5 6 24 6Z" stroke="url(#goldGradLogo)" stroke-width="3" fill="rgba(251,191,36,0.08)"/>
+            <text x="13" y="27" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">EN</text>
+            <path d="M35.5 9L29 20H34L31.5 29L39 17.5H34L35.5 9Z" fill="url(#goldGradLogo)" stroke="#050505" stroke-width="0.6"/>
+            <defs>
+              <linearGradient id="goldGradLogo" x1="8" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FEF08A"/>
+                <stop offset="0.5" stop-color="#FBBF24"/>
+                <stop offset="1" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="en-text font-display font-extrabold text-base sm:text-xl leading-tight tracking-wide text-white text-right truncate">
+            ENGLISH <span class="gold-gradient-text">SHOT</span>
+          </h1>
+          <p class="text-[11px] text-zinc-400 font-semibold leading-none mt-0.5 truncate">جرعة إنجليزي يومية</p>
+        </div>
+      </div>
+
+      <!-- XP, Daily Streak & Account Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="openXpModalBtn" type="button" title="نقاطك ولوحة الشرف"
+          class="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/35 text-amber-300 text-xs font-bold backdrop-blur-md transition">
+          <span class="text-sm leading-none">⚡</span>
+          <span id="headerXpCount" class="en-text">0</span>
+          <span class="hidden md:inline text-[11px] text-amber-200/80">XP</span>
+        </button>
+
+        <div id="streakBadge" title="عدد الأيام المتتالية لتعلمك"
+          class="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 text-xs font-bold backdrop-blur-md">
+          <span class="text-sm leading-none">🔥</span>
+          <span id="streakCount" class="en-text">1</span>
+          <span class="hidden sm:inline text-amber-200/90 text-[11px]">يوم</span>
+        </div>
+
+        <button id="openAuthBtn" type="button"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs font-bold transition">
+          <img id="authBtnAvatar" src="" alt="" onerror="this.classList.add('hidden'); document.getElementById('authBtnIcon').classList.remove('hidden');" class="hidden w-5 h-5 rounded-full object-cover border border-amber-400/50 shrink-0" />
+          <svg id="authBtnIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+          <span id="authBtnText" class="max-w-[72px] sm:max-w-none truncate">دخول</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 pb-3 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 min-w-max">
+        <button data-tab="shots" type="button"
+          class="nav-tab px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold btn-gold flex items-center gap-1.5">
+          <span>⚡</span><span>الجرعة اليومية</span>
+        </button>
+        <button data-tab="engineering" type="button"
+          class="nav-tab px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold glass-chip text-zinc-300 flex items-center gap-1.5">
+          <span>⚙️</span><span>مصطلحات الهندسة</span>
+        </button>
+        <button data-tab="medical" type="button"
+          class="nav-tab px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold glass-chip text-zinc-300 flex items-center gap-1.5">
+          <span>🩺</span><span>مصطلحات طبية</span>
+        </button>
+        <button data-tab="quiz" type="button"
+          class="nav-tab px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold glass-chip text-zinc-300 flex items-center gap-1.5">
+          <span>🎯</span><span>اختبر نفسك</span>
+        </button>
+        <button data-tab="flashcards" type="button"
+          class="nav-tab px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold glass-chip text-zinc-300 flex items-center gap-1.5">
+          <span>🃏</span><span>كروت المراجعة</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+    <!-- ========== TAB 1: DAILY SHOTS ========== -->
+    <section id="tab-shots" class="tab-panel space-y-6">
+      <!-- Featured Word of the Day Banner -->
+      <div id="wordOfTheDayBanner" class="glass-card rounded-3xl p-5 sm:p-6 relative overflow-hidden border border-amber-400/35">
+        <div class="pointer-events-none absolute -top-16 -left-16 w-48 h-48 rounded-full bg-amber-400/12 blur-3xl"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-l from-amber-400/25 to-yellow-300/10 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+                <span>⭐</span> كلمة اليوم
+              </span>
+              <span id="wotdDate" class="text-[11px] text-zinc-400 font-semibold"></span>
+              <span id="wotdCategory" class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[11px] font-semibold"></span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 id="wotdWord" class="en-text text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-right"></h3>
+              <span id="wotdPhonetic" class="en-text text-xs sm:text-sm text-amber-300/90 font-medium"></span>
+            </div>
+            <p id="wotdMeaning" class="text-sm sm:text-base font-bold gold-gradient-text"></p>
+            <div class="p-3 rounded-2xl bg-black/50 border border-white/10 space-y-1">
+              <p id="wotdExampleEn" class="en-text text-xs sm:text-sm font-semibold text-white/95 border-r-2 border-amber-400 pr-2.5 text-left"></p>
+              <p id="wotdExampleAr" class="text-xs text-zinc-400"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-row md:flex-col gap-2 shrink-0">
+            <button id="wotdSpeakBtn" type="button"
+              class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl btn-gold text-xs sm:text-sm font-bold">
+              <span>🔊</span><span>اسمع النطق</span>
+            </button>
+            <button id="wotdCopyBtn" type="button"
+              class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-chip text-amber-200 text-xs font-bold">
+              <span>📋</span><span>نسخ لتليجرام</span>
+            </button>
+            <button id="wotdWaBtn" type="button"
+              class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-chip text-emerald-300 text-xs font-bold">
+              <span>📲</span><span>واتساب</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intro Hero Mini-Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-amber-400/20">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold mb-2">
+            <span>🎯</span> كبسولات مركّزة في دقيقة
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">أهلاً بيك في جرعتك اليومية!</h2>
+          <p class="text-sm text-zinc-300 mt-1">اضغط على علامة السماعة لسماع النطق الصحيح، انسخ البوست جاهز لتليجرام، أو احفظ الدروس في المفضلة.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="px-4 py-2.5 rounded-2xl bg-black/50 border border-white/10 text-center min-w-[82px]">
+            <div id="totalLessonsCount" class="text-lg font-extrabold gold-gradient-text en-text">8</div>
+            <div class="text-[11px] text-zinc-400 font-semibold">درس متاح</div>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-black/50 border border-white/10 text-center min-w-[82px]">
+            <div id="savedLessonsCount" class="text-lg font-extrabold text-amber-300 en-text">0</div>
+            <div class="text-[11px] text-zinc-400 font-semibold">في المفضلة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Admin Quick Button -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-zinc-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+            </svg>
+            <input id="searchInput" type="text" placeholder="ابحث عن كلمة أو درس (مثل: See, Piece of cake, Wednesday)..."
+              class="w-full pr-11 pl-4 py-3 rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 focus:border-amber-400/60 focus:outline-none focus:ring-2 focus:ring-amber-400/20 text-sm text-white placeholder-zinc-400 transition" />
+          </div>
+
+          <!-- Admin-only button is hidden by default and unlocked via the lock icon in footer -->
+          <button id="openAddLessonBtn" type="button" class="hidden shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl btn-gold text-xs sm:text-sm font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>لوحة الإضافة (أدمن)</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Lessons Grid -->
+      <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="lessonsEmpty" class="hidden glass-card rounded-3xl p-10 text-center space-y-2">
+        <div class="text-4xl">🔍</div>
+        <h3 class="text-lg font-bold text-white">مفيش دروس مطابقة لبحثك</h3>
+        <p class="text-sm text-zinc-400">جرب تبحث بكلمة تانية أو اختار تصنيف "الكل".</p>
+      </div>
+    </section>
+
+    <!-- ========== TAB 2: ENGINEERING TERMS ========== -->
+    <section id="tab-engineering" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-sky-400/25">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-400/15 text-sky-300 text-xs font-bold mb-2">
+            <span>⚙️</span> خاص بطلاب الهندسة والتقنية
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">أهم المصطلحات الهندسية</h2>
+          <p class="text-sm text-zinc-300 mt-1">ميكانيكا، فيزياء، رياضة، كيمياء ومواد، وبرمجة — مع النطق الصحيح ومثال عملي لكل مصطلح.</p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-black/50 border border-white/10 text-center min-w-[92px] shrink-0">
+          <div id="engTotalCount" class="text-lg font-extrabold text-sky-300 en-text">15</div>
+          <div class="text-[11px] text-zinc-400 font-semibold">مصطلح هندسي</div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="relative">
+          <svg class="w-5 h-5 text-zinc-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="engSearchInput" type="text" placeholder="ابحث عن مصطلح هندسي (مثل: Torque, Algorithm, Equilibrium)..."
+            class="w-full pr-11 pl-4 py-3 rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 focus:border-sky-400/60 focus:outline-none focus:ring-2 focus:ring-sky-400/20 text-sm text-white placeholder-zinc-400 transition" />
+        </div>
+        <div id="engCategoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="engTermsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+      <div id="engEmpty" class="hidden glass-card rounded-3xl p-10 text-center space-y-2">
+        <div class="text-4xl">⚙️</div>
+        <h3 class="text-lg font-bold text-white">مفيش مصطلحات هندسية مطابقة</h3>
+        <p class="text-sm text-zinc-400">جرب تبحث بكلمة تانية أو اختار تصنيف "الكل".</p>
+      </div>
+    </section>
+
+    <!-- ========== TAB 3: MEDICAL TERMS ========== -->
+    <section id="tab-medical" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-emerald-400/25">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-bold mb-2">
+            <span>🩺</span> خاص بطلاب الطب والصيدلة والتمريض
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">أهم المصطلحات الطبية</h2>
+          <p class="text-sm text-zinc-300 mt-1">تشريح، أمراض شائعة، أعراض وتشخيص، وصيدلة — مع النطق وأمثلة سريعة للاستيعاب.</p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-black/50 border border-white/10 text-center min-w-[92px] shrink-0">
+          <div id="medTotalCount" class="text-lg font-extrabold text-emerald-300 en-text">15</div>
+          <div class="text-[11px] text-zinc-400 font-semibold">مصطلح طبي</div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="relative">
+          <svg class="w-5 h-5 text-zinc-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="medSearchInput" type="text" placeholder="ابحث عن مصطلح طبي (مثل: Diagnosis, Antibiotic, Fracture)..."
+            class="w-full pr-11 pl-4 py-3 rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 focus:border-emerald-400/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-sm text-white placeholder-zinc-400 transition" />
+        </div>
+        <div id="medCategoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="medTermsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+      <div id="medEmpty" class="hidden glass-card rounded-3xl p-10 text-center space-y-2">
+        <div class="text-4xl">🩺</div>
+        <h3 class="text-lg font-bold text-white">مفيش مصطلحات طبية مطابقة</h3>
+        <p class="text-sm text-zinc-400">جرب تبحث بكلمة تانية أو اختار تصنيف "الكل".</p>
+      </div>
+    </section>
+
+    <!-- ========== TAB 4: QUICK QUIZ & LISTENING CHALLENGE ========== -->
+    <section id="tab-quiz" class="tab-panel hidden max-w-2xl mx-auto space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7">
+        <!-- Quiz Mode Switcher -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-black/50 border border-white/10 mb-5">
+          <button id="quizModeTextBtn" type="button"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold btn-gold transition">
+            📝 اختبار نصي (+10 XP)
+          </button>
+          <button id="quizModeListenBtn" type="button"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition">
+            🎧 تحدي الصوت (+15 XP)
+          </button>
+        </div>
+
+        <!-- Quiz Header & Progress -->
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white flex flex-wrap items-center gap-2">
+              <span id="quizModeTitle">اختبر نفسك</span>
+              <span id="quizModeBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 font-semibold">Poll Mode</span>
+            </h2>
+            <p id="quizModeSubtitle" class="text-xs text-zinc-400 mt-0.5">اختار الإجابة الصحيحة وشوف الشرح فوراً (+10 XP للإجابة الصح)</p>
+          </div>
+          <div class="text-left shrink-0">
+            <div class="text-xs text-zinc-400 font-semibold">النتيجة</div>
+            <div id="quizScoreText" class="en-text text-lg font-extrabold gold-gradient-text">0 / 0</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden mb-6 border border-white/5">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-l from-amber-400 to-yellow-300 rounded-full transition-all duration-500" style="width: 12.5%"></div>
+        </div>
+
+        <!-- Quiz Active Question Container -->
+        <div id="quizQuestionBox" class="space-y-5">
+          <div class="flex items-center justify-between text-xs text-amber-300 font-bold">
+            <span id="quizCounter">سؤال 1 من 8</span>
+            <span id="quizTag" class="px-2.5 py-0.5 rounded-full bg-black/50 border border-white/10 text-zinc-300">فروق متشابهة</span>
+          </div>
+
+          <!-- Standard Text Prompt -->
+          <div id="textPromptCard" class="p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10">
+            <p id="quizPromptAr" class="text-sm text-zinc-300 mb-2 font-semibold">اختر الإجابة الصحيحة:</p>
+            <p id="quizPromptEn" class="en-text text-lg sm:text-xl font-bold text-white leading-relaxed text-left"></p>
+          </div>
+
+          <!-- Listening Audio Prompt -->
+          <div id="listeningPromptCard" class="hidden p-6 rounded-2xl bg-black/50 border border-amber-400/30 text-center space-y-4">
+            <p class="text-sm text-zinc-300 font-semibold">اسمع الجملة كويس واختار النص المطابق للي سمعته:</p>
+            <div class="flex items-center justify-center gap-3">
+              <button id="listenPlayBtn" type="button"
+                class="w-16 h-16 rounded-full btn-gold flex items-center justify-center text-2xl pulse-ring">
+                🔊
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button id="listenNormalBtn" type="button" class="px-3.5 py-1.5 rounded-full glass-chip text-xs font-bold text-amber-200">
+                تشغيل طبيعي (1x)
+              </button>
+              <button id="listenSlowBtn" type="button" class="px-3.5 py-1.5 rounded-full glass-chip text-xs font-bold text-sky-300">
+                🐢 نطق بطيء (0.68x)
+              </button>
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div id="quizOptions" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Instant Explanation -->
+          <div id="quizExplanationBox" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
+            <div class="font-bold mb-1 flex items-center gap-2" id="quizFeedbackTitle"></div>
+            <p id="quizExplanationText" class="text-zinc-200"></p>
+          </div>
+
+          <!-- Next Button -->
+          <button id="quizNextBtn" type="button" class="hidden w-full py-3.5 rounded-2xl font-bold text-sm btn-gold">
+            السؤال التالي ←
+          </button>
+        </div>
+
+        <!-- Quiz Finished Screen -->
+        <div id="quizResultBox" class="hidden text-center py-6 space-y-5">
+          <div id="quizResultEmoji" class="text-6xl">🏆</div>
+          <div>
+            <h3 id="quizResultTitle" class="text-2xl font-extrabold text-white">ممتاز جداً!</h3>
+            <p id="quizResultSubtitle" class="text-sm text-zinc-300 mt-1">أنهيت الاختبار بنجاح</p>
+          </div>
+          <div class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-black/50 border border-amber-400/30">
+            <span class="text-zinc-300 text-sm font-semibold">درجتك النهائية:</span>
+            <span id="quizFinalScore" class="en-text text-2xl font-extrabold gold-gradient-text">8 / 8</span>
+          </div>
+          <div>
+            <button id="quizRestartBtn" type="button" class="px-8 py-3 rounded-2xl font-bold text-sm btn-gold">
+              إعادة الاختبار 🔄
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 5: 3D FLASHCARDS ========== -->
+    <section id="tab-flashcards" class="tab-panel hidden max-w-xl mx-auto space-y-5">
+      <div class="text-center space-y-1">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">كروت المراجعة الذكية</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">اضغط على الكارت عشان تقلبه وتشوف المعنى (+5 XP لكل كارت جديد تراجعه)</p>
+      </div>
+
+      <!-- Flashcard Category Filter -->
+      <div id="fcFilterBar" class="flex items-center justify-center gap-2 flex-wrap">
+        <button data-fc="الكل" type="button" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold btn-gold">الكل</button>
+        <button data-fc="يومي" type="button" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold glass-chip text-zinc-300">يومي</button>
+        <button data-fc="هندسة" type="button" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold glass-chip text-zinc-300">هندسة</button>
+        <button data-fc="طبي" type="button" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold glass-chip text-zinc-300">طبي</button>
+      </div>
+
+      <!-- Card Counter -->
+      <div class="flex items-center justify-between text-xs font-bold text-zinc-400 px-1">
+        <span id="fcCounter">كارت 1 من 12</span>
+        <span id="fcCategoryBadge" class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300">مصطلح يومي</span>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div id="flashcardContainer" class="perspective cursor-pointer select-none">
+        <div id="flashcard" class="flashcard-inner">
+          <!-- Front Face -->
+          <div class="flashcard-face glass-card rounded-3xl p-6 sm:p-8 border-amber-400/30 text-center">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-zinc-400">اضغط للقلب ↻</span>
+              <button id="fcSpeakBtn" type="button" title="سمّع النطق"
+                class="p-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 transition">
+                🔊
+              </button>
+            </div>
+            <div class="my-6 space-y-2">
+              <h3 id="fcWord" class="en-text text-3xl sm:text-4xl font-extrabold text-white tracking-tight"></h3>
+              <p id="fcPhonetic" class="en-text text-sm text-amber-300/90 font-medium"></p>
+            </div>
+            <div class="text-xs text-zinc-400 font-semibold">فكّر في معناها قبل ما تقلب الكارت 💡</div>
+          </div>
+
+          <!-- Back Face -->
+          <div class="flashcard-face flashcard-back glass-card rounded-3xl p-6 sm:p-8 border-emerald-400/35 text-center bg-gradient-to-br from-emerald-500/10 to-black/60">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-emerald-300">الإجابة والمعنى ✓</span>
+              <span class="text-[11px] font-bold text-zinc-400">اضغط للعودة ↺</span>
+            </div>
+            <div class="my-4 space-y-3">
+              <h4 id="fcMeaning" class="text-2xl font-extrabold gold-gradient-text"></h4>
+              <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-1">
+                <p id="fcExampleEn" class="en-text text-sm font-semibold text-white text-left"></p>
+                <p id="fcExampleAr" class="text-xs text-zinc-400"></p>
+              </div>
+            </div>
+            <div class="text-xs text-zinc-400 font-semibold">اسحب لليمين أو اليسار للتنقل بين الكروت</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Controls -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button id="fcPrevBtn" type="button" class="py-3 px-3 rounded-2xl glass-chip text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-1">
+          <span>→</span><span>السابق</span>
+        </button>
+        <button id="fcShuffleBtn" type="button" class="py-3 px-3 rounded-2xl glass-chip text-xs sm:text-sm font-bold text-amber-300 flex items-center justify-center gap-1">
+          <span>🔀</span><span>عشوائي</span>
+        </button>
+        <button id="fcNextBtn" type="button" class="py-3 px-3 rounded-2xl btn-gold text-xs sm:text-sm font-bold flex items-center justify-center gap-1">
+          <span>التالي</span><span>←</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-6xl mx-auto px-4 pt-4 pb-10 mt-8 border-t border-white/10">
+    <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-right">
+        <h4 class="en-text font-extrabold text-white text-base">ENGLISH <span class="gold-gradient-text">SHOT</span></h4>
+        <p class="text-xs text-zinc-400 mt-0.5">تابعنا على تليجرام عشان توصلك الجرعات اليومية الجديدة كل يوم!</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a id="footerTelegramLink" href="https://t.me/EnglishShot_EG" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl btn-gold text-xs sm:text-sm font-bold">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          <span id="footerTelegramText" class="en-text">@EnglishShot_EG</span>
+        </a>
+        <!-- Subtle Admin-only lock button -->
+        <button id="adminLockBtn" type="button" title="لوحة الإدارة (خاص بالمشرف)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-zinc-500 hover:text-amber-300 text-xs font-semibold transition">
+          <span>🔒</span>
+          <span>إدارة</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST & XP FLOAT ==================== -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-zinc-900/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl toast-enter whitespace-nowrap max-w-[92vw] truncate"></div>
+  <div id="xpFloatBadge" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-gradient-to-l from-amber-400 to-yellow-300 text-black text-xs sm:text-sm font-extrabold shadow-xl xp-pop pointer-events-none"></div>
+
+  <!-- ==================== AUTH / ACCOUNT MODAL ==================== -->
+  <div id="authModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl p-6 w-full max-w-sm border-amber-400/30 space-y-5 relative">
+      <button id="closeAuthModal" type="button" class="absolute top-4 left-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-2xl">👤</div>
+        <h3 class="text-xl font-extrabold text-white">حسابك في English Shot</h3>
+        <p class="text-xs text-zinc-400">سجّل دخول بحساب Google عشان نقاطك ومفضلتك تتحفظ على أي جهاز، أو ادخل كزائر باسمك.</p>
+      </div>
+
+      <!-- Signed-out view: Google Sign-In + Guest Name Form -->
+      <div id="authSignedOutView" class="space-y-4">
+        <button id="googleSignInBtn" type="button"
+          class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-zinc-100 active:scale-[0.99] text-zinc-900 text-sm font-bold flex items-center justify-center gap-2.5 shadow-lg transition">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+          </svg>
+          <span>المتابعة باستخدام Google</span>
+        </button>
+
+        <div class="flex items-center gap-2 text-[11px] text-zinc-500 font-semibold">
+          <div class="flex-1 h-px bg-white/10"></div>
+          <span>أو ادخل كزائر بالاسم</span>
+          <div class="flex-1 h-px bg-white/10"></div>
+        </div>
+
+        <form id="authForm" class="space-y-3">
+          <div>
+            <label for="authNameInput" class="block text-xs font-bold text-zinc-300 mb-1.5">الاسم أو اللقب</label>
+            <input id="authNameInput" type="text" required maxlength="32" placeholder="اكتب اسمك هنا..."
+              class="w-full px-4 py-3 rounded-2xl bg-black/60 border border-white/15 focus:border-amber-400/60 focus:outline-none focus:ring-2 focus:ring-amber-400/20 text-sm text-white placeholder-zinc-500" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl btn-gold text-sm font-bold">
+            حفظ الحساب والدخول ✓
+          </button>
+        </form>
+      </div>
+
+      <!-- Signed-in view -->
+      <div id="authProfileView" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-black/50 border border-amber-400/25 text-center space-y-2">
+          <div class="w-14 h-14 mx-auto rounded-full overflow-hidden bg-amber-400/15 border-2 border-amber-400/45 flex items-center justify-center">
+            <img id="profileAvatar" src="" alt="" onerror="this.classList.add('hidden'); document.getElementById('profileAvatarFallback').classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+            <span id="profileAvatarFallback" class="text-2xl">👤</span>
+          </div>
+          <div class="space-y-0.5">
+            <div class="text-xs text-zinc-400">أهلاً بيك يا</div>
+            <div id="profileDisplayName" class="text-lg font-extrabold gold-gradient-text"></div>
+            <div id="profileEmail" class="hidden en-text text-[11px] text-zinc-400 truncate"></div>
+            <div id="profileAdminBadge" class="hidden inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/45 text-amber-300 text-[10px] font-bold">
+              <span>👑</span><span>مشرف الموقع</span>
+            </div>
+          </div>
+          <div id="profileUserId" class="en-text text-[10px] text-zinc-500 break-all pt-1"></div>
+        </div>
+
+        <!-- Allow guest users to upgrade to Google Sign-In -->
+        <button id="guestToGoogleBtn" type="button"
+          class="hidden w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-bold flex items-center justify-center gap-2 shadow transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+          </svg>
+          <span>ربط بحساب Google</span>
+        </button>
+
+        <button id="logoutBtn" type="button" class="w-full py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-300 text-xs font-bold transition">
+          تسجيل الخروج / تغيير الحساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== XP & LEADERBOARD MODAL ==================== -->
+  <div id="xpModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl p-6 w-full max-w-md border-amber-400/30 space-y-5 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeXpModal" type="button" class="absolute top-4 left-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-2xl">🏆</div>
+        <h3 class="text-xl font-extrabold text-white">مستواك ولوحة الشرف</h3>
+        <p class="text-xs text-zinc-400">كل ما تتعلم وتراجع أكتر، نقاطك ومستواك بيعلى!</p>
+      </div>
+
+      <!-- Current Level Card -->
+      <div class="p-4 rounded-2xl bg-black/50 border border-amber-400/25 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-zinc-400 font-semibold">مستواك الحالي</div>
+            <div id="modalLevelTitle" class="text-lg font-extrabold gold-gradient-text">مبتدئ 🌱</div>
+          </div>
+          <div class="text-left">
+            <div class="text-[11px] text-zinc-400 font-semibold">مجموع النقاط</div>
+            <div id="modalXpTotal" class="en-text text-xl font-extrabold text-white">0 XP</div>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden border border-white/10">
+            <div id="modalXpProgressBar" class="h-full bg-gradient-to-l from-amber-400 to-yellow-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div id="modalNextLevelHint" class="text-[11px] text-zinc-400 text-left en-text">0 / 100 XP → متوسط</div>
+        </div>
+      </div>
+
+      <!-- How to earn XP -->
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+          <span class="text-zinc-300">إجابة كويز صح</span>
+          <span class="en-text font-bold text-amber-300">+10 XP</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+          <span class="text-zinc-300">تحدي الصوت</span>
+          <span class="en-text font-bold text-amber-300">+15 XP</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+          <span class="text-zinc-300">مراجعة كارت</span>
+          <span class="en-text font-bold text-amber-300">+5 XP</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+          <span class="text-zinc-300">نطق كلمة اليوم</span>
+          <span class="en-text font-bold text-amber-300">+5 XP</span>
+        </div>
+      </div>
+
+      <!-- Leaderboard List -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-extrabold text-white">أفضل المتعلمين 🔥</h4>
+          <span class="text-[11px] text-zinc-400">مباشر</span>
+        </div>
+        <div id="leaderboardList" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/5 text-center text-xs text-zinc-400">
+            سجّل اسمك من زر الحساب واجمع نقاط عشان تظهر في لوحة الشرف!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MULTI-SECTION ADMIN ADD MODAL ==================== -->
+  <div id="addLessonModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl p-6 w-full max-w-lg border-amber-400/30 space-y-4 relative max-h-[92vh] overflow-y-auto">
+      <button id="closeAddLessonModal" type="button" class="absolute top-4 left-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div>
+        <h3 class="text-xl font-extrabold text-white flex items-center gap-2">
+          <span>🔒</span> لوحة الإدارة (خاص بالمشرف)
+        </h3>
+        <p class="text-xs text-zinc-400 mt-0.5">إضافة وتحديث المحتوى مقفولة على حساب Google الخاص بالمشرف والرمز السري فقط.</p>
+      </div>
+
+      <!-- Locked guard notice for non-admin visitors -->
+      <div id="adminGuardBox" class="hidden p-5 rounded-2xl bg-black/55 border border-amber-400/30 text-center space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-2xl">🛡️</div>
+        <div class="space-y-1">
+          <h4 class="text-sm font-extrabold text-white">صلاحية إضافة الكلمات مقفولة</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            النشر متاح فقط لصاحب الموقع عبر تسجيل الدخول بحساب Google المعتمد.
+          </p>
+          <p id="adminWrongEmailMsg" class="hidden text-[11px] font-bold text-rose-300 pt-1">
+            الحساب الحالي غير مصرح له بإضافة محتوى!
+          </p>
+        </div>
+        <button id="adminGoogleSignInBtn" type="button"
+          class="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+          </svg>
+          <span>تسجيل الدخول كمشرف عبر Google</span>
+        </button>
+      </div>
+
+      <!-- Verified admin indicator -->
+      <div id="adminVerifiedBox" class="hidden px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-emerald-300">✅ تم التحقق من حساب المشرف</span>
+        <span id="adminEmailHint" class="en-text text-[11px] text-emerald-200/80 truncate"></span>
+      </div>
+
+      <form id="addLessonForm" class="hidden space-y-3" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="adminPinInput" class="block text-xs font-bold text-amber-300 mb-1">رمز المشرف السري (PIN)</label>
+            <input id="adminPinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري..."
+              class="en-text w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-amber-400/35 focus:border-amber-400 text-sm text-white text-left placeholder:text-zinc-500 placeholder:text-right" />
+          </div>
+          <div>
+            <label for="adminContentType" class="block text-xs font-bold text-zinc-300 mb-1">نوع المحتوى</label>
+            <select id="adminContentType" class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white">
+              <option value="daily">⚡ جرعة يومية</option>
+              <option value="engineering">⚙️ مصطلح هندسي</option>
+              <option value="medical">🩺 مصطلح طبي</option>
+              <option value="quiz">🎯 سؤال كويز</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Fields for Daily Lesson -->
+        <div id="adminFieldsDaily" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="newLessonCategory" class="block text-xs font-bold text-zinc-300 mb-1">التصنيف</label>
+              <select id="newLessonCategory" class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white">
+                <option value="فروق متشابهة">فروق متشابهة</option>
+                <option value="مصطلح يومي">مصطلح يومي</option>
+                <option value="خطأ نطق">خطأ نطق</option>
+                <option value="بدائل Very">بدائل Very</option>
+              </select>
+            </div>
+            <div>
+              <label for="newLessonTitleEn" class="block text-xs font-bold text-zinc-300 mb-1">العنوان بالإنجليزي</label>
+              <input id="newLessonTitleEn" type="text" placeholder="e.g. Call it a day"
+                class="en-text w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white text-left" />
+            </div>
+          </div>
+          <div>
+            <label for="newLessonTitleAr" class="block text-xs font-bold text-zinc-300 mb-1">العنوان بالعربي</label>
+            <input id="newLessonTitleAr" type="text" placeholder="مثال: كفاية شغل النهاردة"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white" />
+          </div>
+          <div>
+            <label for="newLessonSummary" class="block text-xs font-bold text-zinc-300 mb-1">الشرح المختصر</label>
+            <textarea id="newLessonSummary" rows="2" placeholder="اشرح المعنى أو الاستخدام ببساطة..."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white"></textarea>
+          </div>
+          <div>
+            <label for="newLessonExampleEn" class="block text-xs font-bold text-zinc-300 mb-1">مثال بالإنجليزي</label>
+            <input id="newLessonExampleEn" type="text" placeholder="Let's call it a day and go home."
+              class="en-text w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white text-left" />
+          </div>
+        </div>
+
+        <!-- Fields for Engineering / Medical Term -->
+        <div id="adminFieldsTerm" class="hidden space-y-3">
+          <div>
+            <label for="newTermCategory" class="block text-xs font-bold text-zinc-300 mb-1">التخصص الفرعي</label>
+            <select id="newTermCategory" class="en-text w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white text-left"></select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="newTermEn" class="block text-xs font-bold text-zinc-300 mb-1">المصطلح بالإنجليزي</label>
+              <input id="newTermEn" type="text" placeholder="e.g. Momentum"
+                class="en-text w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white text-left" />
+            </div>
+            <div>
+              <label for="newTermAr" class="block text-xs font-bold text-zinc-300 mb-1">المعنى بالعربي</label>
+              <input id="newTermAr" type="text" placeholder="مثال: كمية التحرك"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white" />
+            </div>
+          </div>
+          <div>
+            <label for="newTermExplanation" class="block text-xs font-bold text-zinc-300 mb-1">الشرح المختصر</label>
+            <textarea id="newTermExplanation" rows="2" placeholder="عرّف المصطلح ببساطة..."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white"></textarea>
+          </div>
+          <div>
+            <label for="newTermExampleEn" class="block text-xs font-bold text-zinc-300 mb-1">مثال بالإنجليزي</label>
+            <input id="newTermExampleEn" type="text" placeholder="A heavy truck has large momentum."
+              class="en-text w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white text-left" />
+          </div>
+          <div>
+            <label for="newTermExampleAr" class="block text-xs font-bold text-zinc-300 mb-1">ترجمة المثال بالعربي</label>
+            <input id="newTermExampleAr" type="text" placeholder="الشاحنة الثقيلة لها كمية تحرك كبيرة."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white" />
+          </div>
+        </div>
+
+        <!-- Fields for Quiz Question -->
+        <div id="adminFieldsQuiz" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="newQuizTag" class="block text-xs font-bold text-zinc-300 mb-1">تصنيف السؤال</label>
+              <select id="newQuizTag" class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white">
+                <option value="فروق متشابهة">فروق متشابهة</option>
+                <option value="مصطلح يومي">مصطلح يومي</option>
+                <option value="خطأ نطق">خطأ نطق</option>
+                <option value="بدائل Very">بدائل Very</option>
+                <option value="مصطلحات الهندسة">مصطلحات الهندسة</option>
+                <option value="مصطلحات طبية">مصطلحات طبية</option>
+              </select>
+            </div>
+            <div>
+              <label for="newQuizCorrect" class="block text-xs font-bold text-zinc-300 mb-1">رقم الإجابة الصحيحة</label>
+              <select id="newQuizCorrect" class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white">
+                <option value="0">الاختيار الأول (1)</option>
+                <option value="1">الاختيار الثاني (2)</option>
+                <option value="2">الاختيار الثالث (3)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="newQuizPromptEn" class="block text-xs font-bold text-zinc-300 mb-1">نص السؤال بالإنجليزي</label>
+            <input id="newQuizPromptEn" type="text" placeholder="e.g. He _______ his homework yesterday."
+              class="en-text w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white text-left" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="newQuizOpt0" class="block text-xs font-bold text-zinc-300 mb-1">اختيار 1</label>
+              <input id="newQuizOpt0" type="text" placeholder="Option 1"
+                class="en-text w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-sm text-white text-left" />
+            </div>
+            <div>
+              <label for="newQuizOpt1" class="block text-xs font-bold text-zinc-300 mb-1">اختيار 2</label>
+              <input id="newQuizOpt1" type="text" placeholder="Option 2"
+                class="en-text w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-sm text-white text-left" />
+            </div>
+            <div>
+              <label for="newQuizOpt2" class="block text-xs font-bold text-zinc-300 mb-1">اختيار 3</label>
+              <input id="newQuizOpt2" type="text" placeholder="Option 3"
+                class="en-text w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-sm text-white text-left" />
+            </div>
+          </div>
+          <div>
+            <label for="newQuizExplanation" class="block text-xs font-bold text-zinc-300 mb-1">شرح الإجابة الصحيحة بالعربي</label>
+            <textarea id="newQuizExplanation" rows="2" placeholder="وضّح ليه الإجابة دي هي الصح..."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/60 border border-white/10 focus:border-amber-400/60 text-sm text-white"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="submitLessonBtn" class="w-full py-3 rounded-2xl btn-gold text-sm font-bold mt-2">
+          نشر المحتوى للجميع 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
+  <script>
+    // ==================== SITE CONFIGURATION (عدّل بياناتك هنا قبل الرفع) ====================
+    window.SITE_CONFIG = {
+      appId: 'english-shot-app',
+      telegramUsername: 'EnglishShot_EG', // يوزرنيم قناتك الفعلي (بدون @)
+      adminPin: '5050', // الرمز السري للوحة الإدارة
+      adminEmail: 'sayed8fa@gmail.com', // إيميل المشرف الوحيد المسموح له بإضافة الكلمات
+      externalFirebaseConfig: {
+        apiKey: "AIzaSyBrDMgc4y4klFddfUQ53zSaD4e21Fho4PU",
+        authDomain: "english-shot-22334.firebaseapp.com",
+        projectId: "english-shot-22334",
+        storageBucket: "english-shot-22334.firebasestorage.app",
+        messagingSenderId: "70027133616",
+        appId: "1:70027133616:web:18d1e0bede8f1939563175",
+        measurementId: "G-60W5E9DP3Y"
+      }
+    };
+
+    // ==================== BASE CONTENT DATA ====================
+    const baseLessonsData = [
+      {
+        id: 'base-1',
+        category: 'فروق متشابهة',
+        titleEn: 'See vs. Look vs. Watch',
+        titleAr: 'الفرق بين See و Look و Watch',
+        summary: 'التلاتة معناهم قريب من بعض، بس الفرق في النية والتركيز وحركة الشيء.',
+        points: [
+          { label: 'See (يرى)', desc: 'حاجة شوفتها من غير قصد، مجرد إن عينك لقطتها.', example: 'I saw him in the street by chance.' },
+          { label: 'Look at (ينظر)', desc: 'بتبص لحاجة ثابتة وبتركيز (غالباً بتاخد حرف الجر at).', example: 'Look at this photo, it looks amazing!' },
+          { label: 'Watch (يشاهد)', desc: 'بتتفرج على حاجة بتتحرك أو بتاخد وقت زي الأفلام والماتشات.', example: "I'm watching a football match right now." }
+        ],
+        speakText: "See means noticing without effort. Look at means focusing on something. Watch means following something moving like a movie."
+      },
+      {
+        id: 'base-2',
+        category: 'فروق متشابهة',
+        titleEn: 'Make vs. Do',
+        titleAr: 'الفرق بين Make و Do',
+        summary: 'من أكتر الأفعال اللي بتلخبط، بس ليها قاعدة سريعة تحفظها بيها.',
+        points: [
+          { label: 'Make (يصنع / يُنتج)', desc: 'لما تعمل حاجة جديدة مكنتش موجودة (أكل، خطة، قرار، غلطة).', example: 'She made a cake and a great decision.' },
+          { label: 'Do (يؤدي / يفعل)', desc: 'مع الأعمال والروتين والمهام اليومية (واجب، رياضة، شغل).', example: 'I need to do my homework before dinner.' }
+        ],
+        speakText: 'Use make when creating something new, like make a mistake. Use do for tasks and routines, like do your homework.'
+      },
+      {
+        id: 'base-3',
+        category: 'فروق متشابهة',
+        titleEn: 'Say vs. Tell',
+        titleAr: 'الفرق بين Say و Tell',
+        summary: 'الفرق الأساسي هو: هل ذكرت الشخص اللي بتكلمه مباشرة ولا لأ؟',
+        points: [
+          { label: 'Say (يقول)', desc: 'بنركز على الكلام نفسه، ولو هنذكر الشخص نستخدم to.', example: 'He said hello to everyone.' },
+          { label: 'Tell (يُخبر)', desc: 'لازم ييجي بعدها الشخص اللي بنوجه له الكلام مباشرة.', example: 'She told me the good news.' }
+        ],
+        speakText: 'Say focuses on the words spoken. Tell must be followed directly by the person receiving the message.'
+      },
+      {
+        id: 'base-4',
+        category: 'مصطلح يومي',
+        titleEn: 'Piece of cake',
+        titleAr: 'سهل جداً (زي المية / تافه)',
+        summary: 'مصطلح يومي مشهور جداً، متفتكرش إن اللي بيقوله جعان!',
+        points: [
+          { label: 'المعنى المجازي', desc: 'بنستخدمه لما يكون الامتحان أو المهمة سهلة جداً ومش بتاخد مجهود.', example: "Don't worry about the interview, it'll be a piece of cake." }
+        ],
+        speakText: "Piece of cake. Don't worry about the interview, it will be a piece of cake."
+      },
+      {
+        id: 'base-5',
+        category: 'مصطلح يومي',
+        titleEn: 'Break a leg!',
+        titleAr: 'بالتوفيق / حظ سعيد',
+        summary: 'مصطلح أصله من المسرح، ومقصود بيه التشجيع مش إنك تتعور!',
+        points: [
+          { label: 'إمتى تستخدمه؟', desc: 'لما تيجي تشجع صاحبك قبل برزنتيشن، امتحان، أو إنترفيو مهم.', example: 'Break a leg in your presentation today!' }
+        ],
+        speakText: 'Break a leg! That means good luck. Break a leg in your presentation today!'
+      },
+      {
+        id: 'base-6',
+        category: 'خطأ نطق',
+        titleEn: 'Wednesday',
+        titleAr: 'نطق يوم الأربعاء الصح',
+        summary: 'ناس كتير بتنطقها غلط بسبب حرفين صامتين في نص الكلمة.',
+        points: [
+          { label: 'النطق الغلط ❌', desc: 'ويد-نيز-داي', example: '' },
+          { label: 'النطق الصح ✅', desc: 'وِنز-داي (Wenz-day) — حرف d الأول و e التانية صامتين.', example: 'See you next Wednesday morning.' }
+        ],
+        speakText: 'Wednesday. Wenz-day. See you next Wednesday morning.'
+      },
+      {
+        id: 'base-7',
+        category: 'خطأ نطق',
+        titleEn: 'Comfortable & Vegetable',
+        titleAr: 'كلمتين بيتنطقوا في 3 مقاطع بس',
+        summary: 'اللغة السريعة بتختصر الحروف اللي في النص في الكلمتين دول.',
+        points: [
+          { label: 'Comfortable', desc: 'بتتنطق: كَمف-تَـ-بُل (KUMF-tuh-bul) مش كومفورتيبل.', example: 'This chair is very comfortable.' },
+          { label: 'Vegetable', desc: 'بتتنطق: فِج-تَـ-بُل (VEJ-tuh-bul) مش فيجيتابل.', example: 'Eat more fresh vegetables every day.' }
+        ],
+        speakText: 'Comfortable. Vegetable. This chair is very comfortable. Eat more fresh vegetables.'
+      },
+      {
+        id: 'base-8',
+        category: 'بدائل Very',
+        titleEn: 'Stop saying "Very"!',
+        titleAr: 'بدائل أقوى وأشيك لكلمة Very',
+        summary: 'استخدام صفة واحدة قوية بيخلي الإنجليزي بتاعك يبان احترافي أكتر بكتير.',
+        points: [
+          { label: 'Very tired → Exhausted', desc: 'مُنهك / تعبان جداً', example: 'I feel exhausted after a long shift.' },
+          { label: 'Very happy → Thrilled', desc: 'سعيد جداً / فرحان أوي', example: 'We are thrilled to welcome you!' },
+          { label: 'Very cold → Freezing', desc: 'ساقع جداً / بتجمد', example: "It's freezing outside tonight." }
+        ],
+        speakText: 'Instead of very tired, say exhausted. Instead of very happy, say thrilled. Instead of very cold, say freezing.'
+      }
+    ];
+    let lessonsData = [...baseLessonsData];
+
+    // ==================== ENGINEERING TERMS DATA (15) ====================
+    const baseEngineeringTerms = [
+      { category: 'Statics & Mechanics', termEn: 'Equilibrium', termAr: 'الاتزان', explanation: 'حالة يكون فيها مجموع القوى والعزوم المؤثرة على الجسم يساوي صفراً.', exampleEn: 'The bridge stays in static equilibrium under balanced loads.', exampleAr: 'يظل الجسر في حالة اتزان سكوني تحت الأحمال المتوازنة.' },
+      { category: 'Statics & Mechanics', termEn: 'Torque', termAr: 'عزم الدوران', explanation: 'مقياس قدرة القوة على تدوير جسم حول محور معين.', exampleEn: 'Torque causes rotational motion around the hinge.', exampleAr: 'يسبب عزم الدوران حركة دورانية حول المفصلة.' },
+      { category: 'Statics & Mechanics', termEn: 'Vector', termAr: 'المُتَّجه', explanation: 'كمية فيزيائية لها مقدار واتجاه معاً (مثل القوة والسرعة المتجهة).', exampleEn: 'Force is a vector quantity defined by magnitude and direction.', exampleAr: 'القوة كمية متجهة تُعرَّف بالمقدار والاتجاه.' },
+      { category: 'Statics & Mechanics', termEn: 'Friction', termAr: 'الاحتكاك', explanation: 'قوة مقاومة تنشأ بين سطحين متلامسين وتعاكس اتجاه الحركة.', exampleEn: 'Lubrication reduces friction between moving gears.', exampleAr: 'يقلل التزييت من الاحتكاك بين التروس المتحركة.' },
+      { category: 'Math & Physics', termEn: 'Derivative', termAr: 'المشتقة', explanation: 'معدل تغيّر دالة رياضية بالنسبة لمتغير آخر (ميل المماس).', exampleEn: 'Velocity is the first derivative of position with respect to time.', exampleAr: 'السرعة هي المشتقة الأولى للموضع بالنسبة للزمن.' },
+      { category: 'Math & Physics', termEn: 'Integral', termAr: 'التكامل', explanation: 'عملية رياضية لحساب المساحة تحت المنحنى أو تجميع التغيرات الصغيرة.', exampleEn: 'We use an integral to calculate the total work done by a variable force.', exampleAr: 'نستخدم التكامل لحساب الشغل الكلي المبذول بواسطة قوة متغيرة.' },
+      { category: 'Math & Physics', termEn: 'Voltage', termAr: 'الجهد الكهربائي', explanation: 'فرق الطاقة الكهربائية لكل وحدة شحنة، وهو ما يدفع التيار للدوران.', exampleEn: 'The battery supplies a constant voltage of 12 volts.', exampleAr: 'توفر البطارية جهداً كهربائياً ثابتاً قدره 12 فولت.' },
+      { category: 'Math & Physics', termEn: 'Efficiency', termAr: 'الكفاءة', explanation: 'نسبة الطاقة الخارجة المفيدة إلى الطاقة الداخلة للنظام.', exampleEn: 'High-efficiency motors waste less energy as heat.', exampleAr: 'المحركات عالية الكفاءة تهدر طاقة أقل على شكل حرارة.' },
+      { category: 'Chemistry & Materials', termEn: 'Corrosion', termAr: 'التآكل / الصدأ', explanation: 'تدهور تدريجي للمعادن نتيجة تفاعلها الكيميائي مع البيئة المحيطة.', exampleEn: 'Galvanizing steel helps prevent corrosion in humid areas.', exampleAr: 'تساعد جلفنة الصلب على منع التآكل في المناطق الرطبة.' },
+      { category: 'Chemistry & Materials', termEn: 'Alloy', termAr: 'سبيكة', explanation: 'مادة ناتجة عن خلط معدنين أو أكثر لتحسين الصلابة أو مقاومة الصدأ.', exampleEn: 'Stainless steel is an alloy resistant to rust.', exampleAr: 'الصلب المقاوم للصدأ هو سبيكة تقاوم التآكل.' },
+      { category: 'Chemistry & Materials', termEn: 'Elasticity', termAr: 'المرونة', explanation: 'قدرة المادة على استعادة شكلها الأصلي بعد إزالة القوة المؤثرة.', exampleEn: 'Rubber demonstrates high elasticity under tension.', exampleAr: 'يُظهر المطاط مرونة عالية تحت قوى الشد.' },
+      { category: 'Drawing & Design', termEn: 'Tolerance', termAr: 'التفاوت المسموح', explanation: 'أقصى فرق مقبول بين البُعد الحقيقي والبعد التصميمي للقطعة.', exampleEn: 'Precision shafts require a very tight dimensional tolerance.', exampleAr: 'تتطلب الأعمدة الدقيقة تفاوتاً بُعدياً ضيقاً جداً.' },
+      { category: 'Drawing & Design', termEn: 'Cross-Section', termAr: 'مقطع عرضي', explanation: 'منظر يُظهر التفاصيل الداخلية لجسم بعد تخيّل قطعه بمستوى.', exampleEn: 'The cross-section view reveals the hollow core of the pipe.', exampleAr: 'يُظهر المقطع العرضي التجويف الداخلي للأنبوب.' },
+      { category: 'Computing & ICT', termEn: 'Algorithm', termAr: 'خوارزمية', explanation: 'مجموعة خطوات منطقية مرتبة لحل مشكلة أو تنفيذ حساب معين.', exampleEn: 'Sorting algorithms organize large datasets quickly.', exampleAr: 'تنظم خوارزميات الترتيب مجموعات البيانات الكبيرة بسرعة.' },
+      { category: 'Computing & ICT', termEn: 'Microcontroller', termAr: 'المتحكم الدقيق', explanation: 'شريحة إلكترونية صغيرة تجمع المعالج والذاكرة ومداخل/مخارج التحكم في جسم واحد.', exampleEn: 'The robot arm is controlled by an Arduino microcontroller.', exampleAr: 'يتم التحكم في ذراع الروبوت بواسطة متحكم دقيق أردوينو.' }
+    ];
+    let engineeringTerms = [...baseEngineeringTerms];
+
+    // ==================== MEDICAL TERMS DATA (15) ====================
+    const baseMedicalTerms = [
+      { category: 'Anatomy & Body', termEn: 'Artery', termAr: 'شريان', explanation: 'وعاء دموي ينقل الدم الغني بالأكسجين من القلب إلى باقي أعضاء الجسم.', exampleEn: 'The carotid artery supplies blood to the brain.', exampleAr: 'يغذي الشريان السباتي الدماغ بالدم.' },
+      { category: 'Anatomy & Body', termEn: 'Ligament', termAr: 'رباط', explanation: 'نسيج قوي يربط عظمة بعظمة أخرى لتثبيت المفصل.', exampleEn: 'Athletes often injure the ligaments in their knees.', exampleAr: 'غالباً ما يصاب الرياضيون بتمزق أربطة الركبة.' },
+      { category: 'Anatomy & Body', termEn: 'Respiratory', termAr: 'تنفسي', explanation: 'متعلق بالجهاز التنفسي وعملية الشهيق والزفير وتبادل الغازات.', exampleEn: 'Asthma is a chronic respiratory condition.', exampleAr: 'الربو هو حالة تنفسية مزمنة.' },
+      { category: 'Anatomy & Body', termEn: 'Metabolism', termAr: 'الأيض / التمثيل الغذائي', explanation: 'مجموع التفاعلات الكيميائية التي تحوّل الطعام إلى طاقة داخل الجسم.', exampleEn: 'Regular exercise helps boost your metabolism.', exampleAr: 'تساعد التمارين المنتظمة على تعزيز معدل الأيض.' },
+      { category: 'Common Conditions', termEn: 'Inflammation', termAr: 'التهاب', explanation: 'استجابة دفاعية للجسم يصاحبها احمرار أو تورم أو حرارة موضعية.', exampleEn: 'Apply ice to reduce swelling and inflammation.', exampleAr: 'ضع الثلج لتقليل التورم والالتهاب.' },
+      { category: 'Common Conditions', termEn: 'Fracture', termAr: 'كسر في العظم', explanation: 'شرخ أو انقطاع كامل في استمرارية العظمة نتيجة إصابة أو ضغط.', exampleEn: 'The X-ray confirmed a minor fracture in his wrist.', exampleAr: 'أكدت الأشعة السينية وجود كسر بسيط في معصمه.' },
+      { category: 'Common Conditions', termEn: 'Hypertension', termAr: 'ارتفاع ضغط الدم', explanation: 'حالة يكون فيها ضغط الدم داخل الشرايين أعلى من المعدل الطبيعي باستمرار.', exampleEn: 'A low-salt diet helps manage hypertension.', exampleAr: 'يساعد النظام الغذائي قليل الملح في ضبط ارتفاع ضغط الدم.' },
+      { category: 'Common Conditions', termEn: 'Allergy', termAr: 'حساسية', explanation: 'رد فعل مبالغ فيه من جهاز المناعة تجاه مواد غير ضارة غالباً مثل الغبار أو الأطعمة.', exampleEn: 'She has a severe allergy to peanuts.', exampleAr: 'لديها حساسية شديدة تجاه الفول السوداني.' },
+      { category: 'Symptoms & Diagnosis', termEn: 'Diagnosis', termAr: 'التشخيص', explanation: 'تحديد طبيعة المرض بناءً على الأعراض والفحوصات والتحاليل الطبية.', exampleEn: 'Early diagnosis saves lives and speeds up recovery.', exampleAr: 'التشخيص المبكر ينقذ الأرواح ويسرّع الشفاء.' },
+      { category: 'Symptoms & Diagnosis', termEn: 'Symptom', termAr: 'عَرَض مرضي', explanation: 'إشارة يشعر بها المريض أو تظهر عليه وتدل على وجود حالة صحية.', exampleEn: 'Fever and fatigue are common symptoms of the flu.', exampleAr: 'الحمى والإرهاق من الأعراض الشائعة للإنفلونزا.' },
+      { category: 'Symptoms & Diagnosis', termEn: 'Fatigue', termAr: 'إرهاق شديد', explanation: 'شعور مستمر بالتعب الجسدي أو الذهني لا يزول بسهولة بعد الراحة القصيرة.', exampleEn: 'Persistent fatigue may indicate iron deficiency.', exampleAr: 'قد يدل الإرهاق المستمر على نقص الحديد.' },
+      { category: 'Symptoms & Diagnosis', termEn: 'Pulse', termAr: 'النبض', explanation: 'عدد دقات القلب في الدقيقة، ويُقاس غالباً من المعصم أو الرقبة.', exampleEn: 'The nurse checked his pulse and blood pressure.', exampleAr: 'قامت الممرضة بفحص نبضه وضغط دمه.' },
+      { category: 'Pharmacy & Treatments', termEn: 'Antibiotic', termAr: 'مضاد حيوي', explanation: 'دواء يُستخدم لقتل البكتيريا أو إيقاف نموها، ولا يعالج الفيروسات.', exampleEn: 'Always finish your full course of antibiotics.', exampleAr: 'احرص دائماً على إكمال كورس المضاد الحيوي بالكامل.' },
+      { category: 'Pharmacy & Treatments', termEn: 'Prescription', termAr: 'روشتة / وصفة طبية', explanation: 'أمر مكتوب من الطبيب يحدد الدواء والجرعة المناسبة للمريض.', exampleEn: 'You need a prescription to buy this medication.', exampleAr: 'تحتاج إلى وصفة طبية لشراء هذا الدواء.' },
+      { category: 'Pharmacy & Treatments', termEn: 'Dosage', termAr: 'الجرعة الدوائية', explanation: 'الكمية المحددة من الدواء التي يجب تناولها في وقت معين وبانتظام.', exampleEn: 'Check the label for the correct daily dosage.', exampleAr: 'تحقق من الملصق لمعرفة الجرعة اليومية الصحيحة.' }
+    ];
+    let medicalTerms = [...baseMedicalTerms];
+
+    // ==================== QUIZ DATA ====================
+    const baseQuizQuestions = [
+      {
+        tag: 'فروق متشابهة',
+        promptEn: 'I am _______ a football match right now.',
+        options: ['seeing', 'looking', 'watching'],
+        correct: 2,
+        explanation: 'بنستخدم watch مع الحاجات اللي فيها حركة وبتاخد وقت زي الماتشات والأفلام.'
+      },
+      {
+        tag: 'فروق متشابهة',
+        promptEn: 'I need to _______ my homework before going out.',
+        options: ['make', 'do', 'say'],
+        correct: 1,
+        explanation: 'مع الواجب والمهام اليومية بنستخدم do (do homework)، أما make فلصنع شيء جديد.'
+      },
+      {
+        tag: 'فروق متشابهة',
+        promptEn: 'She _______ me the secret yesterday.',
+        options: ['told', 'said', 'spoke'],
+        correct: 0,
+        explanation: 'لإن الشخص المقصود (me) موجود بعد الفعل مباشرة، فلازم نستخدم told مش said.'
+      },
+      {
+        tag: 'مصطلح يومي',
+        promptEn: 'If someone says "The exam was a piece of cake", it means it was:',
+        options: ['very difficult', 'very easy', 'very boring'],
+        correct: 1,
+        explanation: 'مصطلح piece of cake معناه إن الحاجة سهلة جداً (تافهة).'
+      },
+      {
+        tag: 'مصطلح يومي',
+        promptEn: 'Your friend is going to an interview. You want to wish him good luck:',
+        options: ['Break a leg!', 'See you later!', 'Make a mistake!'],
+        correct: 0,
+        explanation: 'مصطلح Break a leg! بنقوله للتشجيع وتمني حظ سعيد.'
+      },
+      {
+        tag: 'خطأ نطق',
+        promptEn: 'Which letter is silent in the word "Wednesday"?',
+        options: ['The letter W', 'The first D', 'The letter S'],
+        correct: 1,
+        explanation: 'حرف الـ d الأول صامت في Wednesday، وبتتنطق: وِنز-داي (Wenz-day).'
+      },
+      {
+        tag: 'بدائل Very',
+        promptEn: 'What is a stronger alternative for "very tired"?',
+        options: ['Freezing', 'Exhausted', 'Thrilled'],
+        correct: 1,
+        explanation: 'Exhausted معناها مُنهك جداً وهي بديل أقوى وأكثر احترافية من very tired.'
+      },
+      {
+        tag: 'بدائل Very',
+        promptEn: 'Which word is a better alternative for "very happy"?',
+        options: ['Thrilled', 'Exhausted', 'Bored'],
+        correct: 0,
+        explanation: 'كلمة Thrilled معناها سعيد جداً أو متحمس للغاية.'
+      }
+    ];
+    let quizQuestions = [...baseQuizQuestions];
+
+    // Listening Challenge Questions (audio-only prompt)
+    const listeningQuestions = [
+      {
+        tag: 'تحدي الصوت',
+        spokenText: 'The exam was a piece of cake.',
+        options: [
+          'The exam was a piece of cake.',
+          'The exam was a piece of bread.',
+          'The exam was a big mistake.'
+        ],
+        correct: 0,
+        explanation: 'الجملة المنطوقة هي: "The exam was a piece of cake." ومعناها إن الامتحان كان سهل جداً.'
+      },
+      {
+        tag: 'تحدي الصوت',
+        spokenText: 'See you next Wednesday at the office.',
+        options: [
+          'See you next Tuesday at the office.',
+          'See you next Wednesday at the office.',
+          'See you next Monday at the coffee.'
+        ],
+        correct: 1,
+        explanation: 'خلي بالك من نطق Wednesday (وِنز-داي) بدون نطق حرف الـ d الأول.'
+      },
+      {
+        tag: 'تحدي الصوت',
+        spokenText: 'This chair is very comfortable.',
+        options: [
+          'This chair is very controllable.',
+          'This share is very comfortable.',
+          'This chair is very comfortable.'
+        ],
+        correct: 2,
+        explanation: 'كلمة comfortable تُنطق في 3 مقاطع سريعة: كَمف-تَـ-بُل.'
+      },
+      {
+        tag: 'تحدي الصوت',
+        spokenText: 'I feel exhausted after a long shift.',
+        options: [
+          'I feel excited after a long shift.',
+          'I feel exhausted after a long shift.',
+          'I feel exhausted after a long trip.'
+        ],
+        correct: 1,
+        explanation: 'Exhausted معناها مُنهك جداً وتُنطق (إجزوستِد).'
+      },
+      {
+        tag: 'تحدي الصوت',
+        spokenText: 'Torque causes rotational motion.',
+        options: [
+          'Torque causes rotational motion.',
+          'Force causes fractional motion.',
+          'Torque pauses national motion.'
+        ],
+        correct: 0,
+        explanation: 'مصطلح هندسي: Torque (عزم الدوران) يسبب الحركة الدورانية.'
+      },
+      {
+        tag: 'تحدي الصوت',
+        spokenText: 'Early diagnosis saves lives.',
+        options: [
+          'Early dialogue saves time.',
+          'Early diagnosis saves lives.',
+          'Nearly diagnosis saves lives.'
+        ],
+        correct: 1,
+        explanation: 'مصطلح طبي: Diagnosis (التشخيص) المبكر ينقذ الأرواح.'
+      }
+    ];
+
+    // ==================== FLASHCARDS DATA ====================
+    const flashcardsData = [
+      { group: 'يومي', category: 'مصطلح يومي', word: 'Piece of cake', phonetic: '/piːs əv keɪk/', meaning: 'سهل جداً (تافه)', exampleEn: 'That task was a piece of cake.', exampleAr: 'المهمة دي كانت سهلة جداً.' },
+      { group: 'يومي', category: 'مصطلح يومي', word: 'Break a leg', phonetic: '/breɪk ə leɡ/', meaning: 'بالتوفيق / حظ سعيد', exampleEn: 'Break a leg in your exam!', exampleAr: 'بالتوفيق في امتحانك!' },
+      { group: 'يومي', category: 'بدائل Very', word: 'Exhausted', phonetic: '/ɪɡˈzɔː.stɪd/', meaning: 'مُنهك جداً', exampleEn: 'I am exhausted after work.', exampleAr: 'أنا مُنهك جداً بعد الشغل.' },
+      { group: 'يومي', category: 'بدائل Very', word: 'Thrilled', phonetic: '/θrɪld/', meaning: 'سعيد / متحمس جداً', exampleEn: 'I am thrilled about the trip.', exampleAr: 'أنا متحمس جداً للرحلة.' },
+      { group: 'يومي', category: 'خطأ نطق', word: 'Wednesday', phonetic: '/ˈwenz.deɪ/', meaning: 'يوم الأربعاء', exampleEn: 'The meeting is on Wednesday.', exampleAr: 'الاجتماع يوم الأربعاء.' },
+      { group: 'يومي', category: 'خطأ نطق', word: 'Comfortable', phonetic: '/ˈkʌmf.tə.bəl/', meaning: 'مريح', exampleEn: 'These shoes are very comfortable.', exampleAr: 'الحذاء ده مريح جداً.' },
+      { group: 'هندسة', category: 'هندسة • Mechanics', word: 'Equilibrium', phonetic: '/ˌiː.kwɪˈlɪb.ri.əm/', meaning: 'الاتزان السكوني / الديناميكي', exampleEn: 'The beam is in static equilibrium.', exampleAr: 'الكمرة في حالة اتزان سكوني.' },
+      { group: 'هندسة', category: 'هندسة • Mechanics', word: 'Torque', phonetic: '/tɔːrk/', meaning: 'عزم الدوران', exampleEn: 'Higher torque helps lift heavy loads.', exampleAr: 'زيادة العزم تساعد على رفع الأحمال الثقيلة.' },
+      { group: 'هندسة', category: 'هندسة • ICT', word: 'Algorithm', phonetic: '/ˈæl.ɡə.rɪ.ðəm/', meaning: 'خوارزمية', exampleEn: 'Write an efficient sorting algorithm.', exampleAr: 'اكتب خوارزمية ترتيب فعّالة.' },
+      { group: 'طبي', category: 'طبي • Diagnosis', word: 'Diagnosis', phonetic: '/ˌdaɪ.əɡˈnəʊ.sɪs/', meaning: 'التشخيص الطبي', exampleEn: 'Early diagnosis improves recovery.', exampleAr: 'التشخيص المبكر يحسّن الشفاء.' },
+      { group: 'طبي', category: 'طبي • Conditions', word: 'Inflammation', phonetic: '/ˌɪn.fləˈmeɪ.ʃən/', meaning: 'التهاب', exampleEn: 'The cream reduces skin inflammation.', exampleAr: 'الكريم يقلل من التهاب الجلد.' },
+      { group: 'طبي', category: 'طبي • Pharmacy', word: 'Antibiotic', phonetic: '/ˌæn.ti.baɪˈɒt.ɪk/', meaning: 'مضاد حيوي', exampleEn: 'Antibiotics only treat bacterial infections.', exampleAr: 'المضادات الحيوية تعالج العدوى البكتيرية فقط.' }
+    ];
+
+    // Word of the Day pool
+    const wordOfTheDayPool = [
+      { category: 'مصطلح يومي', word: 'Piece of cake', phonetic: '/piːs əv keɪk/', meaning: 'سهل جداً (زي المية / تافه)', exampleEn: "Don't worry, the exam will be a piece of cake.", exampleAr: 'متقلقش، الامتحان هيبقى سهل جداً.' },
+      { category: 'مصطلح يومي', word: 'Break a leg!', phonetic: '/breɪk ə leɡ/', meaning: 'بالتوفيق / حظ سعيد', exampleEn: 'Break a leg in your interview tomorrow!', exampleAr: 'بالتوفيق في الإنترفيو بتاعك بكرة!' },
+      { category: 'بدائل Very', word: 'Exhausted', phonetic: '/ɪɡˈzɔː.stɪd/', meaning: 'مُنهك / تعبان جداً (Very tired)', exampleEn: 'I feel exhausted after a long day.', exampleAr: 'أنا مُنهك بعد يوم طويل.' },
+      { category: 'بدائل Very', word: 'Thrilled', phonetic: '/θrɪld/', meaning: 'سعيد جداً / فرحان أوي (Very happy)', exampleEn: 'I am thrilled to hear the good news!', exampleAr: 'أنا سعيد جداً لسماع الأخبار الحلوة!' },
+      { category: 'خطأ نطق', word: 'Wednesday', phonetic: '/ˈwenz.deɪ/', meaning: 'يوم الأربعاء (حرف D الأول صامت)', exampleEn: 'See you next Wednesday.', exampleAr: 'أشوفك يوم الأربعاء الجاي.' },
+      { category: 'مصطلحات الهندسة', word: 'Equilibrium', phonetic: '/ˌiː.kwɪˈlɪb.ri.əm/', meaning: 'الاتزان السكوني أو الديناميكي', exampleEn: 'The bridge stays in static equilibrium.', exampleAr: 'يظل الجسر في حالة اتزان سكوني.' },
+      { category: 'مصطلحات طبية', word: 'Diagnosis', phonetic: '/ˌdaɪ.əɡˈnəʊ.sɪs/', meaning: 'التشخيص الطبي للمرض', exampleEn: 'Early diagnosis helps full recovery.', exampleAr: 'التشخيص المبكر يساعد على الشفاء التام.' }
+    ];
+
+    // ==================== IN-MEMORY STATE & REGISTRIES ====================
+    const shareRegistry = {};
+    const speakRegistry = {};
+    const bookmarkIdRegistry = {};
+
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+    let activeEngCategory = 'الكل';
+    let engSearchQuery = '';
+    let activeMedCategory = 'الكل';
+    let medSearchQuery = '';
+    let bookmarks = [];
+
+    let currentQuizMode = 'text'; // 'text' | 'listening'
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    let currentFcFilter = 'الكل';
+    let currentFlashcards = [...flashcardsData];
+    let currentFcIndex = 0;
+    const reviewedCardWords = new Set();
+
+    let userXp = 0;
+    let streakData = { count: 1, lastDate: new Date().toISOString().slice(0, 10) };
+    let wotdXpClaimed = false;
+    let toastTimer = null;
+
+    // ==================== HELPERS ====================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.style.animation = 'none';
+      void el.offsetHeight;
+      el.style.animation = '';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function speakEnglish(text, rate = 0.92) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم ميزة النطق الصوتي');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        window.speechSynthesis.speak(utter);
+      } catch {
+        showToast('تعذّر تشغيل الصوت حالياً');
+      }
+    }
+
+    function copyFormattedText(text, successMsg = 'تم النسخ منسّقاً لبوست تليجرام! 📋') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(ok ? successMsg : 'انسخ النص يدوياً');
+      } catch {
+        showToast('تعذّر النسخ حالياً');
+      }
+    }
+
+    function shareToWhatsApp(text) {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyByKey(key) {
+      if (shareRegistry[key]) copyFormattedText(shareRegistry[key]);
+    }
+
+    function shareWaByKey(key) {
+      if (shareRegistry[key]) shareToWhatsApp(shareRegistry[key]);
+    }
+
+    function speakByKey(key) {
+      if (speakRegistry[key]) speakEnglish(speakRegistry[key]);
+    }
+
+    function toggleBookmarkByKey(key) {
+      if (bookmarkIdRegistry[key]) toggleBookmark(bookmarkIdRegistry[key]);
+    }
+
+    function getTelegramHandle() {
+      const raw = (window.SITE_CONFIG && window.SITE_CONFIG.telegramUsername) || 'EnglishShot_EG';
+      return String(raw).trim().replace(/^https?:\/\/t\.me\//i, '').replace(/^@/, '').replace(/\/+$/, '') || 'EnglishShot_EG';
+    }
+
+    function buildLessonTelegramPost(lesson) {
+      const bullets = (lesson.points || []).map((p) => {
+        const ex = p.example ? '\n   "' + p.example + '"' : '';
+        return '• ' + p.label + ': ' + p.desc + ex;
+      }).join('\n');
+      return '⚡ English Shot | ' + lesson.category + '\n\n📌 ' + lesson.titleEn + '\n' + lesson.titleAr + '\n\n' + lesson.summary + '\n\n' + bullets + '\n\n📲 تابع القناة ليصلك كل يوم جرعة جديدة:\n@' + getTelegramHandle();
+    }
+
+    function buildTermTelegramPost(item, sectionEmoji, sectionName) {
+      return sectionEmoji + ' English Shot | ' + sectionName + '\n\n🔹 ' + item.termEn + '\n📌 المعنى: ' + item.termAr + '\n\n' + item.explanation + '\n\n💬 مثال:\n"' + item.exampleEn + '"\n' + (item.exampleAr || '') + '\n\n📲 @' + getTelegramHandle();
+    }
+
+    // ==================== CLOUD BRIDGE FUNCTIONS ====================
+    window.showAppToast = (msg) => showToast(msg);
+    window.getCurrentXp = () => userXp;
+    window.getCurrentLevelTitle = () => getLevelInfo(userXp).title;
+    window.updateXpUI = () => renderXpUI();
+    window.renderLeaderboardList = (entries, myUid) => renderLeaderboard(entries, myUid);
+    window.syncBookmarksFromCloud = (arr) => {
+      bookmarks = Array.isArray(arr) ? arr : [];
+      updateCounts();
+      renderLessons();
+    };
+    window.syncXpFromCloud = (cloudXp) => {
+      userXp = Math.max(userXp, Number(cloudXp) || 0);
+      renderXpUI();
+    };
+    window.syncStreakFromCloud = (cloudStreak) => {
+      if (cloudStreak && typeof cloudStreak.count === 'number') {
+        streakData = cloudStreak;
+        initStreak();
+      }
+    };
+    window.resetLocalUserData = () => {
+      userXp = 0;
+      bookmarks = [];
+      wotdXpClaimed = false;
+      reviewedCardWords.clear();
+      updateCounts();
+      renderLessons();
+      renderXpUI();
+    };
+    window.mergeCloudLessons = (cloudLessons) => {
+      lessonsData = [...cloudLessons, ...baseLessonsData];
+      updateCounts();
+      renderLessons();
+    };
+    window.mergeCloudEngineering = (cloudItems) => {
+      engineeringTerms = [...cloudItems, ...baseEngineeringTerms];
+      renderEngineering();
+    };
+    window.mergeCloudMedical = (cloudItems) => {
+      medicalTerms = [...cloudItems, ...baseMedicalTerms];
+      renderMedical();
+    };
+    window.mergeCloudQuizzes = (cloudItems) => {
+      quizQuestions = [...cloudItems, ...baseQuizQuestions];
+      if (currentQuizMode === 'text' && !quizAnswered && currentQuizIndex < quizQuestions.length) {
+        renderQuizQuestion();
+      }
+    };
+    window.addLocalLesson = (lesson) => {
+      lesson.id = 'local-' + Date.now();
+      lessonsData.unshift(lesson);
+      updateCounts();
+      renderLessons();
+    };
+    window.addLocalEngineering = (item) => {
+      item.id = 'local-eng-' + Date.now();
+      engineeringTerms.unshift(item);
+      renderEngineering();
+    };
+    window.addLocalMedical = (item) => {
+      item.id = 'local-med-' + Date.now();
+      medicalTerms.unshift(item);
+      renderMedical();
+    };
+    window.addLocalQuiz = (item) => {
+      item.id = 'local-quiz-' + Date.now();
+      quizQuestions.unshift(item);
+      if (currentQuizMode === 'text') renderQuizQuestion();
+    };
+
+    // ==================== XP & LEVELS ====================
+    function getLevelInfo(xp) {
+      if (xp >= 500) {
+        return { title: 'محترف 🏆', nextMin: 1000, nextTitle: 'أسطورة 👑', pct: Math.min(100, ((xp - 500) / 500) * 100) };
+      } else if (xp >= 250) {
+        return { title: 'متقدم 🔥', nextMin: 500, nextTitle: 'محترف 🏆', pct: ((xp - 250) / 250) * 100 };
+      } else if (xp >= 100) {
+        return { title: 'متوسط ⚡', nextMin: 250, nextTitle: 'متقدم 🔥', pct: ((xp - 100) / 150) * 100 };
+      }
+      return { title: 'مبتدئ 🌱', nextMin: 100, nextTitle: 'متوسط ⚡', pct: (xp / 100) * 100 };
+    }
+
+    function awardXp(amount, label = '') {
+      const oldLevel = getLevelInfo(userXp).title;
+      userXp += amount;
+      const newInfo = getLevelInfo(userXp);
+      renderXpUI();
+      if (window.saveXpToCloud) window.saveXpToCloud(userXp, newInfo.title);
+
+      const badge = document.getElementById('xpFloatBadge');
+      if (badge) {
+        badge.textContent = '+' + amount + ' XP' + (label ? ' • ' + label : '');
+        badge.classList.remove('hidden');
+        badge.style.animation = 'none';
+        void badge.offsetHeight;
+        badge.style.animation = '';
+        setTimeout(() => badge.classList.add('hidden'), 1450);
+      }
+
+      if (newInfo.title !== oldLevel) {
+        showToast('مبروك! مستواك ارتفع إلى: ' + newInfo.title);
+      }
+    }
+
+    function renderXpUI() {
+      const info = getLevelInfo(userXp);
+      const headerEl = document.getElementById('headerXpCount');
+      const modalTitle = document.getElementById('modalLevelTitle');
+      const modalTotal = document.getElementById('modalXpTotal');
+      const modalBar = document.getElementById('modalXpProgressBar');
+      const modalHint = document.getElementById('modalNextLevelHint');
+
+      if (headerEl) headerEl.textContent = userXp;
+      if (modalTitle) modalTitle.textContent = info.title;
+      if (modalTotal) modalTotal.textContent = userXp + ' XP';
+      if (modalBar) modalBar.style.width = Math.round(info.pct) + '%';
+      if (modalHint) modalHint.textContent = userXp + ' / ' + info.nextMin + ' XP → ' + info.nextTitle;
+    }
+
+    function renderLeaderboard(entries, myUid) {
+      const box = document.getElementById('leaderboardList');
+      if (!box) return;
+      if (!entries || entries.length === 0) {
+        box.innerHTML = '<div class="p-4 rounded-2xl bg-black/40 border border-white/5 text-center text-xs text-zinc-400">سجّل اسمك من زر الحساب واجمع نقاط عشان تظهر في لوحة الشرف!</div>';
+        return;
+      }
+      box.innerHTML = entries.slice(0, 15).map((entry, idx) => {
+        const rankEmoji = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1);
+        const isMe = myUid && entry.uid === myUid;
+        return `
+          <div class="p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+            isMe ? 'bg-amber-400/15 border-amber-400/45' : 'bg-black/40 border-white/5'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 text-center font-extrabold text-sm shrink-0">${rankEmoji}</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-white truncate">
+                  ${escapeHtml(entry.name || 'متعلم')}
+                  ${isMe ? '<span class="text-amber-300 text-[10px]"> (أنت)</span>' : ''}
+                </div>
+                <div class="text-[10px] text-zinc-400 truncate">${escapeHtml(entry.level || 'مبتدئ 🌱')}</div>
+              </div>
+            </div>
+            <span class="en-text text-xs sm:text-sm font-extrabold gold-gradient-text shrink-0">${Number(entry.xp) || 0} XP</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== DAILY STREAK ====================
+    function initStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (streakData.lastDate !== today) {
+        const last = new Date(streakData.lastDate);
+        const now = new Date(today);
+        const diffDays = Math.round((now - last) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          streakData.count += 1;
+        } else if (diffDays > 1) {
+          streakData.count = 1;
+        }
+        streakData.lastDate = today;
+        if (window.saveStreakToCloud) window.saveStreakToCloud(streakData);
+      }
+      const el = document.getElementById('streakCount');
+      if (el) el.textContent = streakData.count;
+    }
+
+    // ==================== TABS ====================
+    function initTabs() {
+      const tabButtons = document.querySelectorAll('.nav-tab');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+          const activePanel = document.getElementById('tab-' + target);
+          if (activePanel) activePanel.classList.remove('hidden');
+
+          tabButtons.forEach((b) => {
+            if (b.dataset.tab === target) {
+              b.className = 'nav-tab px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold btn-gold flex items-center gap-1.5';
+            } else {
+              b.className = 'nav-tab px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold glass-chip text-zinc-300 flex items-center gap-1.5';
+            }
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // ==================== WORD OF THE DAY ====================
+    function renderWordOfTheDay() {
+      const now = new Date();
+      const daySeed = now.getFullYear() * 366 + (now.getMonth() + 1) * 31 + now.getDate();
+      const item = wordOfTheDayPool[daySeed % wordOfTheDayPool.length];
+
+      document.getElementById('wotdDate').textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('wotdCategory').textContent = item.category;
+      document.getElementById('wotdWord').textContent = item.word;
+      document.getElementById('wotdPhonetic').textContent = item.phonetic;
+      document.getElementById('wotdMeaning').textContent = item.meaning;
+      document.getElementById('wotdExampleEn').textContent = item.exampleEn;
+      document.getElementById('wotdExampleAr').textContent = item.exampleAr;
+
+      const postText = '⭐ كلمة اليوم | English Shot\n\n🔹 ' + item.word + ' (' + item.phonetic + ')\n📌 المعنى: ' + item.meaning + '\n\n💬 مثال:\n"' + item.exampleEn + '"\n' + item.exampleAr + '\n\n📲 @' + getTelegramHandle();
+
+      document.getElementById('wotdSpeakBtn').onclick = () => {
+        speakEnglish(item.word + '. ' + item.exampleEn);
+        if (!wotdXpClaimed) {
+          wotdXpClaimed = true;
+          awardXp(5, 'كلمة اليوم');
+        }
+      };
+      document.getElementById('wotdCopyBtn').onclick = () => copyFormattedText(postText);
+      document.getElementById('wotdWaBtn').onclick = () => shareToWhatsApp(postText);
+    }
+
+    // ==================== DAILY LESSONS ====================
+    function updateCounts() {
+      const totalEl = document.getElementById('totalLessonsCount');
+      const savedEl = document.getElementById('savedLessonsCount');
+      if (totalEl) totalEl.textContent = lessonsData.length;
+      if (savedEl) savedEl.textContent = bookmarks.length;
+    }
+
+    function toggleBookmark(id) {
+      const idx = bookmarks.indexOf(id);
+      if (idx > -1) {
+        bookmarks.splice(idx, 1);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        bookmarks.push(id);
+        showToast('تم الحفظ في المفضلة ★');
+      }
+      if (window.saveBookmarksToCloud) window.saveBookmarksToCloud(bookmarks);
+      updateCounts();
+      renderLessons();
+    }
+
+    function renderCategoryFilters() {
+      const categories = ['الكل', 'فروق متشابهة', 'مصطلح يومي', 'خطأ نطق', 'بدائل Very', 'المفضلة'];
+      const box = document.getElementById('categoryFilters');
+      if (!box) return;
+      box.innerHTML = categories.map((cat) => {
+        const isActive = activeCategory === cat;
+        const label = cat === 'المفضلة' ? '★ المفضلة' : cat;
+        return `<button data-cat="${escapeHtml(cat)}" type="button" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition ${
+          isActive ? 'btn-gold' : 'glass-chip text-zinc-300'
+        }">${label}</button>`;
+      }).join('');
+
+      box.querySelectorAll('.cat-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderLessons();
+        });
+      });
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById('lessonsGrid');
+      const empty = document.getElementById('lessonsEmpty');
+      if (!grid || !empty) return;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = lessonsData.filter((lesson) => {
+        if (activeCategory === 'المفضلة' && !bookmarks.includes(lesson.id)) return false;
+        if (activeCategory !== 'الكل' && activeCategory !== 'المفضلة' && lesson.category !== activeCategory) return false;
+        if (!q) return true;
+        const haystack = [
+          lesson.titleEn,
+          lesson.titleAr,
+          lesson.category,
+          lesson.summary,
+          ...(lesson.points || []).map((p) => (p.label || '') + ' ' + (p.desc || '') + ' ' + (p.example || ''))
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((lesson, idx) => {
+        const isSaved = bookmarks.includes(lesson.id);
+        const sKey = 'lesson_' + idx;
+        shareRegistry[sKey] = buildLessonTelegramPost(lesson);
+        speakRegistry[sKey] = lesson.speakText || lesson.titleEn;
+        bookmarkIdRegistry[sKey] = lesson.id;
+
+        return `
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold">
+                  ${escapeHtml(lesson.category)}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="speakByKey('${sKey}')" type="button" title="سمّع النطق"
+                    class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
+                  </button>
+                  <button onclick="toggleBookmarkByKey('${sKey}')" type="button" title="${isSaved ? 'إزالة من المفضلة' : 'حفظ في المفضلة'}"
+                    class="p-2 rounded-xl border transition ${
+                      isSaved
+                        ? 'bg-amber-400/20 border-amber-400/50 text-amber-300'
+                        : 'bg-white/5 hover:bg-white/10 border-white/10 text-zinc-400 hover:text-amber-300'
+                    }">
+                    <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="en-text text-lg font-extrabold text-white text-right">${escapeHtml(lesson.titleEn)}</h3>
+                <p class="text-sm font-bold gold-gradient-text mt-0.5">${escapeHtml(lesson.titleAr)}</p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escapeHtml(lesson.summary)}</p>
+
+              <div class="space-y-2.5 pt-1">
+                ${(lesson.points || []).map((pt) => `
+                  <div class="p-3 rounded-2xl bg-black/45 border border-white/5 space-y-1">
+                    <div class="text-xs font-bold text-amber-300">${escapeHtml(pt.label)}</div>
+                    <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(pt.desc)}</p>
+                    ${pt.example ? `<p class="en-text text-xs font-semibold text-white/95 border-r-2 border-amber-400 pr-2.5 text-left mt-1">${escapeHtml(pt.example)}</p>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/5">
+              <button onclick="speakByKey('${sKey}')" type="button"
+                class="flex-1 min-w-[105px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-amber-300 flex items-center justify-center gap-1">
+                <span>🔊</span><span>نطق الدرس</span>
+              </button>
+              <button onclick="copyByKey('${sKey}')" type="button"
+                class="flex-1 min-w-[110px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-white flex items-center justify-center gap-1">
+                <span>📋</span><span>نسخ لتليجرام</span>
+              </button>
+              <button onclick="shareWaByKey('${sKey}')" type="button" title="مشاركة على واتساب"
+                class="py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-emerald-300 flex items-center justify-center">
+                <span>📲</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== ENGINEERING & MEDICAL RENDERERS ====================
+    function renderTermSection(terms, filterCat, queryStr, gridId, emptyId, filtersId, badgeClass, accentBorder, totalId) {
+      const totalEl = document.getElementById(totalId);
+      if (totalEl) totalEl.textContent = terms.length;
+
+      const uniqueCats = ['الكل', ...new Set(terms.map((t) => t.category))];
+      const filterBox = document.getElementById(filtersId);
+      const isEng = gridId === 'engTermsGrid';
+
+      if (filterBox) {
+        filterBox.innerHTML = uniqueCats.map((cat) => {
+          const active = cat === filterCat;
+          const activeStyle = isEng
+            ? 'bg-sky-400/20 border-sky-400/50 text-sky-200 border'
+            : 'bg-emerald-400/20 border-emerald-400/50 text-emerald-200 border';
+          return `<button data-cat="${escapeHtml(cat)}" type="button" class="term-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+            cat === 'الكل' ? '' : 'en-text'
+          } ${active ? activeStyle : 'glass-chip text-zinc-300'}">${escapeHtml(cat)}</button>`;
+        }).join('');
+
+        filterBox.querySelectorAll('.term-cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (isEng) {
+              activeEngCategory = btn.dataset.cat;
+              renderEngineering();
+            } else {
+              activeMedCategory = btn.dataset.cat;
+              renderMedical();
+            }
+          });
+        });
+      }
+
+      const grid = document.getElementById(gridId);
+      const empty = document.getElementById(emptyId);
+      if (!grid || !empty) return;
+
+      const q = queryStr.trim().toLowerCase();
+      const filtered = terms.filter((item) => {
+        if (filterCat !== 'الكل' && item.category !== filterCat) return false;
+        if (!q) return true;
+        return (item.termEn + ' ' + item.termAr + ' ' + item.category + ' ' + item.explanation + ' ' + item.exampleEn).toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const prefix = isEng ? 'eng' : 'med';
+      const secEmoji = isEng ? '⚙️' : '🩺';
+      const secName = isEng ? 'مصطلحات الهندسة' : 'مصطلحات طبية';
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const sKey = prefix + '_' + idx;
+        shareRegistry[sKey] = buildTermTelegramPost(item, secEmoji, secName);
+        speakRegistry[sKey] = item.termEn + '. ' + item.exampleEn;
+
+        return `
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold en-text ${badgeClass}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <button onclick="speakByKey('${sKey}')" type="button" title="سمّع النطق"
+                  class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
+                </button>
+              </div>
+              <div>
+                <h3 class="en-text text-xl font-extrabold text-white text-right">${escapeHtml(item.termEn)}</h3>
+                <p class="text-sm font-bold gold-gradient-text mt-0.5">${escapeHtml(item.termAr)}</p>
+              </div>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escapeHtml(item.explanation)}</p>
+              <div class="p-3 rounded-2xl bg-black/45 border border-white/5 space-y-1">
+                <p class="en-text text-xs font-semibold text-white/95 border-r-2 ${accentBorder} pr-2.5 text-left">${escapeHtml(item.exampleEn)}</p>
+                <p class="text-xs text-zinc-400">${escapeHtml(item.exampleAr || '')}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-white/5">
+              <button onclick="speakByKey('${sKey}')" type="button"
+                class="flex-1 min-w-[95px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-amber-300 flex items-center justify-center gap-1">
+                <span>🔊</span><span>النطق</span>
+              </button>
+              <button onclick="copyByKey('${sKey}')" type="button"
+                class="flex-1 min-w-[105px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-white flex items-center justify-center gap-1">
+                <span>📋</span><span>نسخ لتليجرام</span>
+              </button>
+              <button onclick="shareWaByKey('${sKey}')" type="button" title="مشاركة واتساب"
+                class="py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-emerald-300 flex items-center justify-center">
+                <span>📲</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderEngineering() {
+      renderTermSection(
+        engineeringTerms,
+        activeEngCategory,
+        engSearchQuery,
+        'engTermsGrid',
+        'engEmpty',
+        'engCategoryFilters',
+        'bg-sky-400/15 border-sky-400/35 text-sky-300',
+        'border-sky-400',
+        'engTotalCount'
+      );
+    }
+
+    function renderMedical() {
+      renderTermSection(
+        medicalTerms,
+        activeMedCategory,
+        medSearchQuery,
+        'medTermsGrid',
+        'medEmpty',
+        'medCategoryFilters',
+        'bg-emerald-400/15 border-emerald-400/35 text-emerald-300',
+        'border-emerald-400',
+        'medTotalCount'
+      );
+    }
+
+    // ==================== QUIZ LOGIC (TEXT + LISTENING) ====================
+    function getActiveQuizBank() {
+      return currentQuizMode === 'listening' ? listeningQuestions : quizQuestions;
+    }
+
+    function setQuizMode(mode) {
+      currentQuizMode = mode;
+      currentQuizIndex = 0;
+      quizScore = 0;
+
+      const textBtn = document.getElementById('quizModeTextBtn');
+      const listenBtn = document.getElementById('quizModeListenBtn');
+      const titleEl = document.getElementById('quizModeTitle');
+      const badgeEl = document.getElementById('quizModeBadge');
+      const subEl = document.getElementById('quizModeSubtitle');
+
+      if (mode === 'listening') {
+        listenBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold btn-gold transition';
+        textBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition';
+        titleEl.textContent = 'تحدي الاستماع';
+        badgeEl.textContent = 'Audio Mode 🎧';
+        subEl.textContent = 'اسمع الجملة واختار الكتابة الصحيحة (+15 XP للإجابة الصح)';
+      } else {
+        textBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold btn-gold transition';
+        listenBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition';
+        titleEl.textContent = 'اختبر نفسك';
+        badgeEl.textContent = 'Poll Mode';
+        subEl.textContent = 'اختار الإجابة الصحيحة وشوف الشرح فوراً (+10 XP للإجابة الصح)';
+      }
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const bank = getActiveQuizBank();
+      if (!bank || bank.length === 0) return;
+      const q = bank[currentQuizIndex];
+      quizAnswered = false;
+
+      document.getElementById('quizQuestionBox').classList.remove('hidden');
+      document.getElementById('quizResultBox').classList.add('hidden');
+      document.getElementById('quizExplanationBox').classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      document.getElementById('quizCounter').textContent = 'سؤال ' + (currentQuizIndex + 1) + ' من ' + bank.length;
+      document.getElementById('quizTag').textContent = q.tag || 'اختبار';
+      document.getElementById('quizScoreText').textContent = quizScore + ' / ' + bank.length;
+
+      const progressPct = ((currentQuizIndex + 1) / bank.length) * 100;
+      document.getElementById('quizProgressBar').style.width = progressPct + '%';
+
+      const textPromptCard = document.getElementById('textPromptCard');
+      const listenPromptCard = document.getElementById('listeningPromptCard');
+
+      if (currentQuizMode === 'listening') {
+        textPromptCard.classList.add('hidden');
+        listenPromptCard.classList.remove('hidden');
+      } else {
+        textPromptCard.classList.remove('hidden');
+        listenPromptCard.classList.add('hidden');
+        document.getElementById('quizPromptEn').textContent = q.promptEn;
+      }
+
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = q.options.map((opt, idx) => `
+        <button data-idx="${idx}" type="button"
+          class="quiz-opt w-full p-4 rounded-2xl bg-black/50 border border-white/10 hover:border-amber-400/50 text-left en-text font-semibold text-white text-sm sm:text-base flex items-center justify-between transition-all">
+          <span>${escapeHtml(opt)}</span>
+          <span class="opt-icon text-sm"></span>
+        </button>
+      `).join('');
+
+      optionsBox.querySelectorAll('.quiz-opt').forEach((btn) => {
+        btn.addEventListener('click', () => handleQuizAnswer(parseInt(btn.dataset.idx, 10)));
+      });
+    }
+
+    function handleQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const bank = getActiveQuizBank();
+      const q = bank[currentQuizIndex];
+      const isCorrect = selectedIdx === q.correct;
+
+      if (isCorrect) {
+        quizScore += 1;
+        awardXp(currentQuizMode === 'listening' ? 15 : 10, currentQuizMode === 'listening' ? 'تحدي الصوت' : 'كويز');
+      }
+
+      document.getElementById('quizScoreText').textContent = quizScore + ' / ' + bank.length;
+
+      document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+        btn.disabled = true;
+        const icon = btn.querySelector('.opt-icon');
+        if (idx === q.correct) {
+          btn.classList.remove('border-white/10', 'bg-black/50');
+          btn.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+          icon.textContent = '✅';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove('border-white/10', 'bg-black/50');
+          btn.classList.add('border-rose-400', 'bg-rose-500/20', 'text-rose-200');
+          icon.textContent = '❌';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const expBox = document.getElementById('quizExplanationBox');
+      const title = document.getElementById('quizFeedbackTitle');
+      const text = document.getElementById('quizExplanationText');
+
+      expBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-400/30', 'bg-rose-500/10', 'border-rose-400/30');
+      if (isCorrect) {
+        expBox.classList.add('bg-emerald-500/10', 'border-emerald-400/30');
+        title.innerHTML = '<span class="text-emerald-400">إجابة صحيحة! أحسنت 👏</span>';
+      } else {
+        expBox.classList.add('bg-rose-500/10', 'border-rose-400/30');
+        title.innerHTML = '<span class="text-rose-400">إجابة خاطئة — ولا يهمك!</span>';
+      }
+      text.textContent = q.explanation;
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.textContent = currentQuizIndex < bank.length - 1 ? 'السؤال التالي ←' : 'عرض النتيجة النهائية 🏆';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function showQuizResult() {
+      const bank = getActiveQuizBank();
+      document.getElementById('quizQuestionBox').classList.add('hidden');
+      document.getElementById('quizResultBox').classList.remove('hidden');
+      document.getElementById('quizFinalScore').textContent = quizScore + ' / ' + bank.length;
+
+      const ratio = quizScore / bank.length;
+      const emoji = document.getElementById('quizResultEmoji');
+      const title = document.getElementById('quizResultTitle');
+      const sub = document.getElementById('quizResultSubtitle');
+
+      if (ratio === 1) {
+        emoji.textContent = '🏆';
+        title.textContent = 'علامة كاملة! بطل!';
+        sub.textContent = 'إجاباتك كلها صح 100%، استمر على المستوى الرائع ده.';
+      } else if (ratio >= 0.6) {
+        emoji.textContent = '🔥';
+        title.textContent = 'ممتاز جداً!';
+        sub.textContent = 'أداء رائع، راجع الكروت عشان تجيب العلامة الكاملة المرة الجاية.';
+      } else {
+        emoji.textContent = '💪';
+        title.textContent = 'محاولة كويسة!';
+        sub.textContent = 'خد لفة في قسم "الجرعة اليومية" وارجع جرب تاني.';
+      }
+    }
+
+    // ==================== FLASHCARDS ====================
+    function renderFlashcard() {
+      const card = document.getElementById('flashcard');
+      const item = currentFlashcards[currentFcIndex];
+      if (!item || !card) return;
+
+      card.classList.remove('flipped');
+      document.getElementById('fcCounter').textContent = 'كارت ' + (currentFcIndex + 1) + ' من ' + currentFlashcards.length;
+      document.getElementById('fcCategoryBadge').textContent = item.category;
+      document.getElementById('fcWord').textContent = item.word;
+      document.getElementById('fcPhonetic').textContent = item.phonetic;
+      document.getElementById('fcMeaning').textContent = item.meaning;
+      document.getElementById('fcExampleEn').textContent = item.exampleEn;
+      document.getElementById('fcExampleAr').textContent = item.exampleAr;
+    }
+
+    function moveFlashcard(step) {
+      const len = currentFlashcards.length;
+      currentFcIndex = (currentFcIndex + step + len) % len;
+      renderFlashcard();
+    }
+
+    function initFlashcards() {
+      const card = document.getElementById('flashcard');
+      const container = document.getElementById('flashcardContainer');
+
+      container.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const wasFlipped = card.classList.contains('flipped');
+        card.classList.toggle('flipped');
+        if (!wasFlipped) {
+          const word = currentFlashcards[currentFcIndex].word;
+          if (!reviewedCardWords.has(word)) {
+            reviewedCardWords.add(word);
+            awardXp(5, 'مراجعة كارت');
+          }
+        }
+      });
+
+      // Touch swipe navigation on mobile
+      let touchStartX = 0;
+      container.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      container.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 55) {
+          moveFlashcard(dx > 0 ? -1 : 1);
+        }
+      }, { passive: true });
+
+      document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakEnglish(currentFlashcards[currentFcIndex].word);
+      });
+
+      document.getElementById('fcPrevBtn').addEventListener('click', () => moveFlashcard(-1));
+      document.getElementById('fcNextBtn').addEventListener('click', () => moveFlashcard(1));
+      document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+        currentFlashcards = [...currentFlashcards].sort(() => Math.random() - 0.5);
+        currentFcIndex = 0;
+        renderFlashcard();
+        showToast('تم خلط الكروت عشوائياً 🔀');
+      });
+
+      document.querySelectorAll('.fc-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFcFilter = btn.dataset.fc;
+          document.querySelectorAll('.fc-filter-btn').forEach((b) => {
+            b.className = b.dataset.fc === currentFcFilter
+              ? 'fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold btn-gold'
+              : 'fc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold glass-chip text-zinc-300';
+          });
+          currentFlashcards = currentFcFilter === 'الكل'
+            ? [...flashcardsData]
+            : flashcardsData.filter((c) => c.group === currentFcFilter);
+          currentFcIndex = 0;
+          renderFlashcard();
+        });
+      });
+
+      renderFlashcard();
+    }
+
+    // ==================== INITIALIZATION ====================
+    function initApp() {
+      const tgHandle = getTelegramHandle();
+      const footerLink = document.getElementById('footerTelegramLink');
+      const footerText = document.getElementById('footerTelegramText');
+      if (footerLink) footerLink.href = 'https://t.me/' + tgHandle;
+      if (footerText) footerText.textContent = '@' + tgHandle;
+
+      initStreak();
+      initTabs();
+      renderXpUI();
+      renderWordOfTheDay();
+      updateCounts();
+      renderCategoryFilters();
+      renderLessons();
+      renderEngineering();
+      renderMedical();
+      renderQuizQuestion();
+      initFlashcards();
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLessons();
+      });
+
+      document.getElementById('engSearchInput').addEventListener('input', (e) => {
+        engSearchQuery = e.target.value;
+        renderEngineering();
+      });
+
+      document.getElementById('medSearchInput').addEventListener('input', (e) => {
+        medSearchQuery = e.target.value;
+        renderMedical();
+      });
+
+      // Quiz mode controls
+      document.getElementById('quizModeTextBtn').addEventListener('click', () => setQuizMode('text'));
+      document.getElementById('quizModeListenBtn').addEventListener('click', () => setQuizMode('listening'));
+
+      const playCurrentListening = (rate = 0.92) => {
+        const q = listeningQuestions[currentQuizIndex];
+        if (q) speakEnglish(q.spokenText, rate);
+      };
+      document.getElementById('listenPlayBtn').addEventListener('click', () => playCurrentListening(0.92));
+      document.getElementById('listenNormalBtn').addEventListener('click', () => playCurrentListening(0.92));
+      document.getElementById('listenSlowBtn').addEventListener('click', () => playCurrentListening(0.68));
+
+      document.getElementById('quizNextBtn').addEventListener('click', () => {
+        const bank = getActiveQuizBank();
+        if (currentQuizIndex < bank.length - 1) {
+          currentQuizIndex += 1;
+          renderQuizQuestion();
+        } else {
+          showQuizResult();
+        }
+      });
+
+      document.getElementById('quizRestartBtn').addEventListener('click', () => {
+        currentQuizIndex = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+      });
+
+      // Close modals when clicking dark backdrop or pressing Escape
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.add('hidden');
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+  <!-- ==================== CLOUD BACKEND & ADMIN MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      signInAnonymously,
+      signInWithCustomToken,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc, addDoc, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const appId = typeof __app_id !== 'undefined'
+      ? __app_id
+      : ((window.SITE_CONFIG && window.SITE_CONFIG.appId) || 'english-shot-default');
+    const ADMIN_EMAIL = String((window.SITE_CONFIG && window.SITE_CONFIG.adminEmail) || '').trim().toLowerCase();
+    const ADMIN_PIN = String((window.SITE_CONFIG && window.SITE_CONFIG.adminPin) || '5050');
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let userDisplayName = '';
+    let userPhotoURL = '';
+    let authInFlight = false;
+    let unsubscribeFns = [];
+    const localLeaderboard = [];
+
+    function isAdminGoogleAccount(user) {
+      if (!user || user.isAnonymous || !user.email || !ADMIN_EMAIL) return false;
+      return user.email.trim().toLowerCase() === ADMIN_EMAIL;
+    }
+
+    function clearCollectionListeners() {
+      unsubscribeFns.forEach((fn) => {
+        try { fn(); } catch {}
+      });
+      unsubscribeFns = [];
+    }
+
+    // Safe Firebase initialization (preserves returning Google users across reloads)
+    async function initCloudBackend() {
+      try {
+        const rawExternal = window.SITE_CONFIG && window.SITE_CONFIG.externalFirebaseConfig;
+        let firebaseConfig = null;
+
+        if (rawExternal) {
+          firebaseConfig = typeof rawExternal === 'string' ? JSON.parse(rawExternal) : rawExternal;
+        } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          firebaseConfig = JSON.parse(__firebase_config);
+        }
+
+        if (!firebaseConfig) {
+          console.info('No cloud config detected — running smoothly in local session mode.');
+          syncAdminAccessUI();
+          return;
+        }
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Wait for persisted session before falling back to Anonymous sign-in
+        const existingUser = await new Promise((resolve) => {
+          const unsub = onAuthStateChanged(auth, (u) => {
+            unsub();
+            resolve(u);
+          });
+        });
+
+        if (existingUser) {
+          currentUser = existingUser;
+        } else if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (currentUser) {
+          if (!currentUser.isAnonymous && currentUser.displayName) {
+            userDisplayName = currentUser.displayName;
+          }
+          userPhotoURL = (!currentUser.isAnonymous && currentUser.photoURL) ? currentUser.photoURL : '';
+          await loadUserProfile();
+          subscribeToAllCollections();
+          updateAuthUI();
+        }
+      } catch (err) {
+        console.warn('Cloud backend unavailable, running in local mode:', err);
+        syncAdminAccessUI();
+      }
+    }
+
+    async function signInWithGoogle(triggerBtn = null) {
+      if (authInFlight) return;
+      if (!auth) {
+        window.showAppToast('تسجيل الدخول بـ Google يتطلب اتصالاً بخدمة Firebase حالياً');
+        return;
+      }
+
+      authInFlight = true;
+      const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.innerHTML = '<span>جاري فتح Google...</span>';
+      }
+
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const cred = await signInWithPopup(auth, provider);
+        currentUser = cred.user;
+        userDisplayName = cred.user.displayName || (cred.user.email ? cred.user.email.split('@')[0] : 'متعلم');
+        userPhotoURL = cred.user.photoURL || '';
+
+        // Reset local session cache so the newly signed-in Google profile loads cleanly
+        if (window.resetLocalUserData) window.resetLocalUserData();
+        clearCollectionListeners();
+        await loadUserProfile();
+        await saveUserProfile(userDisplayName, true);
+        subscribeToAllCollections();
+        updateAuthUI();
+
+        const authModal = document.getElementById('authModal');
+        if (authModal && !authModal.classList.contains('hidden')) {
+          authModal.classList.add('hidden');
+        }
+        window.showAppToast(
+          isAdminGoogleAccount(currentUser)
+            ? 'أهلاً بك يا مشرف الموقع 👑 تم تفعيل لوحة الإدارة!'
+            : 'أهلاً بك يا ' + userDisplayName + '! تم تسجيل الدخول بـ Google ✅'
+        );
+      } catch (err) {
+        console.warn('Google sign-in error:', err);
+        const code = err && err.code ? err.code : '';
+        if (code === 'auth/popup-closed-by-user') {
+          window.showAppToast('تم إلغاء تسجيل الدخول');
+        } else if (code === 'auth/popup-blocked') {
+          window.showAppToast('المتصفح حظر نافذة Google — اسمح بالنوافذ المنبثقة');
+        } else if (code === 'auth/unauthorized-domain') {
+          window.showAppToast('الدومين ده غير مضاف في Authorized domains داخل Firebase');
+        } else if (code === 'auth/operation-not-allowed') {
+          window.showAppToast('تأكد من تفعيل Google في Authentication داخل Firebase');
+        } else {
+          window.showAppToast('تعذّر تسجيل الدخول بحساب Google، جرب مرة أخرى');
+        }
+      } finally {
+        authInFlight = false;
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = originalHtml;
+        }
+      }
+    }
+
+    async function loadUserProfile() {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.name) {
+            userDisplayName = data.name;
+          }
+          if (Array.isArray(data.bookmarks) && window.syncBookmarksFromCloud) {
+            window.syncBookmarksFromCloud(data.bookmarks);
+          }
+          if (typeof data.xp === 'number' && window.syncXpFromCloud) {
+            window.syncXpFromCloud(data.xp);
+          }
+          if (data.streak && typeof data.streak.count === 'number' && window.syncStreakFromCloud) {
+            window.syncStreakFromCloud(data.streak);
+          }
+        }
+        updateAuthUI();
+      } catch (err) {
+        console.warn('Failed to load profile:', err);
+      }
+    }
+
+    async function saveUserProfile(name, silent = false) {
+      userDisplayName = name;
+      updateAuthUI();
+
+      const xpVal = window.getCurrentXp ? window.getCurrentXp() : 0;
+      const levelTitle = window.getCurrentLevelTitle ? window.getCurrentLevelTitle() : 'مبتدئ 🌱';
+
+      if (!db || !currentUser) {
+        // Reflect in local leaderboard during standalone session
+        const myId = 'local-user';
+        const existingIdx = localLeaderboard.findIndex((e) => e.uid === myId);
+        const entry = { uid: myId, name, xp: xpVal, level: levelTitle };
+        if (existingIdx >= 0) localLeaderboard[existingIdx] = entry;
+        else localLeaderboard.push(entry);
+        localLeaderboard.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+        if (window.renderLeaderboardList) window.renderLeaderboardList(localLeaderboard, myId);
+        if (!silent) window.showAppToast('أهلاً بك يا ' + name + '! ✅');
+        return;
+      }
+
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+        await setDoc(ref, { name, photoURL: userPhotoURL || '', updatedAt: Date.now() }, { merge: true });
+        await setDoc(
+          doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', currentUser.uid),
+          { name, xp: xpVal, level: levelTitle, uid: currentUser.uid, updatedAt: Date.now() },
+          { merge: true }
+        );
+        if (!silent) window.showAppToast('أهلاً بك يا ' + name + '! تم حفظ حسابك ✅');
+      } catch (err) {
+        if (!silent) window.showAppToast('تعذّر حفظ الحساب على السحابة حالياً');
+      }
+    }
+
+    window.saveBookmarksToCloud = async function (bookmarksArr) {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+        await setDoc(ref, { bookmarks: bookmarksArr }, { merge: true });
+      } catch (err) {
+        console.warn('saveBookmarksToCloud error:', err);
+      }
+    };
+
+    window.saveStreakToCloud = async function (streakObj) {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+        await setDoc(ref, { streak: streakObj }, { merge: true });
+      } catch (err) {
+        console.warn('saveStreakToCloud error:', err);
+      }
+    };
+
+    window.saveXpToCloud = async function (xp, levelTitle) {
+      if (!db || !currentUser) {
+        if (userDisplayName) {
+          const myId = 'local-user';
+          const existingIdx = localLeaderboard.findIndex((e) => e.uid === myId);
+          const entry = { uid: myId, name: userDisplayName, xp, level: levelTitle };
+          if (existingIdx >= 0) localLeaderboard[existingIdx] = entry;
+          else localLeaderboard.push(entry);
+          localLeaderboard.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+          if (window.renderLeaderboardList) window.renderLeaderboardList(localLeaderboard, myId);
+        }
+        return;
+      }
+
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+        await setDoc(ref, { xp, updatedAt: Date.now() }, { merge: true });
+        if (userDisplayName) {
+          await setDoc(
+            doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', currentUser.uid),
+            { name: userDisplayName, xp, level: levelTitle, uid: currentUser.uid, updatedAt: Date.now() },
+            { merge: true }
+          );
+        }
+      } catch (err) {
+        console.warn('saveXpToCloud error:', err);
+      }
+    };
+
+    function subscribeToAllCollections() {
+      if (!db || !currentUser) return;
+      clearCollectionListeners();
+
+      unsubscribeFns.push(onSnapshot(
+        collection(db, 'artifacts', appId, 'public', 'data', 'daily_lessons'),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (window.mergeCloudLessons) window.mergeCloudLessons(items);
+        },
+        (error) => console.warn('daily_lessons snapshot error:', error)
+      ));
+
+      unsubscribeFns.push(onSnapshot(
+        collection(db, 'artifacts', appId, 'public', 'data', 'engineering_terms'),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (window.mergeCloudEngineering) window.mergeCloudEngineering(items);
+        },
+        (error) => console.warn('engineering_terms snapshot error:', error)
+      ));
+
+      unsubscribeFns.push(onSnapshot(
+        collection(db, 'artifacts', appId, 'public', 'data', 'medical_terms'),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (window.mergeCloudMedical) window.mergeCloudMedical(items);
+        },
+        (error) => console.warn('medical_terms snapshot error:', error)
+      ));
+
+      unsubscribeFns.push(onSnapshot(
+        collection(db, 'artifacts', appId, 'public', 'data', 'quiz_questions'),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (window.mergeCloudQuizzes) window.mergeCloudQuizzes(items);
+        },
+        (error) => console.warn('quiz_questions snapshot error:', error)
+      ));
+
+      unsubscribeFns.push(onSnapshot(
+        collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard'),
+        (snapshot) => {
+          const entries = [];
+          snapshot.forEach((d) => entries.push({ id: d.id, ...d.data() }));
+          entries.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+          if (window.renderLeaderboardList) {
+            window.renderLeaderboardList(entries, currentUser ? currentUser.uid : '');
+          }
+        },
+        (error) => console.warn('leaderboard snapshot error:', error)
+      ));
+    }
+
+    function syncAdminAccessUI() {
+      const openAddBtn = document.getElementById('openAddLessonBtn');
+      const guardBox = document.getElementById('adminGuardBox');
+      const verifiedBox = document.getElementById('adminVerifiedBox');
+      const adminForm = document.getElementById('addLessonForm');
+      const emailHint = document.getElementById('adminEmailHint');
+      const wrongMsg = document.getElementById('adminWrongEmailMsg');
+
+      const isAdmin = isAdminGoogleAccount(currentUser);
+      const isSignedInWithGoogle = Boolean(currentUser && !currentUser.isAnonymous);
+
+      if (emailHint) emailHint.textContent = ADMIN_EMAIL;
+
+      // Only reveal the quick admin button in the main UI for the verified admin account
+      if (openAddBtn) {
+        openAddBtn.classList.toggle('hidden', !isAdmin);
+      }
+
+      if (!guardBox || !verifiedBox || !adminForm) return;
+
+      // When Firebase is connected, require the verified admin Google account to unlock the form
+      if (db && !isAdmin) {
+        guardBox.classList.remove('hidden');
+        verifiedBox.classList.add('hidden');
+        adminForm.classList.add('hidden');
+        if (wrongMsg) wrongMsg.classList.toggle('hidden', !isSignedInWithGoogle);
+      } else {
+        guardBox.classList.add('hidden');
+        verifiedBox.classList.toggle('hidden', !isAdmin);
+        adminForm.classList.remove('hidden');
+      }
+    }
+
+    function updateAuthUI() {
+      const btnText = document.getElementById('authBtnText');
+      const btnAvatar = document.getElementById('authBtnAvatar');
+      const btnIcon = document.getElementById('authBtnIcon');
+      const profileView = document.getElementById('authProfileView');
+      const signedOutView = document.getElementById('authSignedOutView');
+      const nameEl = document.getElementById('profileDisplayName');
+      const emailEl = document.getElementById('profileEmail');
+      const adminBadge = document.getElementById('profileAdminBadge');
+      const avatarImg = document.getElementById('profileAvatar');
+      const avatarFallback = document.getElementById('profileAvatarFallback');
+      const guestToGoogleBtn = document.getElementById('guestToGoogleBtn');
+      const idEl = document.getElementById('profileUserId');
+
+      if (!btnText || !profileView || !signedOutView || !nameEl || !idEl) return;
+
+      const isGoogleUser = Boolean(currentUser && !currentUser.isAnonymous);
+      const isAdmin = isAdminGoogleAccount(currentUser);
+
+      if (userDisplayName || isGoogleUser) {
+        const display = userDisplayName || (currentUser.email ? currentUser.email.split('@')[0] : 'متعلم');
+        btnText.textContent = display;
+        profileView.classList.remove('hidden');
+        signedOutView.classList.add('hidden');
+        nameEl.textContent = display;
+        idEl.textContent = isGoogleUser ? 'حساب Google مرتبط ✓' : (currentUser ? 'ID: ' + currentUser.uid : 'جلسة محلية');
+
+        if (emailEl) {
+          if (isGoogleUser && currentUser.email) {
+            emailEl.textContent = currentUser.email;
+            emailEl.classList.remove('hidden');
+          } else {
+            emailEl.classList.add('hidden');
+          }
+        }
+        if (adminBadge) adminBadge.classList.toggle('hidden', !isAdmin);
+        if (guestToGoogleBtn) guestToGoogleBtn.classList.toggle('hidden', isGoogleUser || !db);
+
+        if (userPhotoURL) {
+          if (btnAvatar) { btnAvatar.src = userPhotoURL; btnAvatar.classList.remove('hidden'); }
+          if (btnIcon) btnIcon.classList.add('hidden');
+          if (avatarImg) { avatarImg.src = userPhotoURL; avatarImg.classList.remove('hidden'); }
+          if (avatarFallback) avatarFallback.classList.add('hidden');
+        } else {
+          if (btnAvatar) btnAvatar.classList.add('hidden');
+          if (btnIcon) btnIcon.classList.remove('hidden');
+          if (avatarImg) avatarImg.classList.add('hidden');
+          if (avatarFallback) avatarFallback.classList.remove('hidden');
+        }
+      } else {
+        btnText.textContent = 'دخول';
+        profileView.classList.add('hidden');
+        signedOutView.classList.remove('hidden');
+        if (btnAvatar) btnAvatar.classList.add('hidden');
+        if (btnIcon) btnIcon.classList.remove('hidden');
+      }
+
+      syncAdminAccessUI();
+    }
+
+    function setupModalsAndAdmin() {
+      initCloudBackend();
+
+      // Auth Modal
+      const authModal = document.getElementById('authModal');
+      document.getElementById('openAuthBtn').addEventListener('click', () => {
+        updateAuthUI();
+        authModal.classList.remove('hidden');
+      });
+      document.getElementById('closeAuthModal').addEventListener('click', () => authModal.classList.add('hidden'));
+
+      const googleBtn = document.getElementById('googleSignInBtn');
+      const guestToGoogleBtn = document.getElementById('guestToGoogleBtn');
+      if (googleBtn) googleBtn.addEventListener('click', () => signInWithGoogle(googleBtn));
+      if (guestToGoogleBtn) guestToGoogleBtn.addEventListener('click', () => signInWithGoogle(guestToGoogleBtn));
+
+      document.getElementById('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('authNameInput').value.trim();
+        if (!name) return;
+        await saveUserProfile(name);
+        authModal.classList.add('hidden');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        try {
+          if (auth && currentUser && !currentUser.isAnonymous) {
+            clearCollectionListeners();
+            await signOut(auth);
+            if (window.resetLocalUserData) window.resetLocalUserData();
+            const anonCred = await signInAnonymously(auth);
+            currentUser = anonCred.user;
+            subscribeToAllCollections();
+          }
+        } catch (err) {
+          console.warn('Logout error:', err);
+        }
+        userDisplayName = '';
+        userPhotoURL = '';
+        updateAuthUI();
+        authModal.classList.add('hidden');
+        window.showAppToast('تم تسجيل الخروج بنجاح');
+      });
+
+      // XP & Leaderboard Modal
+      const xpModal = document.getElementById('xpModal');
+      document.getElementById('openXpModalBtn').addEventListener('click', () => {
+        if (window.updateXpUI) window.updateXpUI();
+        xpModal.classList.remove('hidden');
+      });
+      document.getElementById('closeXpModal').addEventListener('click', () => xpModal.classList.add('hidden'));
+
+      // Multi-Section Admin Panel (locked to owner's Google account + PIN)
+      const addModal = document.getElementById('addLessonModal');
+      const openAddBtn = document.getElementById('openAddLessonBtn');
+      const adminLockBtn = document.getElementById('adminLockBtn');
+      const adminGoogleBtn = document.getElementById('adminGoogleSignInBtn');
+      const contentTypeSelect = document.getElementById('adminContentType');
+      const fieldsDaily = document.getElementById('adminFieldsDaily');
+      const fieldsTerm = document.getElementById('adminFieldsTerm');
+      const fieldsQuiz = document.getElementById('adminFieldsQuiz');
+      const termCatSelect = document.getElementById('newTermCategory');
+
+      if (adminGoogleBtn) adminGoogleBtn.addEventListener('click', () => signInWithGoogle(adminGoogleBtn));
+
+      const engSubCats = ['Statics & Mechanics', 'Math & Physics', 'Chemistry & Materials', 'Computing & ICT', 'Drawing & Design'];
+      const medSubCats = ['Anatomy & Body', 'Common Conditions', 'Symptoms & Diagnosis', 'Pharmacy & Treatments'];
+
+      function syncAdminFormFields() {
+        const type = contentTypeSelect.value;
+        fieldsDaily.classList.toggle('hidden', type !== 'daily');
+        fieldsTerm.classList.toggle('hidden', type !== 'engineering' && type !== 'medical');
+        fieldsQuiz.classList.toggle('hidden', type !== 'quiz');
+
+        if (type === 'engineering') {
+          termCatSelect.innerHTML = engSubCats.map((c) => `<option value="${c}">${c}</option>`).join('');
+        } else if (type === 'medical') {
+          termCatSelect.innerHTML = medSubCats.map((c) => `<option value="${c}">${c}</option>`).join('');
+        }
+      }
+
+      contentTypeSelect.addEventListener('change', syncAdminFormFields);
+      syncAdminFormFields();
+
+      adminLockBtn.addEventListener('click', () => {
+        syncAdminAccessUI();
+        syncAdminFormFields();
+        addModal.classList.remove('hidden');
+      });
+
+      openAddBtn.addEventListener('click', () => {
+        syncAdminAccessUI();
+        syncAdminFormFields();
+        addModal.classList.remove('hidden');
+      });
+
+      document.getElementById('closeAddLessonModal').addEventListener('click', () => addModal.classList.add('hidden'));
+
+      document.getElementById('addLessonForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (db && !isAdminGoogleAccount(currentUser)) {
+          window.showAppToast('صلاحية الإضافة مقفولة! سجّل الدخول بحساب Google الخاص بالمشرف أولاً 🔒');
+          syncAdminAccessUI();
+          return;
+        }
+
+        const enteredPin = document.getElementById('adminPinInput').value.trim();
+        if (enteredPin !== ADMIN_PIN) {
+          window.showAppToast('رمز المشرف غير صحيح! الإضافة خاصة بك فقط 🔒');
+          return;
+        }
+
+        const type = contentTypeSelect.value;
+        const submitBtn = document.getElementById('submitLessonBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري النشر...';
+
+        try {
+          let colName = '';
+          let payload = null;
+          let localAddFn = null;
+          let successMsg = '';
+
+          if (type === 'daily') {
+            const category = document.getElementById('newLessonCategory').value;
+            const titleEn = document.getElementById('newLessonTitleEn').value.trim();
+            const titleAr = document.getElementById('newLessonTitleAr').value.trim();
+            const summary = document.getElementById('newLessonSummary').value.trim();
+            const exampleEn = document.getElementById('newLessonExampleEn').value.trim();
+            if (!titleEn || !titleAr || !summary || !exampleEn) {
+              window.showAppToast('يرجى ملء جميع حقول الجرعة اليومية');
+              return;
+            }
+            colName = 'daily_lessons';
+            payload = {
+              category,
+              titleEn,
+              titleAr,
+              summary,
+              points: [{ label: 'مثال تطبيقي', desc: summary, example: exampleEn }],
+              speakText: titleEn + '. ' + exampleEn,
+              author: userDisplayName || 'English Shot',
+              createdAt: Date.now()
+            };
+            localAddFn = window.addLocalLesson;
+            successMsg = 'تم نشر الجرعة الجديدة للجميع! ✨';
+          } else if (type === 'engineering' || type === 'medical') {
+            const category = document.getElementById('newTermCategory').value;
+            const termEn = document.getElementById('newTermEn').value.trim();
+            const termAr = document.getElementById('newTermAr').value.trim();
+            const explanation = document.getElementById('newTermExplanation').value.trim();
+            const exampleEn = document.getElementById('newTermExampleEn').value.trim();
+            const exampleAr = document.getElementById('newTermExampleAr').value.trim();
+            if (!termEn || !termAr || !explanation || !exampleEn) {
+              window.showAppToast('يرجى ملء حقول المصطلح الأساسية');
+              return;
+            }
+            colName = type === 'engineering' ? 'engineering_terms' : 'medical_terms';
+            payload = { category, termEn, termAr, explanation, exampleEn, exampleAr, createdAt: Date.now() };
+            localAddFn = type === 'engineering' ? window.addLocalEngineering : window.addLocalMedical;
+            successMsg = type === 'engineering' ? 'تم نشر المصطلح الهندسي! ⚙️' : 'تم نشر المصطلح الطبي! 🩺';
+          } else if (type === 'quiz') {
+            const tag = document.getElementById('newQuizTag').value;
+            const correct = parseInt(document.getElementById('newQuizCorrect').value, 10);
+            const promptEn = document.getElementById('newQuizPromptEn').value.trim();
+            const opt0 = document.getElementById('newQuizOpt0').value.trim();
+            const opt1 = document.getElementById('newQuizOpt1').value.trim();
+            const opt2 = document.getElementById('newQuizOpt2').value.trim();
+            const explanation = document.getElementById('newQuizExplanation').value.trim();
+            if (!promptEn || !opt0 || !opt1 || !opt2 || !explanation) {
+              window.showAppToast('يرجى ملء السؤال وجميع الاختيارات والشرح');
+              return;
+            }
+            colName = 'quiz_questions';
+            payload = { tag, promptEn, options: [opt0, opt1, opt2], correct, explanation, createdAt: Date.now() };
+            localAddFn = window.addLocalQuiz;
+            successMsg = 'تم نشر سؤال الكويز الجديد! 📝';
+          }
+
+          if (db && currentUser) {
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', colName), payload);
+          } else if (localAddFn) {
+            localAddFn(payload);
+          }
+          window.showAppToast(successMsg);
+          e.target.reset();
+          contentTypeSelect.value = type;
+          syncAdminFormFields();
+          addModal.classList.add('hidden');
+        } catch (err) {
+          console.warn('Publish error:', err);
+          if (err && err.code === 'permission-denied') {
+            window.showAppToast('تم رفض الإضافة من قاعدة البيانات — تأكد من حساب المشرف وقواعد Firestore 🔒');
+          } else {
+            window.showAppToast('تعذّر النشر حالياً، يرجى المحاولة مجدداً');
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'نشر المحتوى للجميع 🚀';
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupModalsAndAdmin);
+    } else {
+      setupModalsAndAdmin();
+    }
+  </script>
+</body>
+</html>
