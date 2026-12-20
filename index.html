@@ -6,10 +6,10 @@
   <title>English Shot - جرعة إنجليزي يومية</title>
 
   <!-- SEO & Social Sharing Meta Tags -->
-  <meta name="description" content="منصة English Shot لتعلّم الإنجليزية اليومية والهندسية والطبية مع نطق صوتي فوري، قاموس ذكي، كروت مراجعة تفاعلية، واختبارات." />
+  <meta name="description" content="منصة English Shot لتعلّم الإنجليزية اليومية والهندسية والطبية مع نطق صوتي فوري، قاموس ذكي، كروت مراجعة تفاعلية، اختبارات، وترتيب الأوائل." />
   <meta name="theme-color" content="#030305" />
   <meta property="og:title" content="English Shot - جرعة إنجليزي يومية" />
-  <meta property="og:description" content="تعلّم المصطلحات اليومية والهندسية والطبية مع نطق صوتي، قاموس ذكي، كروت مراجعة واختبارات تفاعلية." />
+  <meta property="og:description" content="تعلّم المصطلحات اليومية والهندسية والطبية مع نطق صوتي، قاموس ذكي، كروت مراجعة، اختبارات تفاعلية وترتيب الأوائل." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sayed8fa-prog.github.io/english-shot/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -111,29 +111,36 @@
 
   <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/85 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-black font-black text-lg shadow-lg shadow-amber-500/20 shrink-0">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-black font-black text-base sm:text-lg shadow-lg shadow-amber-500/20 shrink-0">
           ES
         </div>
         <div class="min-w-0">
-          <h1 class="en-text text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
+          <h1 class="en-text text-base sm:text-xl font-extrabold tracking-tight text-white leading-none">
             ENGLISH <span class="text-amber-400">SHOT</span>
           </h1>
           <p class="text-[11px] text-zinc-400 truncate mt-0.5">جرعة إنجليزي يومية • @EnglishShot_EG</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="xpBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a id="headerTelegramLink" href="https://t.me/EnglishShot_EG" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition whitespace-nowrap">
+          <span>✈️</span>
+          <span class="hidden sm:inline">انضم لقناة التليجرام</span>
+          <span class="sm:hidden">تليجرام</span>
+        </a>
+        <button id="xpBadge" type="button" title="اضغط لعرض ترتيب المتفاعلين حسب نقاط XP"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 hover:border-amber-400/60 transition whitespace-nowrap cursor-pointer">
           ⚡ 0 XP
-        </span>
+        </button>
         <button id="authOpenBtn" type="button"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition">
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition whitespace-nowrap">
           👤 دخول
         </button>
         <button id="adminToggleBtn" type="button"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-white/10 hover:border-amber-500/30 transition">
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition whitespace-nowrap">
           🔒 إدارة
         </button>
       </div>
@@ -252,6 +259,9 @@
       </button>
       <button type="button" data-tab="flashcards" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">
         🃏 كروت المراجعة
+      </button>
+      <button type="button" data-tab="leaderboard" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">
+        🏆 الأوائل
       </button>
     </div>
 
@@ -451,6 +461,51 @@
       </div>
     </section>
 
+    <!-- Leaderboard (ترتيب الأوائل) Section -->
+    <section id="leaderboardSection" class="hidden scroll-mt-24 space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-6 border border-amber-500/25 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">🏆 ترتيب الأوائل</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              ترتيب الأعضاء النشطين حسب نقاط <span class="text-amber-400 font-bold">XP</span> ثم عدد الكروت المتقنة <span class="text-emerald-400 font-bold">✅</span> والمفضلة <span class="text-rose-400 font-bold">⭐</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="leaderboardSyncBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10">
+              💾 عرض محلي
+            </span>
+            <span id="leaderboardRankBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+              ترتيبك: ابدأ نشاطك
+            </span>
+          </div>
+        </div>
+
+        <!-- Guest Sign-in Callout -->
+        <div id="leaderboardGuestHint" class="hidden rounded-xl p-3.5 border border-sky-500/30 bg-sky-500/10 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-sky-200 font-bold">
+            ✨ سجّل دخولك بحساب <span class="en-text inline text-white">Google</span> ليظهر اسمك وترتيبك في لوحة الأوائل العالمية!
+          </p>
+          <button type="button" onclick="document.getElementById('authOpenBtn')?.click()"
+            class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold transition shrink-0">
+            تسجيل الدخول
+          </button>
+        </div>
+
+        <!-- Top 3 Podium -->
+        <div id="leaderboardPodium" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end"></div>
+
+        <!-- Full Ranked List (Top 25) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs sm:text-sm font-extrabold text-zinc-300">قائمة المتصدرين النشطين (أفضل 25)</h3>
+            <span id="leaderboardCountLabel" class="text-[11px] text-zinc-500 font-bold">0 متنافس نشط</span>
+          </div>
+          <div id="leaderboardList" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Floating Audio Control Bar -->
@@ -515,7 +570,7 @@
       <!-- Auth Form View -->
       <div id="authFormView" class="space-y-3">
         <p class="text-xs text-zinc-300 leading-relaxed text-center">
-          سجّل دخولك بحساب <span class="font-bold text-white">Google</span> لاسترجاع ومزامنة نقاطك والمفضلة والكروت المتقنة المرتبطة بحسابك السابق.
+          سجّل دخولك بحساب <span class="font-bold text-white">Google</span> لاسترجاع ومزامنة نقاطك والمفضلة والكروت المتقنة والظهور في ترتيب الأوائل.
         </p>
 
         <!-- Primary Google Sign-In Button -->
@@ -794,7 +849,14 @@
   </div>
 
   <!-- Footer -->
-  <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs text-zinc-500 space-y-1 border-t border-white/5 mt-8">
+  <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs text-zinc-500 space-y-3 border-t border-white/5 mt-8">
+    <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <button id="footerAdminBtn" type="button" onclick="document.getElementById('adminToggleBtn')?.click()"
+        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 font-bold text-[11px] transition">
+        <span>🔒</span>
+        <span>إدارة</span>
+      </button>
+    </div>
     <p>منصة <span class="text-amber-400 font-bold">English Shot</span> لتعلم الإنجليزية اليومية والهندسية والطبية</p>
     <p class="en-text text-center text-zinc-600">@EnglishShot_EG • All rights reserved</p>
   </footer>
@@ -844,6 +906,10 @@
     let lastSpokenHideText = false;
     let toastTimer = null;
     let xp = 0;
+
+    // Leaderboard State (synced from Firestore)
+    let leaderboardEntries = [];
+    let leaderboardCloudSynced = false;
 
     function getLocalProgressKey(user = null) {
       const target = user || window.__esCloud?.user || null;
@@ -948,7 +1014,8 @@
       saveUserProgress: () => saveLocalProgress(null),
       saveLesson: (lesson) => saveLocalLessonUpsert(lesson),
       deleteLesson: (lessonId) => saveLocalLessonDelete(lessonId),
-      saveAnnouncement: () => {}
+      saveAnnouncement: () => {},
+      saveLeaderboard: () => {}
     };
 
     // Sub-category taxonomy inside every main section
@@ -1882,6 +1949,7 @@
       const badge = document.getElementById('xpBadge');
       if (badge) badge.textContent = `⚡ ${xp} XP`;
       window.__esCloud?.saveUserProgress?.();
+      if (currentTab === 'leaderboard') renderLeaderboard();
     }
 
     function updateStatsUI() {
@@ -1953,6 +2021,25 @@
           flashBackBorder: 'border-emerald-400/55 shadow-[0_0_22px_rgba(52,211,153,0.15)]'
         };
       }
+      if (category === 'leaderboard') {
+        return {
+          cardBorder: 'border-amber-400/50 hover:border-amber-300/90 shadow-[0_0_22px_rgba(251,191,36,0.14)]',
+          wotdBorder: 'border-amber-400/50 shadow-[0_0_24px_rgba(251,191,36,0.14)]',
+          headerBg: 'from-amber-400/15 via-yellow-500/5 to-transparent border-amber-400/40',
+          iconBox: 'bg-amber-400/15 border-amber-400/40',
+          badge: 'bg-amber-400/15 text-amber-200 border-amber-400/35',
+          solidBadge: 'bg-gradient-to-l from-amber-400 to-yellow-500 text-black',
+          accentText: 'text-amber-300',
+          subText: 'text-amber-200',
+          exampleBorder: 'border-amber-400',
+          speakBtn: 'bg-amber-500/15 hover:bg-amber-500/30 text-amber-300',
+          chipHover: 'border-amber-500/25 hover:bg-amber-500/20 hover:border-amber-400/65 hover:text-amber-300',
+          sectionDivider: 'border-amber-400/35',
+          activeTab: 'bg-gradient-to-l from-amber-400 to-yellow-500 text-black shadow-[0_0_16px_rgba(251,191,36,0.35)]',
+          flashFrontBorder: 'border-amber-500/40 shadow-[0_0_22px_rgba(245,158,11,0.10)]',
+          flashBackBorder: 'border-amber-400/55 shadow-[0_0_22px_rgba(245,158,11,0.14)]'
+        };
+      }
       return {
         cardBorder: 'border-amber-500/40 hover:border-amber-400/80 shadow-[0_0_18px_rgba(245,158,11,0.08)]',
         wotdBorder: 'border-amber-500/40 shadow-[0_0_24px_rgba(245,158,11,0.10)]',
@@ -1994,7 +2081,7 @@
     function renderSubCategoryBar() {
       const bar = document.getElementById('subCategoryBar');
       if (!bar) return;
-      if (currentTab === 'quiz' || currentTab === 'flashcards' || currentTab === 'all' || currentTab === 'fav') {
+      if (currentTab === 'quiz' || currentTab === 'flashcards' || currentTab === 'leaderboard' || currentTab === 'all' || currentTab === 'fav') {
         bar.classList.add('hidden');
         bar.innerHTML = '';
         return;
@@ -2050,6 +2137,19 @@
       const formatted = formatItemDate(ts);
       if (!formatted) return '';
       return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-zinc-400 border border-white/10">📅 ${escapeHtml(formatted)}</span>`;
+    }
+
+    function buildAvatarHtml(name, photoUrl, sizeClass = 'w-10 h-10', ringClass = 'border-white/20') {
+      const initial = escapeHtml((String(name || 'م').trim().charAt(0) || 'م').toUpperCase());
+      const safeImg = (photoUrl && /^https?:\/\//i.test(photoUrl))
+        ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(name || 'Avatar')}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />`
+        : '';
+      return `
+        <div class="relative ${sizeClass} rounded-full border-2 ${ringClass} bg-amber-500/15 overflow-hidden flex items-center justify-center shrink-0">
+          <span class="font-extrabold text-amber-300 text-sm select-none">${initial}</span>
+          ${safeImg}
+        </div>
+      `;
     }
 
     function copyLessonById(id) {
@@ -2108,6 +2208,215 @@
     function launchSubFlashcards(category, subCategory) {
       switchTab('flashcards');
       initFlashcardsDeck(category, subCategory);
+    }
+
+    // =========================================================================
+    // Leaderboard (ترتيب الأوائل) Renderer
+    // =========================================================================
+    function isActiveLeaderboardEntry(entry) {
+      return Boolean(
+        entry &&
+        ((entry.xp || 0) > 0 || (entry.masteredCount || 0) > 0 || (entry.favCount || 0) > 0)
+      );
+    }
+
+    function getCombinedLeaderboard() {
+      const user = window.__esCloud?.user || null;
+      const isSignedIn = Boolean(user && !user.isAnonymous);
+      const currentUid = isSignedIn ? user.uid : '__local_guest__';
+      const currentName = isSignedIn
+        ? (user.displayName || user.email?.split('@')[0] || 'متعلم English Shot')
+        : 'أنت (زائر)';
+      const currentPhoto = isSignedIn ? (user.photoURL || '') : '';
+
+      const map = new Map();
+      leaderboardEntries.forEach(entry => {
+        if (!entry || !entry.uid) return;
+        const normalized = {
+          uid: entry.uid,
+          displayName: entry.displayName || 'متعلم English Shot',
+          photoURL: entry.photoURL || '',
+          xp: typeof entry.xp === 'number' && Number.isFinite(entry.xp) ? entry.xp : 0,
+          masteredCount: typeof entry.masteredCount === 'number' && Number.isFinite(entry.masteredCount) ? entry.masteredCount : 0,
+          favCount: typeof entry.favCount === 'number' && Number.isFinite(entry.favCount) ? entry.favCount : 0,
+          updatedAt: typeof entry.updatedAt === 'number' ? entry.updatedAt : Date.now()
+        };
+        // Include only members who recorded any activity (XP, mastered cards, or favorites)
+        if (isActiveLeaderboardEntry(normalized)) {
+          map.set(entry.uid, normalized);
+        }
+      });
+
+      // Always reflect the current user's freshest local progress if active
+      const existing = map.get(currentUid);
+      const myEntry = {
+        uid: currentUid,
+        displayName: currentName,
+        photoURL: currentPhoto || existing?.photoURL || '',
+        xp: Math.max(xp, existing?.xp || 0),
+        masteredCount: Math.max(masteredIds.size, existing?.masteredCount || 0),
+        favCount: Math.max(favIds.size, existing?.favCount || 0),
+        updatedAt: existing?.updatedAt || Date.now(),
+        isMe: true
+      };
+      if (isActiveLeaderboardEntry(myEntry)) {
+        map.set(currentUid, myEntry);
+      }
+
+      const sorted = Array.from(map.values())
+        .sort((a, b) => {
+          if (b.xp !== a.xp) return b.xp - a.xp;
+          if (b.masteredCount !== a.masteredCount) return b.masteredCount - a.masteredCount;
+          if (b.favCount !== a.favCount) return b.favCount - a.favCount;
+          return (a.updatedAt || 0) - (b.updatedAt || 0);
+        });
+
+      const myRankIdx = sorted.findIndex(item => item.uid === currentUid);
+      return {
+        sorted,
+        top25: sorted.slice(0, 25),
+        myRank: myRankIdx >= 0 ? myRankIdx + 1 : null,
+        isSignedIn
+      };
+    }
+
+    function renderLeaderboard() {
+      const podiumEl = document.getElementById('leaderboardPodium');
+      const listEl = document.getElementById('leaderboardList');
+      const rankBadge = document.getElementById('leaderboardRankBadge');
+      const syncBadge = document.getElementById('leaderboardSyncBadge');
+      const guestHint = document.getElementById('leaderboardGuestHint');
+      const countLabel = document.getElementById('leaderboardCountLabel');
+      if (!podiumEl || !listEl) return;
+
+      const { sorted, top25, myRank, isSignedIn } = getCombinedLeaderboard();
+
+      if (rankBadge) rankBadge.textContent = myRank ? `ترتيبك: #${myRank}` : 'ترتيبك: ابدأ نشاطك';
+      if (countLabel) countLabel.textContent = `${sorted.length} متنافس نشط`;
+      if (guestHint) guestHint.classList.toggle('hidden', isSignedIn);
+
+      if (syncBadge) {
+        if (leaderboardCloudSynced) {
+          syncBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+          syncBadge.textContent = '☁️ محدّث لحظياً';
+        } else {
+          syncBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10';
+          syncBadge.textContent = '💾 عرض محلي';
+        }
+      }
+
+      // Build Top 3 Podium (displaying 2nd, 1st elevated center, 3rd on desktop)
+      const top3 = top25.slice(0, 3);
+      if (top3.length === 0) {
+        podiumEl.innerHTML = '';
+        podiumEl.classList.add('hidden');
+      } else {
+        podiumEl.classList.remove('hidden');
+        const podiumConfigs = [
+          {
+            rank: 1,
+            medal: '🥇',
+            orderClass: 'sm:order-2 sm:-translate-y-2',
+            wrapClass: 'border-amber-400/60 bg-gradient-to-b from-amber-400/15 via-black/50 to-black/70 shadow-[0_0_24px_rgba(251,191,36,0.16)]',
+            ringClass: 'border-amber-400',
+            avatarSize: 'w-16 h-16',
+            labelColor: 'text-amber-300'
+          },
+          {
+            rank: 2,
+            medal: '🥈',
+            orderClass: 'sm:order-1',
+            wrapClass: 'border-zinc-300/40 bg-gradient-to-b from-zinc-300/10 via-black/50 to-black/70',
+            ringClass: 'border-zinc-300',
+            avatarSize: 'w-14 h-14',
+            labelColor: 'text-zinc-200'
+          },
+          {
+            rank: 3,
+            medal: '🥉',
+            orderClass: 'sm:order-3',
+            wrapClass: 'border-orange-500/40 bg-gradient-to-b from-orange-500/10 via-black/50 to-black/70',
+            ringClass: 'border-orange-400',
+            avatarSize: 'w-14 h-14',
+            labelColor: 'text-orange-300'
+          }
+        ];
+
+        podiumEl.innerHTML = top3.map((entry, idx) => {
+          const cfg = podiumConfigs[idx];
+          return `
+            <div class="${cfg.orderClass} rounded-2xl border ${cfg.wrapClass} p-4 text-center space-y-2.5 transition">
+              <div class="text-2xl leading-none">${cfg.medal}</div>
+              <div class="flex justify-center">
+                ${buildAvatarHtml(entry.displayName, entry.photoURL, cfg.avatarSize, cfg.ringClass)}
+              </div>
+              <div class="space-y-0.5 min-w-0">
+                <p class="text-sm font-extrabold text-white truncate">
+                  ${escapeHtml(entry.displayName)}
+                  ${entry.isMe ? '<span class="mr-1 px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px]">أنت</span>' : ''}
+                </p>
+                <p class="text-[11px] font-bold ${cfg.labelColor}">المركز #${cfg.rank}</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">⚡ ${entry.xp} XP</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">✅ ${entry.masteredCount}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (top25.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-xl bg-black/40 border border-white/10 p-6 text-center space-y-3">
+            <p class="text-xs sm:text-sm text-zinc-300 font-bold">لا توجد نتائج نشاط بعد — كن أول متصدر حسب نقاط XP!</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" onclick="switchTab('quiz')"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold transition">
+                🎯 ابدأ اختبار (+10 XP)
+              </button>
+              <button type="button" onclick="switchTab('flashcards')"
+                class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
+                🃏 راجع الكروت (+5 XP)
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = top25.map((entry, idx) => {
+        const rank = idx + 1;
+        const medal = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : `#${rank}`));
+        const rowClass = entry.isMe
+          ? 'border-amber-400/55 bg-amber-500/10'
+          : 'border-white/10 bg-black/40 hover:bg-white/[0.04]';
+        const ringClass = rank === 1
+          ? 'border-amber-400'
+          : (rank === 2 ? 'border-zinc-300' : (rank === 3 ? 'border-orange-400' : 'border-white/20'));
+        const favMeta = (entry.favCount || 0) > 0 ? ` • ⭐ ${entry.favCount} مفضلة` : '';
+
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-xl border ${rowClass} px-3.5 py-2.5 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 text-center text-sm font-extrabold ${rank <= 3 ? 'text-amber-300' : 'text-zinc-400'} shrink-0">
+                ${medal}
+              </span>
+              ${buildAvatarHtml(entry.displayName, entry.photoURL, 'w-10 h-10', ringClass)}
+              <div class="min-w-0">
+                <p class="text-sm font-extrabold text-white truncate">
+                  ${escapeHtml(entry.displayName)}
+                  ${entry.isMe ? '<span class="mr-1 px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px]">أنت</span>' : ''}
+                </p>
+                <p class="text-[11px] text-zinc-400">✅ ${entry.masteredCount} كارت متقَن${favMeta}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap shrink-0">
+              ⚡ ${entry.xp} XP
+            </span>
+          </div>
+        `;
+      }).join('');
     }
 
     // =========================================================================
@@ -2630,7 +2939,7 @@
       const emptyEl = document.getElementById('emptyState');
       if (!container || !emptyEl) return;
 
-      if (currentTab === 'quiz' || currentTab === 'flashcards') {
+      if (currentTab === 'quiz' || currentTab === 'flashcards' || currentTab === 'leaderboard') {
         container.classList.add('hidden');
         emptyEl.classList.add('hidden');
         return;
@@ -2756,11 +3065,14 @@
 
       document.getElementById('quizSection')?.classList.toggle('hidden', tab !== 'quiz');
       document.getElementById('flashcardsSection')?.classList.toggle('hidden', tab !== 'flashcards');
+      document.getElementById('leaderboardSection')?.classList.toggle('hidden', tab !== 'leaderboard');
+
       renderSubCategoryBar();
       renderLessons();
 
       if (tab === 'quiz') startQuiz(quizState.scope || 'all', 'all');
       if (tab === 'flashcards') initFlashcardsDeck(flashState.scope || 'all', 'all');
+      if (tab === 'leaderboard') renderLeaderboard();
     }
 
     // Quiz Sub-Category Filter Renderer
@@ -3267,16 +3579,25 @@
     // =========================================================================
     function updateAdminUI() {
       const toggleBtn = document.getElementById('adminToggleBtn');
+      const footerAdminBtn = document.getElementById('footerAdminBtn');
       const addBtn = document.getElementById('adminAddBtn');
       const annBtn = document.getElementById('adminAnnouncementBtn');
       if (adminUnlocked) {
         toggleBtn.textContent = '🔓 وضع الأدمن (خروج)';
-        toggleBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition';
+        toggleBtn.className = 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition whitespace-nowrap';
+        if (footerAdminBtn) {
+          footerAdminBtn.innerHTML = '<span>🔓</span><span>خروج من الإدارة</span>';
+          footerAdminBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-[11px] transition';
+        }
         addBtn.classList.remove('hidden');
         annBtn?.classList.remove('hidden');
       } else {
         toggleBtn.textContent = '🔒 إدارة';
-        toggleBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-white/10 hover:border-amber-500/30 transition';
+        toggleBtn.className = 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition whitespace-nowrap';
+        if (footerAdminBtn) {
+          footerAdminBtn.innerHTML = '<span>🔒</span><span>إدارة</span>';
+          footerAdminBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 font-bold text-[11px] transition';
+        }
         addBtn.classList.add('hidden');
         annBtn?.classList.add('hidden');
       }
@@ -3332,6 +3653,7 @@
       renderSubCategoryBar();
       renderLessons();
       if (currentTab === 'flashcards') initFlashcardsDeck(flashState.scope, flashState.subScope);
+      if (currentTab === 'leaderboard') renderLeaderboard();
       window.__esCloud?.deleteLesson?.(deletedId);
       window.__esCloud?.saveUserProgress?.();
     }
@@ -3348,16 +3670,26 @@
       renderWordOfTheDay();
       updateStatsUI();
       renderLessons();
+      renderLeaderboard();
 
       // Category Tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
+      // XP Badge -> Open Active Members Leaderboard sorted by XP
+      document.getElementById('xpBadge')?.addEventListener('click', () => {
+        switchTab('leaderboard');
+        document.getElementById('leaderboardSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (xp > 0 || masteredIds.size > 0 || favIds.size > 0) {
+          window.__esCloud?.saveLeaderboard?.();
+        }
+      });
+
       // Global Search
       const searchInput = document.getElementById('globalSearchInput');
       searchInput.addEventListener('input', () => {
-        if (currentTab === 'quiz' || currentTab === 'flashcards') switchTab('all');
+        if (currentTab === 'quiz' || currentTab === 'flashcards' || currentTab === 'leaderboard') switchTab('all');
         else renderLessons();
       });
       searchInput.addEventListener('keydown', (e) => {
@@ -3491,6 +3823,7 @@
         }
         updateStatsUI();
         renderFlashcard();
+        if (currentTab === 'leaderboard') renderLeaderboard();
         window.__esCloud?.saveUserProgress?.();
       });
 
@@ -3720,9 +4053,11 @@
     let unsubProfile = null;
     let unsubLessons = null;
     let unsubAnnouncement = null;
+    let unsubLeaderboard = null;
     let profilePermissionDenied = false;
     let lessonsPermissionDenied = false;
     let announcementPermissionDenied = false;
+    let leaderboardPermissionDenied = false;
     let attachSeq = 0;
     let pendingGuestMerge = null;
     let cloudStatusMode = 'local';
@@ -3869,577 +4204,469 @@
         }
       }
 
-      if (isSignedIn) {
-        if (titleEl) titleEl.textContent = '👤 ملف حسابي';
-        profileView?.classList.remove('hidden');
-        formView?.classList.add('hidden');
+      if (titleEl) titleEl.textContent = isSignedIn ? '👤 حسابي' : '👤 تسجيل الدخول';
+      profileView?.classList.toggle('hidden', !isSignedIn);
+      formView?.classList.toggle('hidden', isSignedIn);
 
+      if (isSignedIn) {
         const avatarWrap = document.getElementById('authUserAvatarWrap');
         if (avatarWrap) {
           avatarWrap.innerHTML = '';
           if (user.photoURL) {
             const img = document.createElement('img');
             img.src = user.photoURL;
-            img.alt = user.displayName || 'Avatar';
+            img.alt = user.displayName || 'User';
             img.className = 'w-full h-full object-cover';
-            img.onerror = () => {
-              avatarWrap.textContent = '🎓';
-            };
+            img.onerror = () => { avatarWrap.textContent = '🎓'; };
             avatarWrap.appendChild(img);
           } else {
             avatarWrap.textContent = '🎓';
           }
         }
-
         const nameEl = document.getElementById('authUserName');
         const labelEl = document.getElementById('authUserLabel');
-        const providerBadge = document.getElementById('authProviderBadge');
-        if (nameEl) nameEl.textContent = user.displayName || user.email?.split('@')[0] || 'مستخدم English Shot';
-        if (labelEl) labelEl.textContent = user.email || user.uid;
-
-        const isGoogle = Array.isArray(user.providerData) && user.providerData.some(p => p?.providerId === 'google.com');
-        if (providerBadge) {
-          providerBadge.className = isGoogle
-            ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30'
-            : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
-          providerBadge.textContent = isGoogle ? '🔗 مرتبط بحساب Google' : '📧 مرتبط بالبريد الإلكتروني';
+        const badgeEl = document.getElementById('authProviderBadge');
+        const isGoogle = (user.providerData || []).some(p => p.providerId === 'google.com');
+        if (nameEl) nameEl.textContent = user.displayName || user.email?.split('@')[0] || 'متعلم English Shot';
+        if (labelEl) labelEl.textContent = user.email || '';
+        if (badgeEl) {
+          badgeEl.textContent = isGoogle ? '🔗 مرتبط بحساب Google' : '📧 حساب بالبريد الإلكتروني';
         }
-
-        const xpEl = document.getElementById('authProfileXp');
-        const favEl = document.getElementById('authProfileFav');
-        const mastEl = document.getElementById('authProfileMastered');
-        if (xpEl) xpEl.textContent = xp;
-        if (favEl) favEl.textContent = favIds.size;
-        if (mastEl) mastEl.textContent = masteredIds.size;
         updateSyncStatusUI();
-      } else {
-        if (titleEl) titleEl.textContent = '👤 حسابي';
-        profileView?.classList.add('hidden');
-        formView?.classList.remove('hidden');
+        document.getElementById('authProfileXp').textContent = xp;
+        document.getElementById('authProfileFav').textContent = favIds.size;
+        document.getElementById('authProfileMastered').textContent = masteredIds.size;
       }
     }
 
     function detachListeners() {
       attachSeq += 1;
-      if (typeof unsubProfile === 'function') {
-        unsubProfile();
-        unsubProfile = null;
-      }
-      if (typeof unsubLessons === 'function') {
-        unsubLessons();
-        unsubLessons = null;
-      }
-      if (typeof unsubAnnouncement === 'function') {
-        unsubAnnouncement();
-        unsubAnnouncement = null;
+      if (typeof unsubProfile === 'function') { unsubProfile(); unsubProfile = null; }
+      if (typeof unsubLessons === 'function') { unsubLessons(); unsubLessons = null; }
+      if (typeof unsubAnnouncement === 'function') { unsubAnnouncement(); unsubAnnouncement = null; }
+      if (typeof unsubLeaderboard === 'function') { unsubLeaderboard(); unsubLeaderboard = null; }
+    }
+
+    async function saveLeaderboardEntry(targetUser = null) {
+      const current = targetUser || auth?.currentUser || null;
+      if (!db || !current || current.isAnonymous || leaderboardPermissionDenied) return;
+      if (xp <= 0 && masteredIds.size <= 0 && favIds.size <= 0) return;
+      try {
+        const displayName = (current.displayName || current.email?.split('@')[0] || 'متعلم English Shot').slice(0, 48);
+        const lbRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', current.uid);
+        await setDoc(lbRef, {
+          uid: current.uid,
+          displayName,
+          photoURL: current.photoURL || '',
+          xp,
+          masteredCount: masteredIds.size,
+          favCount: favIds.size,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (e) {
+        if (isPermissionDeniedError(e)) {
+          leaderboardPermissionDenied = true;
+          leaderboardCloudSynced = false;
+          if (typeof unsubLeaderboard === 'function') { unsubLeaderboard(); unsubLeaderboard = null; }
+          if (currentTab === 'leaderboard') renderLeaderboard();
+        }
       }
     }
 
     async function saveUserProgress() {
       const current = auth?.currentUser || null;
       saveLocalProgress(current);
-
-      const xpEl = document.getElementById('authProfileXp');
-      const favEl = document.getElementById('authProfileFav');
-      const mastEl = document.getElementById('authProfileMastered');
-      if (xpEl) xpEl.textContent = xp;
-      if (favEl) favEl.textContent = favIds.size;
-      if (mastEl) mastEl.textContent = masteredIds.size;
-
+      if (current && !current.isAnonymous) {
+        document.getElementById('authProfileXp').textContent = xp;
+        document.getElementById('authProfileFav').textContent = favIds.size;
+        document.getElementById('authProfileMastered').textContent = masteredIds.size;
+      }
       if (!db || !current || current.isAnonymous || profilePermissionDenied) return;
       try {
-        await setDoc(
-          doc(db, 'artifacts', appId, 'users', current.uid, 'profile', 'data'),
-          {
-            xp,
-            favIds: Array.from(favIds),
-            masteredIds: Array.from(masteredIds),
-            email: current.email || '',
-            displayName: current.displayName || '',
-            updatedAt: Date.now()
-          },
-          { merge: true }
-        );
+        const profileRef = doc(db, 'artifacts', appId, 'users', current.uid, 'profile', 'data');
+        await setDoc(profileRef, {
+          xp,
+          favIds: Array.from(favIds),
+          masteredIds: Array.from(masteredIds),
+          displayName: current.displayName || '',
+          photoURL: current.photoURL || '',
+          email: current.email || '',
+          updatedAt: Date.now()
+        }, { merge: true });
         cloudStatusMode = 'cloud';
         updateSyncStatusUI();
-      } catch (err) {
-        if (isPermissionDeniedError(err)) {
+        await saveLeaderboardEntry(current);
+      } catch (e) {
+        if (isPermissionDeniedError(e)) {
           profilePermissionDenied = true;
           cloudStatusMode = 'local';
           updateSyncStatusUI();
-        } else {
-          console.warn('saveUserProgress warning:', err?.code || err);
+          if (typeof unsubProfile === 'function') { unsubProfile(); unsubProfile = null; }
         }
       }
     }
 
-    async function saveCloudLesson(lesson) {
+    async function saveLessonToCloud(lesson) {
       saveLocalLessonUpsert(lesson);
-      if (!db || !lesson?.id || !auth?.currentUser || lessonsPermissionDenied) return;
+      if (!db || !auth?.currentUser || lessonsPermissionDenied) return;
       try {
-        await setDoc(
-          doc(db, 'artifacts', appId, 'public', 'data', 'lessons', lesson.id),
-          lesson,
-          { merge: true }
-        );
-      } catch (err) {
-        if (isPermissionDeniedError(err)) {
+        const lessonRef = doc(db, 'artifacts', appId, 'public', 'data', 'lessons', lesson.id);
+        await setDoc(lessonRef, { ...lesson, updatedAt: Date.now() });
+      } catch (e) {
+        if (isPermissionDeniedError(e)) {
           lessonsPermissionDenied = true;
-        } else {
-          console.warn('saveCloudLesson warning:', err?.code || err);
+          if (typeof unsubLessons === 'function') { unsubLessons(); unsubLessons = null; }
         }
       }
     }
 
-    async function deleteCloudLesson(lessonId) {
+    async function deleteLessonFromCloud(lessonId) {
       saveLocalLessonDelete(lessonId);
-      if (!db || !lessonId || !auth?.currentUser || lessonsPermissionDenied) return;
+      if (!db || !auth?.currentUser || lessonsPermissionDenied) return;
       try {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lessons', lessonId));
-      } catch (err) {
-        if (isPermissionDeniedError(err)) {
+        const lessonRef = doc(db, 'artifacts', appId, 'public', 'data', 'lessons', lessonId);
+        await deleteDoc(lessonRef);
+      } catch (e) {
+        if (isPermissionDeniedError(e)) {
           lessonsPermissionDenied = true;
-        } else {
-          console.warn('deleteCloudLesson warning:', err?.code || err);
+          if (typeof unsubLessons === 'function') { unsubLessons(); unsubLessons = null; }
         }
       }
     }
 
-    async function saveCloudAnnouncement(data) {
+    async function saveAnnouncementToCloud(data) {
       if (!db || !auth?.currentUser || announcementPermissionDenied) return;
-      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'announcement');
       try {
-        if (!data) {
-          await deleteDoc(ref);
-        } else {
-          await setDoc(ref, data, { merge: true });
-        }
-      } catch (err) {
-        if (isPermissionDeniedError(err)) {
-          announcementPermissionDenied = true;
-        } else {
-          console.warn('saveCloudAnnouncement warning:', err?.code || err);
-        }
-      }
-    }
-
-    function applyCloudLessonsSnapshot(snap) {
-      const merged = new Map(baseLessonsMap);
-      let localDeleted = new Set();
-      let localUpserted = {};
-      try {
-        const raw = localStorage.getItem(LOCAL_LESSONS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          localDeleted = new Set(Array.isArray(parsed?.deleted) ? parsed.deleted : []);
-          localUpserted = parsed?.upserted && typeof parsed.upserted === 'object' ? parsed.upserted : {};
-        }
-      } catch (e) {
-        // Ignore storage read errors
-      }
-
-      localDeleted.forEach(id => merged.delete(id));
-      Object.entries(localUpserted).forEach(([id, item]) => {
-        if (item && item.term && !localDeleted.has(id)) {
-          merged.set(id, { ...item, id });
-        }
-      });
-      snap.forEach(docSnap => {
-        const item = docSnap.data();
-        if (item && item.term) {
-          merged.set(docSnap.id, { ...item, id: docSnap.id });
-        }
-      });
-
-      lessons = Array.from(merged.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      renderWordOfTheDay();
-      updateStatsUI();
-      renderSubCategoryBar();
-      renderLessons();
-      if (currentTab === 'flashcards') {
-        initFlashcardsDeck(flashState.scope, flashState.subScope);
-      }
-    }
-
-    async function attachListeners(user) {
-      detachListeners();
-      const seq = attachSeq;
-      if (!db || !user) {
-        cloudStatusMode = 'local';
-        updateSyncStatusUI();
-        return;
-      }
-
-      try {
-        await user.getIdToken();
-      } catch (e) {
-        // Proceed with cached session state if token refresh fails offline
-      }
-      if (seq !== attachSeq) return;
-
-      if (!lessonsPermissionDenied) {
-        const lessonsCol = collection(db, 'artifacts', appId, 'public', 'data', 'lessons');
-        unsubLessons = onSnapshot(
-          lessonsCol,
-          (snap) => {
-            if (seq !== attachSeq) return;
-            applyCloudLessonsSnapshot(snap);
-          },
-          (err) => {
-            if (isPermissionDeniedError(err)) {
-              lessonsPermissionDenied = true;
-              if (typeof unsubLessons === 'function') {
-                unsubLessons();
-                unsubLessons = null;
-              }
-            } else {
-              console.warn('Lessons listener warning:', err?.code || err);
-            }
-          }
-        );
-      }
-
-      if (!announcementPermissionDenied) {
         const annRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'announcement');
-        unsubAnnouncement = onSnapshot(
-          annRef,
-          (snap) => {
-            if (seq !== attachSeq) return;
-            if (snap.exists()) {
-              try {
-                localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(snap.data()));
-              } catch (e) {
-                // Ignore storage write errors
-              }
-              renderAnnouncementBanner();
-            } else {
-              try {
-                localStorage.removeItem(ANNOUNCEMENT_STORAGE_KEY);
-              } catch (e) {
-                // Ignore storage remove errors
-              }
-              renderAnnouncementBanner();
-            }
-          },
-          (err) => {
-            if (isPermissionDeniedError(err)) {
-              announcementPermissionDenied = true;
-              if (typeof unsubAnnouncement === 'function') {
-                unsubAnnouncement();
-                unsubAnnouncement = null;
-              }
-            } else {
-              console.warn('Announcement listener warning:', err?.code || err);
-            }
-          }
-        );
+        if (!data) await deleteDoc(annRef);
+        else await setDoc(annRef, data);
+      } catch (e) {
+        if (isPermissionDeniedError(e)) {
+          announcementPermissionDenied = true;
+          if (typeof unsubAnnouncement === 'function') { unsubAnnouncement(); unsubAnnouncement = null; }
+        }
       }
+    }
 
+    function attachListeners(user) {
+      detachListeners();
+      if (!db || !user) return;
+      const seq = attachSeq;
+
+      // 1) User Profile Sync (xp, favorites, mastered flashcards)
       if (!user.isAnonymous && !profilePermissionDenied) {
         cloudStatusMode = 'syncing';
         updateSyncStatusUI();
         const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'data');
-        unsubProfile = onSnapshot(
-          profileRef,
-          (snap) => {
-            if (seq !== attachSeq) return;
-            const cloudData = snap.exists() ? snap.data() : null;
-            if (cloudData || pendingGuestMerge) {
-              const needsPush = mergeProgressIntoState(cloudData);
-              saveLocalProgress(user);
-              if (needsPush) {
-                saveUserProgress();
-              }
-            } else {
-              loadLocalProgress(user, { resetIfMissing: false });
-              if (xp > 0 || favIds.size > 0 || masteredIds.size > 0) {
-                saveUserProgress();
-              }
+        unsubProfile = onSnapshot(profileRef, (snap) => {
+          if (seq !== attachSeq) return;
+          cloudStatusMode = 'cloud';
+          if (snap.exists()) {
+            const didMergeGuest = mergeProgressIntoState(snap.data());
+            saveLocalProgress(user);
+            if (didMergeGuest) saveUserProgress();
+            else saveLeaderboardEntry(user);
+          } else {
+            if (pendingGuestMerge) {
+              mergeProgressIntoState({ xp: 0, favIds: [], masteredIds: [] });
             }
-            const badge = document.getElementById('xpBadge');
-            if (badge) badge.textContent = `⚡ ${xp} XP`;
-            updateStatsUI();
-            renderLessons();
-            if (currentTab === 'flashcards') renderFlashcard();
-            cloudStatusMode = 'cloud';
-            updateAuthUI(user);
-          },
-          (err) => {
-            if (isPermissionDeniedError(err)) {
-              profilePermissionDenied = true;
-              if (typeof unsubProfile === 'function') {
-                unsubProfile();
-                unsubProfile = null;
-              }
-              cloudStatusMode = 'local';
-              updateSyncStatusUI();
-            } else {
-              console.warn('Profile listener warning:', err?.code || err);
-              cloudStatusMode = 'local';
-              updateSyncStatusUI();
-            }
+            saveLocalProgress(user);
+            saveUserProgress();
           }
-        );
+          const badge = document.getElementById('xpBadge');
+          if (badge) badge.textContent = `⚡ ${xp} XP`;
+          updateStatsUI();
+          updateAuthUI(user);
+          renderLessons();
+          if (currentTab === 'flashcards') renderFlashcard();
+          if (currentTab === 'leaderboard') renderLeaderboard();
+        }, (err) => {
+          if (seq !== attachSeq) return;
+          if (isPermissionDeniedError(err)) {
+            profilePermissionDenied = true;
+            cloudStatusMode = 'local';
+            updateSyncStatusUI();
+            if (typeof unsubProfile === 'function') { unsubProfile(); unsubProfile = null; }
+          }
+        });
       } else {
         cloudStatusMode = 'local';
         updateSyncStatusUI();
       }
+
+      // 2) Public Lessons Real-Time Sync
+      if (!lessonsPermissionDenied) {
+        const lessonsCol = collection(db, 'artifacts', appId, 'public', 'data', 'lessons');
+        unsubLessons = onSnapshot(lessonsCol, (snap) => {
+          if (seq !== attachSeq) return;
+          const byId = new Map(baseLessonsMap);
+          lessons.forEach(l => byId.set(l.id, l));
+          snap.forEach(d => {
+            const item = d.data();
+            if (item && item.term) byId.set(d.id, { ...item, id: d.id });
+          });
+          lessons = Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderWordOfTheDay();
+          updateStatsUI();
+          renderSubCategoryBar();
+          renderLessons();
+          if (currentTab === 'flashcards') initFlashcardsDeck(flashState.scope, flashState.subScope);
+        }, (err) => {
+          if (seq !== attachSeq) return;
+          if (isPermissionDeniedError(err)) {
+            lessonsPermissionDenied = true;
+            if (typeof unsubLessons === 'function') { unsubLessons(); unsubLessons = null; }
+          }
+        });
+      }
+
+      // 3) Public Scheduled Announcement Real-Time Sync
+      if (!announcementPermissionDenied) {
+        const annRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'announcement');
+        unsubAnnouncement = onSnapshot(annRef, (snap) => {
+          if (seq !== attachSeq) return;
+          if (snap.exists()) {
+            const remoteData = snap.data();
+            try { localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(remoteData)); } catch (e) {}
+            renderAnnouncementBanner();
+          } else if (snap.metadata && !snap.metadata.fromCache) {
+            try { localStorage.removeItem(ANNOUNCEMENT_STORAGE_KEY); } catch (e) {}
+            renderAnnouncementBanner();
+          }
+        }, (err) => {
+          if (seq !== attachSeq) return;
+          if (isPermissionDeniedError(err)) {
+            announcementPermissionDenied = true;
+            if (typeof unsubAnnouncement === 'function') { unsubAnnouncement(); unsubAnnouncement = null; }
+          }
+        });
+      }
+
+      // 4) Public Leaderboard Real-Time Sync
+      if (!leaderboardPermissionDenied) {
+        const leaderboardCol = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+        unsubLeaderboard = onSnapshot(leaderboardCol, (snap) => {
+          if (seq !== attachSeq) return;
+          const entries = [];
+          snap.forEach(d => {
+            const item = d.data();
+            if (item && (item.uid || d.id)) {
+              entries.push({ ...item, uid: item.uid || d.id });
+            }
+          });
+          leaderboardEntries = entries;
+          leaderboardCloudSynced = true;
+          if (currentTab === 'leaderboard') renderLeaderboard();
+        }, (err) => {
+          if (seq !== attachSeq) return;
+          if (isPermissionDeniedError(err)) {
+            leaderboardPermissionDenied = true;
+            leaderboardCloudSynced = false;
+            if (typeof unsubLeaderboard === 'function') { unsubLeaderboard(); unsubLeaderboard = null; }
+            if (currentTab === 'leaderboard') renderLeaderboard();
+          }
+        });
+      }
     }
 
-    window.__esCloud = {
-      user: null,
-      ready: false,
-      saveUserProgress,
-      saveLesson: saveCloudLesson,
-      deleteLesson: deleteCloudLesson,
-      saveAnnouncement: saveCloudAnnouncement
-    };
+    function mapAuthError(err) {
+      const code = err?.code || '';
+      if (code === 'auth/popup-blocked') return 'المتصفح منع نافذة تسجيل الدخول المنبثقة. اسمح بالنوافذ المنبثقة أو استخدم الدخول بالبريد الإلكتروني بالأسفل.';
+      if (code === 'auth/popup-closed-by-user') return 'تم إغلاق نافذة Google قبل إكمال الدخول.';
+      if (code === 'auth/cancelled-popup-request') return 'تم إلغاء طلب الدخول السابق. حاول مرة أخرى.';
+      if (code === 'auth/unauthorized-domain') return 'هذا النطاق غير مضاف في Firebase (Authorized Domains). أضفه من إعدادات Authentication في Firebase Console.';
+      if (code === 'auth/operation-not-allowed') return 'تسجيل الدخول بهذه الطريقة غير مفعّل في Firebase Console.';
+      if (code === 'auth/network-request-failed') return 'تعذر الاتصال بالخادم، تأكد من الإنترنت أو جرّب لاحقاً.';
+      if (code === 'auth/account-exists-with-different-credential') return 'هذا البريد مسجّل بطريقة دخول أخرى. جرّب الدخول بالبريد الإلكتروني وكلمة المرور بالأسفل.';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+      if (code === 'auth/email-already-in-use') return 'هذا البريد مسجّل بالفعل، اختر تسجيل دخول.';
+      if (code === 'auth/weak-password') return 'كلمة المرور ضعيفة (يجب ألا تقل عن 6 أحرف).';
+      if (code === 'auth/invalid-email') return 'صيغة البريد الإلكتروني غير صحيحة.';
+      return 'حدث خطأ أثناء تسجيل الدخول، حاول مرة أخرى.';
+    }
 
-    async function handleGoogleSignIn() {
+    // Wire UI Events
+    document.getElementById('authOpenBtn')?.addEventListener('click', () => {
       clearAuthError();
-      if (!auth) {
-        showAuthError('خدمة Google / Firebase غير مهيأة في بيئة المعاينة الحالية.');
-        return;
+      updateAuthUI(auth?.currentUser || null);
+      openModal('authModal');
+    });
+
+    document.getElementById('toggleEmailAuthBtn')?.addEventListener('click', () => {
+      const section = document.getElementById('emailAuthSection');
+      const btn = document.getElementById('toggleEmailAuthBtn');
+      const isHidden = section?.classList.contains('hidden');
+      section?.classList.toggle('hidden', !isHidden);
+      if (btn) {
+        btn.textContent = isHidden
+          ? 'إخفاء الدخول بالبريد الإلكتروني ▴'
+          : 'أو الدخول بالبريد الإلكتروني وكلمة المرور ▾';
       }
-      if (!firebaseConfig?.apiKey || !firebaseConfig?.authDomain || !firebaseConfig?.projectId) {
-        showAuthError('إعدادات Firebase غير مكتملة (تحقق من وجود apiKey و authDomain و projectId).');
+      clearAuthError();
+    });
+
+    document.getElementById('authModeLoginBtn')?.addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('authModeRegisterBtn')?.addEventListener('click', () => setAuthMode('register'));
+
+    document.getElementById('authGoogleBtn')?.addEventListener('click', async () => {
+      clearAuthError();
+      if (!auth || !googleProvider) {
+        showAuthError('خدمة تسجيل الدخول السحابي غير مهيأة حالياً.');
         return;
       }
       if (isGooglePopupBlockedEnv()) {
-        showAuthError('تسجيل الدخول بحساب Google غير مدعوم داخل نافذة المعاينة المؤقتة. افتح الملف على دومينك المعتمد في Firebase Console.');
+        const emailSec = document.getElementById('emailAuthSection');
+        const toggleBtn = document.getElementById('toggleEmailAuthBtn');
+        emailSec?.classList.remove('hidden');
+        if (toggleBtn) toggleBtn.textContent = 'إخفاء الدخول بالبريد الإلكتروني ▴';
+        showAuthError('تسجيل الدخول عبر Google يعمل بعد رفع الموقع على رابطك (GitHub Pages) مع إضافة الدومين في Firebase. في هذه المعاينة استخدم البريد الإلكتروني أو الدخول كزائر.');
         return;
       }
 
       const btn = document.getElementById('authGoogleBtn');
       const btnText = document.getElementById('authGoogleBtnText');
-      captureGuestProgressBeforeSwitch();
-
       try {
-        if (btn) btn.disabled = true;
-        if (btnText) btnText.textContent = '⏳ جاري الاتصال بحساب Google...';
-
+        btn.disabled = true;
+        btnText.textContent = 'جاري فتح Google...';
+        captureGuestProgressBeforeSwitch();
         await signInWithPopup(auth, googleProvider);
         closeModal('authModal');
-        showToast('✅ تم تسجيل الدخول بحساب Google واسترجاع بياناتك');
+        showToast('🎉 تم تسجيل الدخول بحساب Google بنجاح!');
       } catch (err) {
-        pendingGuestMerge = null;
-        const code = err?.code || '';
-        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-          showAuthError('تم إغلاق نافذة Google قبل إتمام تسجيل الدخول.');
-        } else if (code === 'auth/popup-blocked') {
-          showAuthError('المتصفح حجب نافذة Google. اسمح بالنوافذ المنبثقة (Pop-ups) لهذا الموقع ثم أعد المحاولة.');
-        } else if (code === 'auth/unauthorized-domain') {
-          showAuthError('هذا النطاق (Domain) غير مضاف بعد في Authorized domains داخل إعدادات Firebase Authentication.');
-        } else if (code === 'auth/invalid-api-key' || code === 'auth/invalid-auth-domain') {
-          showAuthError('تحقق من صحة apiKey و authDomain داخل إعدادات firebaseConfig.');
-        } else if (code === 'auth/operation-not-allowed') {
-          showAuthError('يجب تفعيل موفّر Google من Firebase Console داخل Authentication ← Sign-in method.');
-        } else if (code === 'auth/network-request-failed') {
-          showAuthError('تعذر الاتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.');
-        } else {
-          showAuthError(`تعذر تسجيل الدخول عبر Google (${code || 'خطأ غير معروف'}).`);
+        if (err?.code === 'auth/popup-blocked') {
+          const emailSec = document.getElementById('emailAuthSection');
+          emailSec?.classList.remove('hidden');
         }
+        showAuthError(mapAuthError(err));
       } finally {
-        if (btn) btn.disabled = false;
-        if (btnText) btnText.textContent = 'المتابعة بحساب Google';
+        btn.disabled = false;
+        btnText.textContent = 'المتابعة بحساب Google';
       }
-    }
+    });
 
-    async function handleEmailAuthSubmit(e) {
+    document.getElementById('authEmailForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearAuthError();
       if (!auth) {
-        showAuthError('خدمة الحسابات السحابية غير متاحة حالياً. يمكنك استخدام الموقع وسيتم الحفظ محلياً.');
+        showAuthError('خدمة تسجيل الدخول السحابي غير متاحة في هذه البيئة حالياً.');
         return;
       }
-
-      const email = document.getElementById('authEmailInput')?.value.trim() || '';
-      const password = document.getElementById('authPasswordInput')?.value || '';
+      const email = document.getElementById('authEmailInput').value.trim();
+      const pass = document.getElementById('authPasswordInput').value;
       const submitBtn = document.getElementById('authSubmitBtn');
-      if (!email || !password) {
-        showAuthError('أدخل البريد الإلكتروني وكلمة المرور.');
-        return;
-      }
-
-      captureGuestProgressBeforeSwitch();
       try {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = '⏳ جاري التحقق...';
-        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري التحقق...';
+        captureGuestProgressBeforeSwitch();
         if (authMode === 'register') {
-          await createUserWithEmailAndPassword(auth, email, password);
-          showToast('🎉 تم إنشاء حسابك وحفظ بياناتك');
+          await createUserWithEmailAndPassword(auth, email, pass);
+          showToast('🎉 تم إنشاء حسابك وحفظ بياناتك بنجاح!');
         } else {
-          await signInWithEmailAndPassword(auth, email, password);
-          showToast('✅ تم تسجيل الدخول واسترجاع بياناتك');
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast('👋 مرحباً بعودتك! تم تحميل بياناتك.');
         }
+        document.getElementById('authPasswordInput').value = '';
         closeModal('authModal');
       } catch (err) {
-        pendingGuestMerge = null;
-        const code = err?.code || '';
-        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-          showAuthError('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
-        } else if (code === 'auth/email-already-in-use') {
-          showAuthError('هذا البريد الإلكتروني مسجّل بالفعل. جرّب تسجيل الدخول.');
-        } else if (code === 'auth/weak-password') {
-          showAuthError('كلمة المرور ضعيفة جداً (يجب أن تكون 6 أحرف على الأقل).');
-        } else if (code === 'auth/invalid-email') {
-          showAuthError('صيغة البريد الإلكتروني غير صحيحة.');
-        } else if (code === 'auth/operation-not-allowed') {
-          showAuthError('الدخول بالبريد الإلكتروني غير مفعّل في إعدادات Firebase Authentication.');
-        } else if (code === 'auth/network-request-failed') {
-          showAuthError('تعذر الاتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.');
-        } else {
-          showAuthError(`تعذر إتمام العملية (${code || 'خطأ غير معروف'}).`);
-        }
+        showAuthError(mapAuthError(err));
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = authMode === 'register' ? 'إنشاء حساب وحفظ بياناتي' : 'دخول وحفظ بياناتي';
-        }
+        submitBtn.disabled = false;
+        setAuthMode(authMode);
       }
-    }
+    });
 
-    async function handleGuestSignIn() {
+    document.getElementById('authGuestBtn')?.addEventListener('click', async () => {
       clearAuthError();
       if (!auth) {
         closeModal('authModal');
-        showToast('أنت تستخدم الوضع المحلي (حفظ مؤقت على جهازك)');
+        showToast('تتصفح الآن كزائر (حفظ محلي)');
         return;
       }
       try {
-        if (!auth.currentUser) {
-          await signInAnonymously(auth);
-        }
+        await signInAnonymously(auth);
         closeModal('authModal');
-        showToast('تم الدخول كزائر');
+        showToast('تتصفح الآن كزائر (حفظ محلي)');
       } catch (err) {
-        closeModal('authModal');
-        showToast('أنت تتصفح الآن في الوضع المحلي');
+        showAuthError(mapAuthError(err));
       }
-    }
+    });
 
-    async function handleSignOut() {
+    document.getElementById('authSignOutBtn')?.addEventListener('click', async () => {
+      if (!auth) return;
       try {
-        saveLocalProgress(auth?.currentUser || null);
         detachListeners();
-        if (auth) {
-          await signOut(auth);
-        }
+        await signOut(auth);
+        xp = 0;
+        favIds.clear();
+        masteredIds.clear();
+        loadLocalProgress(null);
+        const badge = document.getElementById('xpBadge');
+        if (badge) badge.textContent = `⚡ ${xp} XP`;
+        updateStatsUI();
+        renderLessons();
+        renderLeaderboard();
         closeModal('authModal');
         showToast('تم تسجيل الخروج بنجاح');
       } catch (err) {
-        showToast('تعذر تسجيل الخروج حالياً');
+        showToast('تعذر تسجيل الخروج');
       }
-    }
+    });
 
-    function setupAuthEventListeners() {
-      document.getElementById('authOpenBtn')?.addEventListener('click', () => {
-        clearAuthError();
-        updateAuthUI(auth?.currentUser || null);
-        openModal('authModal');
-      });
-      document.getElementById('authGoogleBtn')?.addEventListener('click', handleGoogleSignIn);
-      document.getElementById('toggleEmailAuthBtn')?.addEventListener('click', () => {
-        const section = document.getElementById('emailAuthSection');
-        if (!section) return;
-        const isHidden = section.classList.toggle('hidden');
-        const toggleBtn = document.getElementById('toggleEmailAuthBtn');
-        if (toggleBtn) {
-          toggleBtn.textContent = isHidden
-            ? 'أو الدخول بالبريد الإلكتروني وكلمة المرور ▾'
-            : 'إخفاء الدخول بالبريد الإلكتروني ▴';
-        }
-      });
-      document.getElementById('authModeLoginBtn')?.addEventListener('click', () => setAuthMode('login'));
-      document.getElementById('authModeRegisterBtn')?.addEventListener('click', () => setAuthMode('register'));
-      document.getElementById('authEmailForm')?.addEventListener('submit', handleEmailAuthSubmit);
-      document.getElementById('authGuestBtn')?.addEventListener('click', handleGuestSignIn);
-      document.getElementById('authSignOutBtn')?.addEventListener('click', handleSignOut);
-    }
+    // Expose cloud bridge safely for the classic script above
+    window.__esCloud = {
+      user: null,
+      ready: false,
+      saveUserProgress,
+      saveLesson: saveLessonToCloud,
+      deleteLesson: deleteLessonFromCloud,
+      saveAnnouncement: saveAnnouncementToCloud,
+      saveLeaderboard: saveLeaderboardEntry
+    };
 
-    setupAuthEventListeners();
-
-    const hasValidFirebaseConfig = Boolean(
-      firebaseConfig &&
-      typeof firebaseConfig === 'object' &&
-      firebaseConfig.apiKey &&
-      firebaseConfig.authDomain &&
-      firebaseConfig.projectId
-    );
-
-    if (hasValidFirebaseConfig) {
+    if (firebaseConfig) {
       try {
         const app = initializeApp(firebaseConfig);
-        if (typeof window !== 'undefined' && /^https?:$/i.test(window.location.protocol)) {
-          try {
-            getAnalytics(app);
-          } catch (analyticsErr) {
-            // Analytics is optional in restricted environments
-          }
+        try {
+          if (firebaseConfig.measurementId) getAnalytics(app);
+        } catch (e) {
+          // Analytics optional in restricted environments
         }
         auth = getAuth(app);
         db = getFirestore(app);
         googleProvider = new GoogleAuthProvider();
         googleProvider.setCustomParameters({ prompt: 'select_account' });
+        window.__esCloud.ready = true;
 
         onAuthStateChanged(auth, async (user) => {
-          window.__esCloud.user = user || null;
-          window.__esCloud.ready = true;
-          profilePermissionDenied = false;
-          lessonsPermissionDenied = false;
-          announcementPermissionDenied = false;
-
-          if (user && !user.isAnonymous) {
-            loadLocalProgress(user, { resetIfMissing: false });
-          } else {
-            loadLocalProgress(null, { resetIfMissing: true });
-          }
-
-          const badge = document.getElementById('xpBadge');
-          if (badge) badge.textContent = `⚡ ${xp} XP`;
-          updateStatsUI();
-          renderLessons();
-          updateAuthUI(user);
-
-          if (user) {
-            await attachListeners(user);
-          } else {
+          window.__esCloud.user = user;
+          if (!user) {
             detachListeners();
             cloudStatusMode = 'local';
-            updateSyncStatusUI();
+            updateAuthUI(null);
+            renderLeaderboard();
+            return;
           }
+          if (!user.isAnonymous) {
+            loadLocalProgress(user, { resetIfMissing: true });
+            const badge = document.getElementById('xpBadge');
+            if (badge) badge.textContent = `⚡ ${xp} XP`;
+            updateStatsUI();
+          }
+          updateAuthUI(user);
+          attachListeners(user);
+          renderLeaderboard();
         });
 
-        (async () => {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           try {
-            if (typeof auth.authStateReady === 'function') {
-              await auth.authStateReady();
-            }
-            if (!auth.currentUser) {
-              if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                await signInWithCustomToken(auth, __initial_auth_token).catch(() => signInAnonymously(auth));
-              } else {
-                await signInAnonymously(auth).catch(() => {});
-              }
-            }
+            await signInWithCustomToken(auth, __initial_auth_token);
           } catch (e) {
-            console.warn('Auth bootstrap warning:', e?.message || e);
+            // Leave unauthenticated so user can sign in cleanly
           }
-        })();
-      } catch (e) {
-        console.error('Firebase init error:', e);
-        window.__esCloud.ready = true;
-        cloudStatusMode = 'local';
-        updateAuthUI(null);
-        updateSyncStatusUI();
+        }
+      } catch (err) {
+        // App runs cleanly in local mode if Firebase initialization fails
       }
-    } else {
-      window.__esCloud.ready = true;
-      cloudStatusMode = 'local';
-      updateAuthUI(null);
-      updateSyncStatusUI();
     }
   </script>
 </body>
