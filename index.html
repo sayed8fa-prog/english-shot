@@ -113,6 +113,10 @@
         <span id="xpBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/25">
           ⚡ 0 XP
         </span>
+        <button id="authOpenBtn" type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition">
+          👤 دخول
+        </button>
         <button id="adminToggleBtn" type="button"
           class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-white/10 hover:border-amber-500/30 transition">
           🔒 إدارة
@@ -450,6 +454,86 @@
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-zinc-900 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-bold shadow-2xl"></div>
 
+  <!-- User Auth Modal (Sign In / Register / Profile) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-sm p-6 border border-amber-500/30 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="authModalTitle" class="text-lg font-extrabold text-white">👤 حسابي</h3>
+        <button type="button" onclick="closeModal('authModal')" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- Signed-in Profile View -->
+      <div id="authProfileView" class="hidden space-y-4 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-2xl">🎓</div>
+        <div class="space-y-1">
+          <p id="authUserLabel" class="text-sm font-extrabold text-white break-all"></p>
+          <p id="authSyncStatus" class="text-xs text-emerald-400 font-bold">☁️ بياناتك محفوظة ومتزامنة</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-black/50 border border-white/10 p-2">
+            <p id="authProfileXp" class="text-sm font-extrabold text-amber-400">0</p>
+            <p class="text-[10px] text-zinc-400">XP</p>
+          </div>
+          <div class="rounded-xl bg-black/50 border border-white/10 p-2">
+            <p id="authProfileFav" class="text-sm font-extrabold text-rose-400">0</p>
+            <p class="text-[10px] text-zinc-400">مفضلة</p>
+          </div>
+          <div class="rounded-xl bg-black/50 border border-white/10 p-2">
+            <p id="authProfileMastered" class="text-sm font-extrabold text-emerald-400">0</p>
+            <p class="text-[10px] text-zinc-400">متقَن</p>
+          </div>
+        </div>
+        <button id="authSignOutBtn" type="button"
+          class="w-full py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-300 font-extrabold text-sm transition">
+          تسجيل الخروج
+        </button>
+      </div>
+
+      <!-- Auth Form View -->
+      <div id="authFormView" class="space-y-3">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/50 border border-white/10">
+          <button id="authModeLoginBtn" type="button"
+            class="py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-black transition">
+            تسجيل دخول
+          </button>
+          <button id="authModeRegisterBtn" type="button"
+            class="py-1.5 rounded-lg text-xs font-extrabold text-zinc-300 hover:text-white transition">
+            إنشاء حساب
+          </button>
+        </div>
+
+        <form id="authEmailForm" class="space-y-3">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">البريد الإلكتروني</label>
+            <input id="authEmailInput" type="email" required dir="ltr" placeholder="name@example.com"
+              class="en-text w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">كلمة المرور</label>
+            <input id="authPasswordInput" type="password" required minlength="6" dir="ltr" placeholder="••••••••"
+              class="en-text w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
+          <p id="authErrorMsg" class="hidden text-xs text-red-400 font-bold text-center"></p>
+          <button id="authSubmitBtn" type="submit"
+            class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm transition">
+            دخول وحفظ بياناتي
+          </button>
+        </form>
+
+        <div class="relative flex items-center justify-center py-1">
+          <div class="border-t border-white/10 w-full"></div>
+          <span class="px-2 text-[11px] text-zinc-500 bg-zinc-950/90 shrink-0">أو</span>
+          <div class="border-t border-white/10 w-full"></div>
+        </div>
+
+        <button id="authGuestBtn" type="button"
+          class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-200 font-bold text-xs transition">
+          الدخول السريع كزائر (حفظ تلقائي)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Admin PIN Modal -->
   <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl w-full max-w-sm p-6 border border-amber-500/30 space-y-4">
@@ -690,6 +774,16 @@
     let lastSpokenHideText = false;
     let toastTimer = null;
     let xp = 0;
+
+    // Cloud Sync Bridge (wired by Firebase module script below)
+    window.__esCloud = {
+      user: null,
+      ready: false,
+      saveUserProgress: () => {},
+      saveLesson: () => {},
+      deleteLesson: () => {},
+      saveAnnouncement: () => {}
+    };
 
     // Sub-category taxonomy inside every main section
     const SUBCATEGORIES = {
@@ -1605,6 +1699,7 @@
       xp += amount;
       const badge = document.getElementById('xpBadge');
       if (badge) badge.textContent = `⚡ ${xp} XP`;
+      window.__esCloud?.saveUserProgress?.();
     }
 
     function updateStatsUI() {
@@ -1627,6 +1722,7 @@
       updateStatsUI();
       renderLessons();
       if (currentTab === 'flashcards') renderFlashcard();
+      window.__esCloud?.saveUserProgress?.();
     }
 
     function getCategoryLabel(category) {
@@ -2647,6 +2743,7 @@
       } catch (e) {
         showToast('تعذر حفظ الرسالة في المتصفح');
       }
+      window.__esCloud?.saveAnnouncement?.(data);
     }
 
     function getAnnouncementStatus(ann) {
@@ -2839,9 +2936,10 @@
 
     function confirmDeleteLesson() {
       if (!pendingDeleteId) return;
-      lessons = lessons.filter(l => l.id !== pendingDeleteId);
-      favIds.delete(pendingDeleteId);
-      masteredIds.delete(pendingDeleteId);
+      const deletedId = pendingDeleteId;
+      lessons = lessons.filter(l => l.id !== deletedId);
+      favIds.delete(deletedId);
+      masteredIds.delete(deletedId);
       pendingDeleteId = null;
       closeModal('confirmDeleteModal');
       showToast('🗑️ تم حذف الدرس بنجاح');
@@ -2849,6 +2947,8 @@
       renderSubCategoryBar();
       renderLessons();
       if (currentTab === 'flashcards') initFlashcardsDeck(flashState.scope, flashState.subScope);
+      window.__esCloud?.deleteLesson?.(deletedId);
+      window.__esCloud?.saveUserProgress?.();
     }
 
     // =========================================================================
@@ -3001,6 +3101,7 @@
         }
         updateStatsUI();
         renderFlashcard();
+        window.__esCloud?.saveUserProgress?.();
       });
 
       // Dynamic Sub-Category dropdown inside Admin form
@@ -3108,12 +3209,18 @@
         const exampleAr = document.getElementById('lessonExampleAr').value.trim();
 
         if (editingId) {
-          lessons = lessons.map(l =>
-            l.id === editingId ? { ...l, category: cat, subCategory: subCat, term, phonetic, meaning, example, exampleAr } : l
-          );
+          let updatedLesson = null;
+          lessons = lessons.map(l => {
+            if (l.id === editingId) {
+              updatedLesson = { ...l, category: cat, subCategory: subCat, term, phonetic, meaning, example, exampleAr };
+              return updatedLesson;
+            }
+            return l;
+          });
+          if (updatedLesson) window.__esCloud?.saveLesson?.(updatedLesson);
           showToast('💾 تم حفظ التعديل بنجاح');
         } else {
-          lessons.unshift({
+          const newLesson = {
             id: 'item_' + Date.now(),
             category: cat,
             subCategory: subCat,
@@ -3123,7 +3230,9 @@
             example,
             exampleAr,
             createdAt: Date.now()
-          });
+          };
+          lessons.unshift(newLesson);
+          window.__esCloud?.saveLesson?.(newLesson);
           showToast('🚀 تم نشر الدرس بنجاح');
         }
 
@@ -3141,6 +3250,294 @@
       if (announcementIntervalId) clearInterval(announcementIntervalId);
       announcementIntervalId = setInterval(renderAnnouncementBanner, 30000);
     });
+  </script>
+
+  <!-- Firebase Authentication & Firestore Persistence -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'english-shot-app';
+    let firebaseConfig = null;
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        firebaseConfig = JSON.parse(__firebase_config);
+      }
+    } catch (e) {
+      firebaseConfig = null;
+    }
+
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let authMode = 'login';
+    let unsubProfile = null;
+    let unsubLessons = null;
+    let unsubAnn = null;
+
+    function updateAuthUI() {
+      const btn = document.getElementById('authOpenBtn');
+      const title = document.getElementById('authModalTitle');
+      const profileView = document.getElementById('authProfileView');
+      const formView = document.getElementById('authFormView');
+      if (!btn || !profileView || !formView) return;
+
+      if (currentUser && !currentUser.isAnonymous) {
+        const display = currentUser.email || 'مستخدم مسجل';
+        btn.textContent = `👤 ${display.split('@')[0].slice(0, 12)}`;
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition';
+        if (title) title.textContent = '👤 حسابي المتزامن';
+        profileView.classList.remove('hidden');
+        formView.classList.add('hidden');
+        document.getElementById('authUserLabel').textContent = display;
+        document.getElementById('authProfileXp').textContent = xp;
+        document.getElementById('authProfileFav').textContent = favIds.size;
+        document.getElementById('authProfileMastered').textContent = masteredIds.size;
+      } else if (currentUser && currentUser.isAnonymous) {
+        btn.textContent = '👤 حسابي (زائر)';
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition';
+        if (title) title.textContent = '👤 تسجيل الدخول أو إنشاء حساب';
+        profileView.classList.add('hidden');
+        formView.classList.remove('hidden');
+      } else {
+        btn.textContent = '👤 دخول';
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition';
+        if (title) title.textContent = '👤 تسجيل الدخول أو إنشاء حساب';
+        profileView.classList.add('hidden');
+        formView.classList.remove('hidden');
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const loginBtn = document.getElementById('authModeLoginBtn');
+      const regBtn = document.getElementById('authModeRegisterBtn');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const errEl = document.getElementById('authErrorMsg');
+      errEl?.classList.add('hidden');
+      if (mode === 'login') {
+        loginBtn.className = 'py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-black transition';
+        regBtn.className = 'py-1.5 rounded-lg text-xs font-extrabold text-zinc-300 hover:text-white transition';
+        submitBtn.textContent = 'دخول وحفظ بياناتي';
+      } else {
+        regBtn.className = 'py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-black transition';
+        loginBtn.className = 'py-1.5 rounded-lg text-xs font-extrabold text-zinc-300 hover:text-white transition';
+        submitBtn.textContent = 'إنشاء حساب جديد';
+      }
+    }
+
+    async function saveUserProgress() {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'data');
+        await setDoc(ref, {
+          xp,
+          favIds: Array.from(favIds),
+          masteredIds: Array.from(masteredIds),
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (e) {
+        console.error('Failed to save user progress:', e);
+      }
+    }
+
+    async function saveCloudLesson(lesson) {
+      if (!db || !currentUser || !lesson?.id) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'lessons', lesson.id);
+        await setDoc(ref, lesson);
+      } catch (e) {
+        console.error('Failed to save lesson:', e);
+      }
+    }
+
+    async function deleteCloudLesson(lessonId) {
+      if (!db || !currentUser || !lessonId) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'lessons', lessonId);
+        await deleteDoc(ref);
+      } catch (e) {
+        console.error('Failed to delete lesson:', e);
+      }
+    }
+
+    async function saveCloudAnnouncement(data) {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'announcement');
+        if (!data) await deleteDoc(ref);
+        else await setDoc(ref, data);
+      } catch (e) {
+        console.error('Failed to save announcement:', e);
+      }
+    }
+
+    function attachListeners() {
+      if (!db || !currentUser) return;
+
+      if (unsubProfile) unsubProfile();
+      const profileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'data');
+      unsubProfile = onSnapshot(profileRef, (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        if (typeof d.xp === 'number') {
+          xp = d.xp;
+          const badge = document.getElementById('xpBadge');
+          if (badge) badge.textContent = `⚡ ${xp} XP`;
+        }
+        if (Array.isArray(d.favIds)) {
+          favIds.clear();
+          d.favIds.forEach(id => favIds.add(id));
+        }
+        if (Array.isArray(d.masteredIds)) {
+          masteredIds.clear();
+          d.masteredIds.forEach(id => masteredIds.add(id));
+        }
+        updateStatsUI();
+        renderLessons();
+        updateAuthUI();
+      }, (err) => console.error('Profile listener error:', err));
+
+      if (unsubLessons) unsubLessons();
+      const lessonsCol = collection(db, 'artifacts', appId, 'public', 'data', 'lessons');
+      unsubLessons = onSnapshot(lessonsCol, (snap) => {
+        if (snap.empty) return;
+        const cloudItems = [];
+        snap.forEach(docSnap => {
+          const item = docSnap.data();
+          if (item && item.term) cloudItems.push({ ...item, id: docSnap.id });
+        });
+        if (cloudItems.length > 0) {
+          const byId = new Map();
+          lessons.forEach(l => byId.set(l.id, l));
+          cloudItems.forEach(l => byId.set(l.id, l));
+          lessons = Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          updateStatsUI();
+          renderSubCategoryBar();
+          renderLessons();
+          renderWordOfTheDay();
+        }
+      }, (err) => console.error('Lessons listener error:', err));
+
+      if (unsubAnn) unsubAnn();
+      const annRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'announcement');
+      unsubAnn = onSnapshot(annRef, (snap) => {
+        if (snap.exists()) {
+          localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(snap.data()));
+        } else {
+          localStorage.removeItem(ANNOUNCEMENT_STORAGE_KEY);
+        }
+        renderAnnouncementBanner();
+      }, (err) => console.error('Announcement listener error:', err));
+    }
+
+    // Wire UI events for Auth Modal
+    document.getElementById('authOpenBtn')?.addEventListener('click', () => {
+      updateAuthUI();
+      openModal('authModal');
+    });
+    document.getElementById('authModeLoginBtn')?.addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('authModeRegisterBtn')?.addEventListener('click', () => setAuthMode('register'));
+
+    document.getElementById('authEmailForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authErrorMsg');
+      errEl?.classList.add('hidden');
+      if (!auth) {
+        errEl.textContent = 'خدمة تسجيل الدخول غير مهيأة حالياً في هذه البيئة.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const email = document.getElementById('authEmailInput').value.trim();
+      const pass = document.getElementById('authPasswordInput').value;
+      try {
+        if (authMode === 'login') {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast('✅ تم تسجيل الدخول وحفظ بياناتك');
+        } else {
+          await createUserWithEmailAndPassword(auth, email, pass);
+          await saveUserProgress();
+          showToast('🎉 تم إنشاء حسابك وحفظ بياناتك');
+        }
+        closeModal('authModal');
+      } catch (err) {
+        errEl.textContent = err?.code === 'auth/invalid-credential'
+          ? 'البريد أو كلمة المرور غير صحيحة'
+          : (err?.code === 'auth/email-already-in-use' ? 'هذا البريد مسجل بالفعل' : 'تعذر إتمام العملية، تأكد من البيانات');
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('authGuestBtn')?.addEventListener('click', async () => {
+      if (!auth) return;
+      try {
+        await signInAnonymously(auth);
+        closeModal('authModal');
+        showToast('✅ تم الدخول كزائر مع حفظ تلقائي');
+      } catch (e) {
+        showToast('تعذر تسجيل الدخول كزائر');
+      }
+    });
+
+    document.getElementById('authSignOutBtn')?.addEventListener('click', async () => {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        closeModal('authModal');
+        showToast('تم تسجيل الخروج');
+      } catch (e) {
+        showToast('تعذر تسجيل الخروج');
+      }
+    });
+
+    // Initialize Firebase if config is available
+    if (firebaseConfig) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        window.__esCloud = {
+          user: null,
+          ready: true,
+          saveUserProgress,
+          saveLesson: saveCloudLesson,
+          deleteLesson: deleteCloudLesson,
+          saveAnnouncement: saveCloudAnnouncement
+        };
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          window.__esCloud.user = user;
+          updateAuthUI();
+          if (user) attachListeners();
+        });
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          signInWithCustomToken(auth, __initial_auth_token).catch(() => signInAnonymously(auth));
+        } else {
+          signInAnonymously(auth).catch(() => {});
+        }
+      } catch (e) {
+        console.error('Firebase init error:', e);
+      }
+    }
   </script>
 </body>
 </html>
