@@ -3659,6 +3659,7 @@
   <!-- Firebase Authentication & Firestore Real-Time Sync Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -3679,21 +3680,17 @@
       collection
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Optional: Paste your real Firebase project's web config object here to connect
-    // directly to your previous database and enable Google Sign-In on your GitHub Pages domain.
-    // Example:
-    // const CUSTOM_FIREBASE_CONFIG = {
-    //   apiKey: "YOUR_API_KEY",
-    //   authDomain: "YOUR_PROJECT.firebaseapp.com",
-    //   projectId: "YOUR_PROJECT_ID",
-    //   storageBucket: "YOUR_PROJECT.appspot.com",
-    //   messagingSenderId: "YOUR_SENDER_ID",
-    //   appId: "YOUR_APP_ID"
-    // };
-    const CUSTOM_FIREBASE_CONFIG = null;
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBrDMgc4y4klFddfUQ53zSaD4e21Fho4PU",
+      authDomain: "english-shot-22334.firebaseapp.com",
+      projectId: "english-shot-22334",
+      storageBucket: "english-shot-22334.firebasestorage.app",
+      messagingSenderId: "70027133616",
+      appId: "1:70027133616:web:18d1e0bede8f1939563175",
+      measurementId: "G-60W5E9DP3Y"
+    };
 
-    // Preserve exact appId & environment config fallback so existing Firestore data stays linked.
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'english-shot-app';
+    const appId = 'english-shot-app';
     let firebaseConfig = CUSTOM_FIREBASE_CONFIG;
     if (!firebaseConfig) {
       try {
@@ -3705,10 +3702,6 @@
       }
     }
 
-    /**
-     * Detects sandboxed preview/iframe environments where Firebase's /__/auth/handler
-     * rejects Google OAuth popups with "The requested action is invalid."
-     */
     function isGooglePopupBlockedEnv() {
       const protocol = window.location.protocol;
       const host = window.location.hostname || '';
@@ -3734,7 +3727,6 @@
     let pendingGuestMerge = null;
     let cloudStatusMode = 'local';
 
-    // Keep starter lessons so cloud snapshots merge cleanly without hiding defaults
     const baseLessonsMap = new Map(lessons.map(l => [l.id, { ...l }]));
 
     function isPermissionDeniedError(err) {
@@ -4085,7 +4077,6 @@
       }
       if (seq !== attachSeq) return;
 
-      // 1) Public lessons listener
       if (!lessonsPermissionDenied) {
         const lessonsCol = collection(db, 'artifacts', appId, 'public', 'data', 'lessons');
         unsubLessons = onSnapshot(
@@ -4108,7 +4099,6 @@
         );
       }
 
-      // 2) Public scheduled announcement listener (also clears banner when deleted in Firestore)
       if (!announcementPermissionDenied) {
         const annRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'announcement');
         unsubAnnouncement = onSnapshot(
@@ -4145,7 +4135,6 @@
         );
       }
 
-      // 3) User profile listener (non-anonymous accounts only)
       if (!user.isAnonymous && !profilePermissionDenied) {
         cloudStatusMode = 'syncing';
         updateSyncStatusUI();
@@ -4197,7 +4186,6 @@
       }
     }
 
-    // Wire bridge methods so the main classic script stays synchronized
     window.__esCloud = {
       user: null,
       ready: false,
@@ -4210,7 +4198,7 @@
     async function handleGoogleSignIn() {
       clearAuthError();
       if (!auth) {
-        showAuthError('خدمة Google / Firebase غير مهيأة في بيئة المعاينة الحالية. ابعت الـ firebaseConfig الخاص بمشروعك لربطه مباشرة.');
+        showAuthError('خدمة Google / Firebase غير مهيأة في بيئة المعاينة الحالية.');
         return;
       }
       if (!firebaseConfig?.apiKey || !firebaseConfig?.authDomain || !firebaseConfig?.projectId) {
@@ -4218,7 +4206,7 @@
         return;
       }
       if (isGooglePopupBlockedEnv()) {
-        showAuthError('تسجيل الدخول بحساب Google غير مدعوم داخل نافذة المعاينة المؤقتة (وهذا سبب ظهور "The requested action is invalid."). لتفعيله، اربط الـ firebaseConfig الخاص بمشروعك وافتح الملف على دومينك المعتمد في Firebase Console.');
+        showAuthError('تسجيل الدخول بحساب Google غير مدعوم داخل نافذة المعاينة المؤقتة. افتح الملف على دومينك المعتمد في Firebase Console.');
         return;
       }
 
@@ -4384,6 +4372,13 @@
     if (hasValidFirebaseConfig) {
       try {
         const app = initializeApp(firebaseConfig);
+        if (typeof window !== 'undefined' && /^https?:$/i.test(window.location.protocol)) {
+          try {
+            getAnalytics(app);
+          } catch (analyticsErr) {
+            // Analytics is optional in restricted environments
+          }
+        }
         auth = getAuth(app);
         db = getFirestore(app);
         googleProvider = new GoogleAuthProvider();
@@ -4417,7 +4412,6 @@
           }
         });
 
-        // Wait for persisted Google session before falling back to custom token / anonymous auth
         (async () => {
           try {
             if (typeof auth.authStateReady === 'function') {
@@ -4442,9 +4436,6 @@
         updateSyncStatusUI();
       }
     } else {
-      if (firebaseConfig) {
-        console.warn('Firebase config is incomplete. Required keys: apiKey, authDomain, projectId.');
-      }
       window.__esCloud.ready = true;
       cloudStatusMode = 'local';
       updateAuthUI(null);
