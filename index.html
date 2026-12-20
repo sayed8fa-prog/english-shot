@@ -50,6 +50,33 @@
       unicode-bidi: isolate;
     }
 
+    .ar-text {
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: isolate;
+    }
+
+    .speakable-word {
+      cursor: pointer;
+      border-radius: 0.35rem;
+      padding: 0 0.08rem;
+      border-bottom: 1px dotted rgba(251, 191, 36, 0.25);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .speakable-word:hover {
+      background-color: rgba(251, 191, 36, 0.18);
+      border-bottom-color: rgba(251, 191, 36, 0.65);
+      color: #fde047;
+    }
+
+    .speakable-word.speaking-now {
+      background-color: rgba(251, 191, 36, 0.3);
+      border-bottom-color: #fde047;
+      color: #fef08a;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
+    }
+
     .font-display {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
@@ -318,21 +345,31 @@
               <span id="wotdDate" class="text-[11px] text-zinc-400 font-semibold"></span>
               <span id="wotdCategory" class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[11px] font-semibold"></span>
             </div>
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 id="wotdWord" class="en-text text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-right"></h3>
+            <div dir="ltr" class="flex flex-wrap items-center justify-start gap-x-2.5 gap-y-1 text-left">
+              <h3 id="wotdWord" class="en-text text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-left"></h3>
               <span id="wotdPhonetic" class="en-text text-xs sm:text-sm text-amber-300/90 font-medium"></span>
+              <button id="wotdWordOnlySpeakBtn" type="button" title="نطق الكلمة فقط"
+                class="p-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-xs transition leading-none shrink-0">
+                🔊
+              </button>
             </div>
-            <p id="wotdMeaning" class="text-sm sm:text-base font-bold gold-gradient-text"></p>
-            <div class="p-3 rounded-2xl bg-black/50 border border-white/10 space-y-1">
-              <p id="wotdExampleEn" class="en-text text-xs sm:text-sm font-semibold text-white/95 border-r-2 border-amber-400 pr-2.5 text-left"></p>
-              <p id="wotdExampleAr" class="text-xs text-zinc-400"></p>
+            <p id="wotdMeaning" dir="rtl" class="ar-text text-sm sm:text-base font-bold gold-gradient-text text-right"></p>
+            <div class="p-3 rounded-2xl bg-black/50 border border-white/10 space-y-2">
+              <div dir="ltr" class="flex items-start justify-between gap-2 border-l-2 border-amber-400 pl-3">
+                <p id="wotdExampleEn" class="en-text text-xs sm:text-sm font-semibold text-white/95 text-left flex-1 leading-relaxed"></p>
+                <button id="wotdExampleSpeakBtn" type="button" title="نطق المثال فقط"
+                  class="p-1.5 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 text-amber-300 text-[11px] transition shrink-0 leading-none">
+                  🔊
+                </button>
+              </div>
+              <p id="wotdExampleAr" dir="rtl" class="ar-text text-xs text-zinc-400 text-right"></p>
             </div>
           </div>
 
           <div class="flex flex-row md:flex-col gap-2 shrink-0">
             <button id="wotdSpeakBtn" type="button"
               class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl btn-gold text-xs sm:text-sm font-bold">
-              <span>🔊</span><span>اسمع النطق</span>
+              <span>🔊</span><span>نطق الكل</span>
             </button>
             <button id="wotdCopyBtn" type="button"
               class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-chip text-amber-200 text-xs font-bold">
@@ -378,6 +415,11 @@
               class="w-full pr-11 pl-4 py-3 rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 focus:border-amber-400/60 focus:outline-none focus:ring-2 focus:ring-amber-400/20 text-sm text-white placeholder-zinc-400 transition" />
           </div>
 
+          <button id="toggleCustomSpeakBtn" type="button" title="انطق أي كلمة إنجليزية تكتبها"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl glass-chip text-amber-300 text-xs sm:text-sm font-bold">
+            <span>🔊</span><span>انطق أي كلمة</span>
+          </button>
+
           <!-- Admin-only button is hidden by default and unlocked via the lock icon in footer -->
           <button id="openAddLessonBtn" type="button" class="hidden shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl btn-gold text-xs sm:text-sm font-bold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -387,10 +429,34 @@
           </button>
         </div>
 
+        <!-- Custom single-word / phrase pronunciation bar -->
+        <div id="customSpeakBar" class="hidden glass-card rounded-2xl p-3 sm:p-4 border border-amber-400/30">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="customSpeakInput" type="text" dir="ltr" placeholder="Type any English word or phrase (e.g. Exhausted)..."
+              class="en-text flex-1 px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-amber-400/60 focus:outline-none text-sm text-white text-left placeholder-zinc-500" />
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="customSpeakNormalBtn" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl btn-gold text-xs font-bold">
+                🔊 نطق
+              </button>
+              <button id="customSpeakSlowBtn" type="button" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl glass-chip text-sky-300 text-xs font-bold">
+                🐢 بطيء
+              </button>
+              <button id="customSpeakStopBtn" type="button" title="إيقاف النطق" class="px-3 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-bold transition">
+                ⏹
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Category Filter Pills -->
         <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <!-- Populated by JS -->
         </div>
+
+        <p class="text-[11px] text-zinc-400 font-semibold flex items-center gap-1.5 px-1">
+          <span>💡</span>
+          <span>اضغط على أي كلمة إنجليزية لسماع نطقها لوحدها بدون إعادة الدرس، أو على زر 🔊 بجانب كل جملة.</span>
+        </p>
       </div>
 
       <!-- Lessons Grid -->
@@ -433,6 +499,10 @@
         <div id="engCategoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <!-- Populated by JS -->
         </div>
+        <p class="text-[11px] text-zinc-400 font-semibold flex items-center gap-1.5 px-1">
+          <span>💡</span>
+          <span>اضغط على أي كلمة إنجليزية لسماع نطقها لوحدها، أو على زر 🔊 بجانب المصطلح أو المثال.</span>
+        </p>
       </div>
 
       <div id="engTermsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -472,6 +542,10 @@
         <div id="medCategoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <!-- Populated by JS -->
         </div>
+        <p class="text-[11px] text-zinc-400 font-semibold flex items-center gap-1.5 px-1">
+          <span>💡</span>
+          <span>اضغط على أي كلمة إنجليزية لسماع نطقها لوحدها، أو على زر 🔊 بجانب المصطلح أو المثال.</span>
+        </p>
       </div>
 
       <div id="medTermsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -528,8 +602,8 @@
 
           <!-- Standard Text Prompt -->
           <div id="textPromptCard" class="p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10">
-            <p id="quizPromptAr" class="text-sm text-zinc-300 mb-2 font-semibold">اختر الإجابة الصحيحة:</p>
-            <p id="quizPromptEn" class="en-text text-lg sm:text-xl font-bold text-white leading-relaxed text-left"></p>
+            <p id="quizPromptAr" dir="rtl" class="ar-text text-sm text-zinc-300 mb-2 font-semibold text-right">اختر الإجابة الصحيحة:</p>
+            <p id="quizPromptEn" dir="ltr" class="en-text text-lg sm:text-xl font-bold text-white leading-relaxed text-left"></p>
           </div>
 
           <!-- Listening Audio Prompt -->
@@ -559,7 +633,7 @@
           <!-- Instant Explanation -->
           <div id="quizExplanationBox" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
             <div class="font-bold mb-1 flex items-center gap-2" id="quizFeedbackTitle"></div>
-            <p id="quizExplanationText" class="text-zinc-200"></p>
+            <p id="quizExplanationText" dir="rtl" class="ar-text text-zinc-200 text-right"></p>
           </div>
 
           <!-- Next Button -->
@@ -622,10 +696,10 @@
               </button>
             </div>
             <div class="my-6 space-y-2">
-              <h3 id="fcWord" class="en-text text-3xl sm:text-4xl font-extrabold text-white tracking-tight"></h3>
-              <p id="fcPhonetic" class="en-text text-sm text-amber-300/90 font-medium"></p>
+              <h3 id="fcWord" dir="ltr" class="en-text text-3xl sm:text-4xl font-extrabold text-white tracking-tight"></h3>
+              <p id="fcPhonetic" dir="ltr" class="en-text text-sm text-amber-300/90 font-medium"></p>
             </div>
-            <div class="text-xs text-zinc-400 font-semibold">فكّر في معناها قبل ما تقلب الكارت 💡</div>
+            <div class="text-xs text-zinc-400 font-semibold">اضغط على الكلمة لنطقها أو على الكارت لقلبه 💡</div>
           </div>
 
           <!-- Back Face -->
@@ -635,10 +709,16 @@
               <span class="text-[11px] font-bold text-zinc-400">اضغط للعودة ↺</span>
             </div>
             <div class="my-4 space-y-3">
-              <h4 id="fcMeaning" class="text-2xl font-extrabold gold-gradient-text"></h4>
-              <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-1">
-                <p id="fcExampleEn" class="en-text text-sm font-semibold text-white text-left"></p>
-                <p id="fcExampleAr" class="text-xs text-zinc-400"></p>
+              <h4 id="fcMeaning" dir="rtl" class="text-2xl font-extrabold gold-gradient-text"></h4>
+              <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-2">
+                <div dir="ltr" class="flex items-start justify-between gap-2 border-l-2 border-emerald-400 pl-3">
+                  <p id="fcExampleEn" class="en-text text-sm font-semibold text-white text-left flex-1 leading-relaxed"></p>
+                  <button id="fcExampleSpeakBtn" type="button" title="نطق المثال فقط"
+                    class="p-1.5 rounded-lg bg-white/5 hover:bg-emerald-400/20 border border-white/10 text-emerald-300 text-xs transition shrink-0 leading-none">
+                    🔊
+                  </button>
+                </div>
+                <p id="fcExampleAr" dir="rtl" class="ar-text text-xs text-zinc-400 text-right"></p>
               </div>
             </div>
             <div class="text-xs text-zinc-400 font-semibold">اسحب لليمين أو اليسار للتنقل بين الكروت</div>
@@ -688,6 +768,16 @@
   </footer>
 
   <!-- ==================== TOAST & XP FLOAT ==================== -->
+  <div id="speechMiniBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2 rounded-2xl bg-zinc-950/95 border border-amber-400/45 shadow-2xl backdrop-blur-xl flex items-center gap-2 max-w-[94vw]">
+    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+    <span id="speechMiniText" dir="ltr" class="en-text text-xs font-bold text-amber-200 truncate max-w-[140px] sm:max-w-[240px]"></span>
+    <button id="speechReplayNormalBtn" type="button" title="إعادة نطق هذه الكلمة أو الجملة"
+      class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white shrink-0 transition">↻</button>
+    <button id="speechReplaySlowBtn" type="button" title="نطق بطيء (0.68x)"
+      class="px-2 py-1 rounded-lg bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/30 text-[11px] font-bold text-sky-300 shrink-0 transition">🐢</button>
+    <button id="speechStopBtn" type="button" title="إيقاف الصوت"
+      class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-[11px] font-bold text-rose-300 shrink-0 transition">⏹</button>
+  </div>
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-zinc-900/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl toast-enter whitespace-nowrap max-w-[92vw] truncate"></div>
   <div id="xpFloatBadge" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-gradient-to-l from-amber-400 to-yellow-300 text-black text-xs sm:text-sm font-extrabold shadow-xl xp-pop pointer-events-none"></div>
 
@@ -1377,6 +1467,15 @@
     let wotdXpClaimed = false;
     let toastTimer = null;
 
+    // Targeted speech state for word-level playback & mini controller
+    const speechState = {
+      activeText: '',
+      activeRate: 0.92,
+      hideText: false,
+      activeEl: null,
+      delayTimer: null
+    };
+
     // ==================== HELPERS ====================
     function escapeHtml(str) {
       return String(str ?? '')
@@ -1385,6 +1484,92 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    // Wrap individual English words so users can tap any word to hear just that word
+    function renderSpeakableEn(text) {
+      const raw = String(text ?? '');
+      const wordRegex = /([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g;
+      let html = '';
+      let lastIdx = 0;
+      let match;
+      while ((match = wordRegex.exec(raw)) !== null) {
+        if (match.index > lastIdx) {
+          html += escapeHtml(raw.slice(lastIdx, match.index));
+        }
+        const word = match[1];
+        const safeWord = escapeHtml(word);
+        html += `<span class="speakable-word" data-speak-word="${safeWord}" title="اضغط لسماع: ${safeWord}">${safeWord}</span>`;
+        lastIdx = wordRegex.lastIndex;
+      }
+      if (lastIdx < raw.length) {
+        html += escapeHtml(raw.slice(lastIdx));
+      }
+      return html;
+    }
+
+    // Format lesson point labels cleanly: English on LEFT, Arabic on RIGHT, LTR gold arrows (→)
+    function formatPointLabelHtml(label, keyPrefix) {
+      const raw = String(label ?? '').trim();
+      if (!raw) return '';
+
+      // Case 1: Comparison / upgrade arrow like "Very tired → Exhausted"
+      if (raw.includes('→')) {
+        const parts = raw.split('→').map((p) => p.trim());
+        const left = parts[0] || '';
+        const right = parts.slice(1).join(' → ').trim();
+        speakRegistry[keyPrefix] = right || left;
+        return `
+          <div dir="ltr" class="flex flex-wrap items-center justify-between gap-2">
+            <div class="en-text text-xs font-bold text-left flex flex-wrap items-center gap-1">
+              <span class="text-zinc-300">${renderSpeakableEn(left)}</span>
+              <span class="text-amber-400 font-extrabold px-1" aria-hidden="true">→</span>
+              <span class="text-amber-300">${renderSpeakableEn(right)}</span>
+            </div>
+            <button onclick="speakByKey('${keyPrefix}')" type="button" title="نطق: ${escapeHtml(right || left)}"
+              class="p-1 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 text-amber-300 text-[10px] transition shrink-0 leading-none">
+              🔊
+            </button>
+          </div>
+        `;
+      }
+
+      // Case 2: "English term (Arabic meaning)" like "See (يرى)" or "Make (يصنع / يُنتج)"
+      const biMatch = raw.match(/^([A-Za-z][A-Za-z0-9\s.'’&/-]*?)\s*\(([^)]+)\)$/);
+      if (biMatch) {
+        const enPart = biMatch[1].trim();
+        const arPart = biMatch[2].trim();
+        speakRegistry[keyPrefix] = enPart;
+        return `
+          <div dir="ltr" class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="en-text text-xs font-bold text-amber-300 text-left">${renderSpeakableEn(enPart)}</span>
+              <button onclick="speakByKey('${keyPrefix}')" type="button" title="نطق: ${escapeHtml(enPart)}"
+                class="p-1 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 text-amber-300 text-[10px] transition shrink-0 leading-none">
+                🔊
+              </button>
+            </div>
+            <span dir="rtl" class="ar-text text-xs font-bold text-amber-200/90 text-right">(${escapeHtml(arPart)})</span>
+          </div>
+        `;
+      }
+
+      // Case 3: Purely English label like "Comfortable" or "Vegetable"
+      if (/^[\x00-\x7F]+$/.test(raw) && /[A-Za-z]/.test(raw)) {
+        speakRegistry[keyPrefix] = raw;
+        return `
+          <div dir="ltr" class="flex items-center justify-start gap-1.5">
+            <span class="en-text text-xs font-bold text-amber-300 text-left">${renderSpeakableEn(raw)}</span>
+            <button onclick="speakByKey('${keyPrefix}')" type="button" title="نطق: ${escapeHtml(raw)}"
+              class="p-1 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 text-amber-300 text-[10px] transition shrink-0 leading-none">
+              🔊
+            </button>
+          </div>
+        `;
+      }
+
+      // Case 4: Arabic label
+      return `<div dir="rtl" class="ar-text text-xs font-bold text-amber-300 text-right">${escapeHtml(raw)}</div>`;
     }
 
     function showToast(msg) {
@@ -1399,18 +1584,107 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function speakEnglish(text, rate = 0.92) {
+    function setMiniSpeechBarVisible(visible) {
+      const bar = document.getElementById('speechMiniBar');
+      const toast = document.getElementById('toast');
+      const label = document.getElementById('speechMiniText');
+      if (!bar) return;
+
+      if (visible) {
+        if (label) {
+          label.textContent = speechState.hideText ? '🎧 جملة تحدي الاستماع' : speechState.activeText;
+        }
+        bar.classList.remove('hidden');
+        if (toast) {
+          toast.classList.remove('bottom-6');
+          toast.classList.add('bottom-20');
+        }
+      } else {
+        bar.classList.add('hidden');
+        if (toast) {
+          toast.classList.remove('bottom-20');
+          toast.classList.add('bottom-6');
+        }
+      }
+    }
+
+    function clearActiveWordHighlight() {
+      if (speechState.activeEl) {
+        speechState.activeEl.classList.remove('speaking-now');
+        speechState.activeEl = null;
+      }
+    }
+
+    function stopSpeaking() {
+      if (speechState.delayTimer) {
+        clearTimeout(speechState.delayTimer);
+        speechState.delayTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
+      clearActiveWordHighlight();
+      setMiniSpeechBarVisible(false);
+    }
+
+    function speakEnglish(text, rate = 0.92, options = {}) {
+      const cleaned = String(text ?? '').trim();
+      if (!cleaned) return;
+
       if (!('speechSynthesis' in window)) {
         showToast('متصفحك لا يدعم ميزة النطق الصوتي');
         return;
       }
+
       try {
+        const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+        if (speechState.delayTimer) {
+          clearTimeout(speechState.delayTimer);
+          speechState.delayTimer = null;
+        }
+        clearActiveWordHighlight();
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = rate;
-        window.speechSynthesis.speak(utter);
+
+        speechState.activeText = cleaned;
+        speechState.activeRate = rate;
+        speechState.hideText = Boolean(options.hideText);
+
+        if (options.element) {
+          speechState.activeEl = options.element;
+          options.element.classList.add('speaking-now');
+        }
+
+        setMiniSpeechBarVisible(true);
+
+        const triggerUtterance = () => {
+          const utter = new SpeechSynthesisUtterance(cleaned);
+          utter.lang = 'en-US';
+          utter.rate = rate;
+          utter.onend = () => {
+            if (speechState.activeText === cleaned) {
+              clearActiveWordHighlight();
+            }
+          };
+          utter.onerror = () => {
+            clearActiveWordHighlight();
+          };
+          window.speechSynthesis.speak(utter);
+        };
+
+        // Brief delay only when interrupting active speech to prevent silent clipping on mobile browsers
+        if (wasBusy) {
+          speechState.delayTimer = setTimeout(() => {
+            speechState.delayTimer = null;
+            triggerUtterance();
+          }, 30);
+        } else {
+          triggerUtterance();
+        }
       } catch {
+        clearActiveWordHighlight();
+        setMiniSpeechBarVisible(false);
         showToast('تعذّر تشغيل الصوت حالياً');
       }
     }
@@ -1428,8 +1702,8 @@
         const ok = document.execCommand('copy');
         document.body.removeChild(textarea);
         showToast(ok ? successMsg : 'انسخ النص يدوياً');
-      } catch {
-        showToast('تعذّر النسخ حالياً');
+      } catch (err) {
+        showToast('تعذّر النسخ التلقائي — انسخ النص يدوياً');
       }
     }
 
@@ -1588,7 +1862,9 @@
       if (modalTitle) modalTitle.textContent = info.title;
       if (modalTotal) modalTotal.textContent = userXp + ' XP';
       if (modalBar) modalBar.style.width = Math.round(info.pct) + '%';
-      if (modalHint) modalHint.textContent = userXp + ' / ' + info.nextMin + ' XP → ' + info.nextTitle;
+      if (modalHint) {
+        modalHint.innerHTML = `<span class="text-zinc-300">${userXp} / ${info.nextMin} XP</span> <span class="text-amber-400 font-extrabold px-1" aria-hidden="true">→</span> <span dir="rtl" class="ar-text text-zinc-200">${escapeHtml(info.nextTitle)}</span>`;
+      }
     }
 
     function renderLeaderboard(entries, myUid) {
@@ -1670,20 +1946,32 @@
 
       document.getElementById('wotdDate').textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
       document.getElementById('wotdCategory').textContent = item.category;
-      document.getElementById('wotdWord').textContent = item.word;
+      document.getElementById('wotdWord').innerHTML = renderSpeakableEn(item.word);
       document.getElementById('wotdPhonetic').textContent = item.phonetic;
       document.getElementById('wotdMeaning').textContent = item.meaning;
-      document.getElementById('wotdExampleEn').textContent = item.exampleEn;
+      document.getElementById('wotdExampleEn').innerHTML = renderSpeakableEn(item.exampleEn);
       document.getElementById('wotdExampleAr').textContent = item.exampleAr;
 
       const postText = '⭐ كلمة اليوم | English Shot\n\n🔹 ' + item.word + ' (' + item.phonetic + ')\n📌 المعنى: ' + item.meaning + '\n\n💬 مثال:\n"' + item.exampleEn + '"\n' + item.exampleAr + '\n\n📲 @' + getTelegramHandle();
 
-      document.getElementById('wotdSpeakBtn').onclick = () => {
-        speakEnglish(item.word + '. ' + item.exampleEn);
+      const claimWotdXp = () => {
         if (!wotdXpClaimed) {
           wotdXpClaimed = true;
           awardXp(5, 'كلمة اليوم');
         }
+      };
+
+      document.getElementById('wotdWordOnlySpeakBtn').onclick = () => {
+        speakEnglish(item.word);
+        claimWotdXp();
+      };
+      document.getElementById('wotdExampleSpeakBtn').onclick = () => {
+        speakEnglish(item.exampleEn);
+        claimWotdXp();
+      };
+      document.getElementById('wotdSpeakBtn').onclick = () => {
+        speakEnglish(item.word + '. ' + item.exampleEn);
+        claimWotdXp();
       };
       document.getElementById('wotdCopyBtn').onclick = () => copyFormattedText(postText);
       document.getElementById('wotdWaBtn').onclick = () => shareToWhatsApp(postText);
@@ -1762,9 +2050,33 @@
       grid.innerHTML = filtered.map((lesson, idx) => {
         const isSaved = bookmarks.includes(lesson.id);
         const sKey = 'lesson_' + idx;
+        const sTitleKey = 'lesson_title_' + idx;
+        const sAllKey = 'lesson_all_' + idx;
         shareRegistry[sKey] = buildLessonTelegramPost(lesson);
-        speakRegistry[sKey] = lesson.speakText || lesson.titleEn;
+        speakRegistry[sTitleKey] = lesson.titleEn;
+        speakRegistry[sAllKey] = lesson.speakText || lesson.titleEn;
         bookmarkIdRegistry[sKey] = lesson.id;
+
+        const pointsHtml = (lesson.points || []).map((pt, pIdx) => {
+          const ptLblKey = 'pt_lbl_' + idx + '_' + pIdx;
+          const ptExKey = 'pt_ex_' + idx + '_' + pIdx;
+          if (pt.example) speakRegistry[ptExKey] = pt.example;
+          return `
+            <div class="p-3 rounded-2xl bg-black/45 border border-white/5 space-y-1.5">
+              ${formatPointLabelHtml(pt.label, ptLblKey)}
+              <p dir="rtl" class="ar-text text-xs text-zinc-300 leading-relaxed text-right">${escapeHtml(pt.desc)}</p>
+              ${pt.example ? `
+                <div dir="ltr" class="flex items-start justify-between gap-2 border-l-2 border-amber-400 pl-3 mt-1.5">
+                  <p class="en-text text-xs font-semibold text-white/95 text-left flex-1 leading-relaxed">${renderSpeakableEn(pt.example)}</p>
+                  <button onclick="speakByKey('${ptExKey}')" type="button" title="نطق هذا المثال فقط"
+                    class="p-1 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 text-amber-300 text-[10px] transition shrink-0 leading-none">
+                    🔊
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
 
         return `
           <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4">
@@ -1774,7 +2086,7 @@
                   ${escapeHtml(lesson.category)}
                 </span>
                 <div class="flex items-center gap-1.5">
-                  <button onclick="speakByKey('${sKey}')" type="button" title="سمّع النطق"
+                  <button onclick="speakByKey('${sTitleKey}')" type="button" title="نطق العنوان فقط"
                     class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
                   </button>
@@ -1789,28 +2101,22 @@
                 </div>
               </div>
 
-              <div>
-                <h3 class="en-text text-lg font-extrabold text-white text-right">${escapeHtml(lesson.titleEn)}</h3>
-                <p class="text-sm font-bold gold-gradient-text mt-0.5">${escapeHtml(lesson.titleAr)}</p>
+              <div class="space-y-1">
+                <h3 dir="ltr" class="en-text text-lg font-extrabold text-white text-left">${renderSpeakableEn(lesson.titleEn)}</h3>
+                <p dir="rtl" class="ar-text text-sm font-bold gold-gradient-text text-right">${escapeHtml(lesson.titleAr)}</p>
               </div>
 
-              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escapeHtml(lesson.summary)}</p>
+              <p dir="rtl" class="ar-text text-xs sm:text-sm text-zinc-300 leading-relaxed text-right">${escapeHtml(lesson.summary)}</p>
 
               <div class="space-y-2.5 pt-1">
-                ${(lesson.points || []).map((pt) => `
-                  <div class="p-3 rounded-2xl bg-black/45 border border-white/5 space-y-1">
-                    <div class="text-xs font-bold text-amber-300">${escapeHtml(pt.label)}</div>
-                    <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(pt.desc)}</p>
-                    ${pt.example ? `<p class="en-text text-xs font-semibold text-white/95 border-r-2 border-amber-400 pr-2.5 text-left mt-1">${escapeHtml(pt.example)}</p>` : ''}
-                  </div>
-                `).join('')}
+                ${pointsHtml}
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/5">
-              <button onclick="speakByKey('${sKey}')" type="button"
+              <button onclick="speakByKey('${sAllKey}')" type="button"
                 class="flex-1 min-w-[105px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-amber-300 flex items-center justify-center gap-1">
-                <span>🔊</span><span>نطق الدرس</span>
+                <span>🔊</span><span>نطق الكل</span>
               </button>
               <button onclick="copyByKey('${sKey}')" type="button"
                 class="flex-1 min-w-[110px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-white flex items-center justify-center gap-1">
@@ -1883,8 +2189,11 @@
 
       grid.innerHTML = filtered.map((item, idx) => {
         const sKey = prefix + '_' + idx;
+        const sTermKey = prefix + '_term_' + idx;
+        const sExKey = prefix + '_ex_' + idx;
         shareRegistry[sKey] = buildTermTelegramPost(item, secEmoji, secName);
-        speakRegistry[sKey] = item.termEn + '. ' + item.exampleEn;
+        speakRegistry[sTermKey] = item.termEn;
+        speakRegistry[sExKey] = item.exampleEn;
 
         return `
           <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-3">
@@ -1893,25 +2202,31 @@
                 <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold en-text ${badgeClass}">
                   ${escapeHtml(item.category)}
                 </span>
-                <button onclick="speakByKey('${sKey}')" type="button" title="سمّع النطق"
+                <button onclick="speakByKey('${sTermKey}')" type="button" title="نطق المصطلح فقط"
                   class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
                 </button>
               </div>
-              <div>
-                <h3 class="en-text text-xl font-extrabold text-white text-right">${escapeHtml(item.termEn)}</h3>
-                <p class="text-sm font-bold gold-gradient-text mt-0.5">${escapeHtml(item.termAr)}</p>
+              <div class="space-y-1">
+                <h3 dir="ltr" class="en-text text-xl font-extrabold text-white text-left">${renderSpeakableEn(item.termEn)}</h3>
+                <p dir="rtl" class="ar-text text-sm font-bold gold-gradient-text text-right">${escapeHtml(item.termAr)}</p>
               </div>
-              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escapeHtml(item.explanation)}</p>
-              <div class="p-3 rounded-2xl bg-black/45 border border-white/5 space-y-1">
-                <p class="en-text text-xs font-semibold text-white/95 border-r-2 ${accentBorder} pr-2.5 text-left">${escapeHtml(item.exampleEn)}</p>
-                <p class="text-xs text-zinc-400">${escapeHtml(item.exampleAr || '')}</p>
+              <p dir="rtl" class="ar-text text-xs sm:text-sm text-zinc-300 leading-relaxed text-right">${escapeHtml(item.explanation)}</p>
+              <div class="p-3 rounded-2xl bg-black/45 border border-white/5 space-y-2">
+                <div dir="ltr" class="flex items-start justify-between gap-2 border-l-2 ${accentBorder} pl-3">
+                  <p class="en-text text-xs font-semibold text-white/95 text-left flex-1 leading-relaxed">${renderSpeakableEn(item.exampleEn)}</p>
+                  <button onclick="speakByKey('${sExKey}')" type="button" title="نطق المثال فقط"
+                    class="p-1 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 text-amber-300 text-[10px] transition shrink-0 leading-none">
+                    🔊
+                  </button>
+                </div>
+                <p dir="rtl" class="ar-text text-xs text-zinc-400 text-right">${escapeHtml(item.exampleAr || '')}</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-white/5">
-              <button onclick="speakByKey('${sKey}')" type="button"
+              <button onclick="speakByKey('${sTermKey}')" type="button" title="نطق المصطلح فقط"
                 class="flex-1 min-w-[95px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-amber-300 flex items-center justify-center gap-1">
-                <span>🔊</span><span>النطق</span>
+                <span>🔊</span><span>نطق المصطلح</span>
               </button>
               <button onclick="copyByKey('${sKey}')" type="button"
                 class="flex-1 min-w-[105px] py-2 px-3 rounded-xl glass-chip text-[11px] font-bold text-white flex items-center justify-center gap-1">
@@ -2019,7 +2334,7 @@
 
       const optionsBox = document.getElementById('quizOptions');
       optionsBox.innerHTML = q.options.map((opt, idx) => `
-        <button data-idx="${idx}" type="button"
+        <button data-idx="${idx}" type="button" dir="ltr"
           class="quiz-opt w-full p-4 rounded-2xl bg-black/50 border border-white/10 hover:border-amber-400/50 text-left en-text font-semibold text-white text-sm sm:text-base flex items-center justify-between transition-all">
           <span>${escapeHtml(opt)}</span>
           <span class="opt-icon text-sm"></span>
@@ -2116,10 +2431,10 @@
       card.classList.remove('flipped');
       document.getElementById('fcCounter').textContent = 'كارت ' + (currentFcIndex + 1) + ' من ' + currentFlashcards.length;
       document.getElementById('fcCategoryBadge').textContent = item.category;
-      document.getElementById('fcWord').textContent = item.word;
+      document.getElementById('fcWord').innerHTML = renderSpeakableEn(item.word);
       document.getElementById('fcPhonetic').textContent = item.phonetic;
       document.getElementById('fcMeaning').textContent = item.meaning;
-      document.getElementById('fcExampleEn').textContent = item.exampleEn;
+      document.getElementById('fcExampleEn').innerHTML = renderSpeakableEn(item.exampleEn);
       document.getElementById('fcExampleAr').textContent = item.exampleAr;
     }
 
@@ -2134,7 +2449,7 @@
       const container = document.getElementById('flashcardContainer');
 
       container.addEventListener('click', (e) => {
-        if (e.target.closest('button')) return;
+        if (e.target.closest('button') || e.target.closest('.speakable-word')) return;
         const wasFlipped = card.classList.contains('flipped');
         card.classList.toggle('flipped');
         if (!wasFlipped) {
@@ -2161,6 +2476,11 @@
       document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
         e.stopPropagation();
         speakEnglish(currentFlashcards[currentFcIndex].word);
+      });
+
+      document.getElementById('fcExampleSpeakBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakEnglish(currentFlashcards[currentFcIndex].exampleEn);
       });
 
       document.getElementById('fcPrevBtn').addEventListener('click', () => moveFlashcard(-1));
@@ -2232,11 +2552,64 @@
 
       const playCurrentListening = (rate = 0.92) => {
         const q = listeningQuestions[currentQuizIndex];
-        if (q) speakEnglish(q.spokenText, rate);
+        if (q) speakEnglish(q.spokenText, rate, { hideText: true });
       };
       document.getElementById('listenPlayBtn').addEventListener('click', () => playCurrentListening(0.92));
       document.getElementById('listenNormalBtn').addEventListener('click', () => playCurrentListening(0.92));
       document.getElementById('listenSlowBtn').addEventListener('click', () => playCurrentListening(0.68));
+
+      // Delegated listener: click any individual English word to pronounce just that word
+      document.addEventListener('click', (e) => {
+        const wordEl = e.target.closest('.speakable-word');
+        if (!wordEl) return;
+        const word = wordEl.dataset.speakWord;
+        if (!word) return;
+        e.stopPropagation();
+        speakEnglish(word, 0.9, { element: wordEl });
+      });
+
+      // Mini speech controller buttons
+      document.getElementById('speechReplayNormalBtn').addEventListener('click', () => {
+        if (speechState.activeText) {
+          speakEnglish(speechState.activeText, 0.92, { hideText: speechState.hideText });
+        }
+      });
+      document.getElementById('speechReplaySlowBtn').addEventListener('click', () => {
+        if (speechState.activeText) {
+          speakEnglish(speechState.activeText, 0.68, { hideText: speechState.hideText });
+        }
+      });
+      document.getElementById('speechStopBtn').addEventListener('click', stopSpeaking);
+
+      // Custom quick word/phrase pronunciation bar
+      const toggleCustomBtn = document.getElementById('toggleCustomSpeakBtn');
+      const customSpeakBar = document.getElementById('customSpeakBar');
+      const customSpeakInput = document.getElementById('customSpeakInput');
+      if (toggleCustomBtn && customSpeakBar) {
+        toggleCustomBtn.addEventListener('click', () => {
+          customSpeakBar.classList.toggle('hidden');
+          if (!customSpeakBar.classList.contains('hidden') && customSpeakInput) {
+            customSpeakInput.focus();
+          }
+        });
+      }
+      const speakCustomInput = (rate) => {
+        const txt = customSpeakInput ? customSpeakInput.value.trim() : '';
+        if (!txt) {
+          showToast('اكتب الكلمة أو الجملة الإنجليزية الأول');
+          return;
+        }
+        speakEnglish(txt, rate);
+      };
+      document.getElementById('customSpeakNormalBtn').addEventListener('click', () => speakCustomInput(0.92));
+      document.getElementById('customSpeakSlowBtn').addEventListener('click', () => speakCustomInput(0.68));
+      document.getElementById('customSpeakStopBtn').addEventListener('click', stopSpeaking);
+      customSpeakInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          speakCustomInput(0.92);
+        }
+      });
 
       document.getElementById('quizNextBtn').addEventListener('click', () => {
         const bank = getActiveQuizBank();
