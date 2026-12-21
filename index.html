@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>English Shot - جرعة إنجليزي يومية</title>
 
+  <!-- Prevent Theme Flash Before Render -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('english_shot_theme_v1');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('light-theme');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <!-- SEO & Social Sharing Meta Tags -->
   <meta name="description" content="منصة English Shot لتعلّم الإنجليزية اليومية والهندسية والطبية مع نطق صوتي فوري، قاموس ذكي، كروت مراجعة تفاعلية، واختبارات." />
   <meta name="theme-color" content="#030305" />
@@ -22,8 +39,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Custom Visual & Animation Styles -->
+  <!-- Custom Visual, Animation & Light Theme (White + Blue Shades) Styles -->
   <style>
+    html {
+      color-scheme: dark;
+    }
+    html.light-theme {
+      color-scheme: light;
+    }
     body {
       font-family: 'Cairo', 'Inter', sans-serif;
       background-color: #030305;
@@ -33,12 +56,14 @@
         radial-gradient(circle at 82% 85%, rgba(52, 211, 153, 0.04), transparent 38%);
       color: #f4f4f5;
       min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     .glass-card {
       background: rgba(10, 10, 14, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .en-text {
       font-family: 'Inter', sans-serif;
@@ -94,6 +119,10 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
       50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
     }
+    @keyframes softPulseBlue {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.42); }
+      50% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+    }
     .listen-pulse {
       animation: softPulse 2s infinite;
     }
@@ -102,12 +131,506 @@
       60% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); border-color: rgba(251, 191, 36, 0.65); }
       100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
     }
+    @keyframes cardFocusFlashBlue {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65); border-color: rgba(37, 99, 235, 0.95); }
+      60% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); border-color: rgba(59, 130, 246, 0.7); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
     .card-focus-flash {
       animation: cardFocusFlash 1.2s ease-out;
     }
     select option, select optgroup {
       background-color: #0b0b10;
       color: #f4f4f5;
+    }
+
+    /* =====================================================================
+       LIGHT THEME (Pure White & Shades of Blue across the entire platform)
+       ===================================================================== */
+    html.light-theme body {
+      background-color: #f6faff;
+      background-image:
+        radial-gradient(circle at 86% 6%, rgba(37, 99, 235, 0.10), transparent 36%),
+        radial-gradient(circle at 12% 42%, rgba(14, 165, 233, 0.10), transparent 38%),
+        radial-gradient(circle at 80% 88%, rgba(59, 130, 246, 0.08), transparent 40%);
+      color: #0f172a;
+    }
+    html.light-theme .glass-card {
+      background: rgba(255, 255, 255, 0.95) !important;
+      border-color: rgba(59, 130, 246, 0.22) !important;
+      box-shadow: 0 10px 28px rgba(30, 64, 175, 0.07) !important;
+    }
+    html.light-theme header {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-bottom-color: rgba(59, 130, 246, 0.22) !important;
+      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.06);
+    }
+    html.light-theme footer {
+      border-top-color: rgba(59, 130, 246, 0.20) !important;
+      color: #475569 !important;
+    }
+    html.light-theme select option,
+    html.light-theme select optgroup {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    html.light-theme input[type="checkbox"] {
+      accent-color: #2563eb;
+    }
+    html.light-theme input,
+    html.light-theme textarea,
+    html.light-theme select {
+      background-color: #f8fbff !important;
+      border-color: #93c5fd !important;
+      color: #0f172a !important;
+    }
+    html.light-theme input::placeholder,
+    html.light-theme textarea::placeholder {
+      color: #64748b !important;
+    }
+    html.light-theme input:focus,
+    html.light-theme textarea:focus,
+    html.light-theme select:focus {
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+      background-color: #ffffff !important;
+    }
+    html.light-theme .word-chip:hover {
+      background-color: rgba(37, 99, 235, 0.14);
+      color: #1d4ed8;
+    }
+    html.light-theme .listen-pulse {
+      animation: softPulseBlue 2s infinite;
+    }
+    html.light-theme .card-focus-flash {
+      animation: cardFocusFlashBlue 1.2s ease-out;
+    }
+
+    /* Light-theme custom scrollbar */
+    html.light-theme ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    html.light-theme ::-webkit-scrollbar-track {
+      background: #eff6ff;
+    }
+    html.light-theme ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 999px;
+    }
+    html.light-theme ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+
+    /* Modals & Backdrops */
+    html.light-theme #authModal,
+    html.light-theme #adminPinModal,
+    html.light-theme #adminFormModal,
+    html.light-theme #adminAnnouncementModal,
+    html.light-theme #adminScheduleModal,
+    html.light-theme #confirmDeleteModal {
+      background-color: rgba(15, 23, 42, 0.42) !important;
+    }
+    html.light-theme #authModal .glass-card,
+    html.light-theme #adminPinModal .glass-card,
+    html.light-theme #adminFormModal .glass-card,
+    html.light-theme #adminAnnouncementModal .glass-card,
+    html.light-theme #adminScheduleModal .glass-card,
+    html.light-theme #confirmDeleteModal .glass-card {
+      background: #ffffff !important;
+      border-color: rgba(59, 130, 246, 0.35) !important;
+      box-shadow: 0 22px 50px rgba(30, 64, 175, 0.18) !important;
+    }
+    html.light-theme #toast {
+      background-color: #ffffff !important;
+      border-color: #3b82f6 !important;
+      color: #1d4ed8 !important;
+      box-shadow: 0 12px 32px rgba(30, 64, 175, 0.18) !important;
+    }
+    html.light-theme #audioBar {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: #3b82f6 !important;
+      box-shadow: 0 12px 32px rgba(30, 64, 175, 0.18) !important;
+    }
+    html.light-theme .flashcard-back {
+      background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%) !important;
+      border-color: #3b82f6 !important;
+    }
+
+    /* Dark surfaces -> Crisp white / soft blue surfaces */
+    html.light-theme .bg-zinc-950\/90,
+    html.light-theme .bg-zinc-950\/95 {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+    }
+    html.light-theme .bg-zinc-900,
+    html.light-theme .bg-zinc-900\/95 {
+      background-color: #ffffff !important;
+    }
+    html.light-theme .bg-black\/40,
+    html.light-theme .bg-black\/45,
+    html.light-theme .bg-black\/50,
+    html.light-theme .bg-black\/55,
+    html.light-theme .bg-black\/60,
+    html.light-theme .bg-black\/70 {
+      background-color: #f0f6ff !important;
+    }
+    html.light-theme .bg-white\/\[0\.02\],
+    html.light-theme .bg-white\/\[0\.03\] {
+      background-color: #f8fbff !important;
+    }
+    html.light-theme .bg-white\/5 {
+      background-color: #eff6ff !important;
+    }
+    html.light-theme .bg-white\/10 {
+      background-color: #dbeafe !important;
+    }
+    html.light-theme .bg-white\/15 {
+      background-color: #bfdbfe !important;
+    }
+    html.light-theme .bg-zinc-500\/10 {
+      background-color: #eff6ff !important;
+    }
+
+    /* Borders */
+    html.light-theme .border-white\/5 {
+      border-color: rgba(59, 130, 246, 0.14) !important;
+    }
+    html.light-theme .border-white\/10,
+    html.light-theme .border-white\/15,
+    html.light-theme .border-white\/20 {
+      border-color: rgba(59, 130, 246, 0.24) !important;
+    }
+    html.light-theme .border-amber-400,
+    html.light-theme .border-amber-400\/60,
+    html.light-theme .border-amber-400\/65,
+    html.light-theme .border-amber-400\/70,
+    html.light-theme .border-amber-500\/25,
+    html.light-theme .border-amber-500\/30,
+    html.light-theme .border-amber-500\/35,
+    html.light-theme .border-amber-500\/40,
+    html.light-theme .border-amber-500\/45 {
+      border-color: rgba(37, 99, 235, 0.36) !important;
+    }
+    html.light-theme .border-sky-400,
+    html.light-theme .border-sky-400\/55,
+    html.light-theme .border-sky-500\/25,
+    html.light-theme .border-sky-500\/30,
+    html.light-theme .border-sky-500\/35,
+    html.light-theme .border-sky-500\/40,
+    html.light-theme .border-sky-500\/45 {
+      border-color: rgba(2, 132, 199, 0.38) !important;
+    }
+    html.light-theme .border-emerald-400,
+    html.light-theme .border-emerald-400\/50,
+    html.light-theme .border-emerald-400\/55,
+    html.light-theme .border-emerald-500\/30,
+    html.light-theme .border-emerald-500\/35,
+    html.light-theme .border-emerald-500\/40,
+    html.light-theme .border-emerald-500\/45 {
+      border-color: rgba(29, 78, 216, 0.34) !important;
+    }
+    html.light-theme .border-violet-500\/25,
+    html.light-theme .border-violet-500\/30,
+    html.light-theme .border-violet-500\/35,
+    html.light-theme .border-violet-500\/40 {
+      border-color: rgba(30, 64, 175, 0.32) !important;
+    }
+    html.light-theme .border-zinc-400\/45 {
+      border-color: rgba(96, 165, 250, 0.55) !important;
+    }
+    html.light-theme .border-orange-500\/45 {
+      border-color: rgba(56, 189, 248, 0.55) !important;
+    }
+
+    /* Typography */
+    html.light-theme .text-white {
+      color: #0f172a !important;
+    }
+    html.light-theme .text-zinc-100 {
+      color: #1e293b !important;
+    }
+    html.light-theme .text-zinc-200 {
+      color: #1e3a8a !important;
+    }
+    html.light-theme .text-zinc-300 {
+      color: #334155 !important;
+    }
+    html.light-theme .text-zinc-400 {
+      color: #475569 !important;
+    }
+    html.light-theme .text-zinc-500 {
+      color: #64748b !important;
+    }
+    html.light-theme .text-zinc-600 {
+      color: #64748b !important;
+    }
+    html.light-theme .text-amber-200,
+    html.light-theme .text-amber-300,
+    html.light-theme .text-amber-400 {
+      color: #1d4ed8 !important;
+    }
+    html.light-theme .text-sky-200,
+    html.light-theme .text-sky-300,
+    html.light-theme .text-sky-400 {
+      color: #0369a1 !important;
+    }
+    html.light-theme .text-emerald-200,
+    html.light-theme .text-emerald-300,
+    html.light-theme .text-emerald-400 {
+      color: #1e40af !important;
+    }
+    html.light-theme .text-violet-200,
+    html.light-theme .text-violet-300 {
+      color: #1e3a8a !important;
+    }
+    html.light-theme .text-rose-300,
+    html.light-theme .text-rose-400 {
+      color: #be123c !important;
+    }
+    html.light-theme .text-red-200,
+    html.light-theme .text-red-300,
+    html.light-theme .text-red-400 {
+      color: #b91c1c !important;
+    }
+
+    /* Accent Backgrounds -> Harmonious Blue Shades */
+    html.light-theme .bg-amber-500,
+    html.light-theme .bg-amber-400 {
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+    }
+    html.light-theme .bg-sky-500,
+    html.light-theme .bg-sky-400 {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+    }
+    html.light-theme .bg-emerald-500,
+    html.light-theme .bg-emerald-400 {
+      background-color: #1d4ed8 !important;
+      color: #ffffff !important;
+    }
+    html.light-theme .bg-violet-500 {
+      background-color: #1e40af !important;
+      color: #ffffff !important;
+    }
+    html.light-theme .bg-amber-500.text-black,
+    html.light-theme .bg-amber-400.text-black,
+    html.light-theme .bg-sky-500.text-black,
+    html.light-theme .bg-sky-400.text-black,
+    html.light-theme .bg-emerald-500.text-black,
+    html.light-theme .bg-emerald-400.text-black,
+    html.light-theme .bg-violet-500.text-black,
+    html.light-theme #quizListenPlayBtn,
+    html.light-theme .bg-red-500.text-white {
+      color: #ffffff !important;
+    }
+
+    /* Soft Blue Tints for Pills / Badges / Callouts */
+    html.light-theme .bg-amber-500\/10,
+    html.light-theme .bg-amber-500\/15,
+    html.light-theme .bg-amber-500\/20,
+    html.light-theme .bg-amber-500\/25,
+    html.light-theme .bg-amber-500\/30,
+    html.light-theme .bg-amber-400\/20 {
+      background-color: #dbeafe !important;
+    }
+    html.light-theme .bg-sky-500\/10,
+    html.light-theme .bg-sky-500\/15,
+    html.light-theme .bg-sky-500\/20,
+    html.light-theme .bg-sky-500\/25,
+    html.light-theme .bg-sky-500\/30 {
+      background-color: #e0f2fe !important;
+    }
+    html.light-theme .bg-emerald-500\/10,
+    html.light-theme .bg-emerald-500\/15,
+    html.light-theme .bg-emerald-500\/20,
+    html.light-theme .bg-emerald-500\/30 {
+      background-color: #e0e7ff !important;
+    }
+    html.light-theme .bg-violet-500\/10,
+    html.light-theme .bg-violet-500\/15,
+    html.light-theme .bg-violet-500\/20 {
+      background-color: #dbeafe !important;
+    }
+    html.light-theme .bg-orange-500\/10 {
+      background-color: #e0f2fe !important;
+    }
+    html.light-theme .bg-rose-500\/10,
+    html.light-theme .bg-rose-500\/20 {
+      background-color: #ffe4e6 !important;
+    }
+    html.light-theme .bg-red-500\/10,
+    html.light-theme .bg-red-500\/15,
+    html.light-theme .bg-red-500\/20,
+    html.light-theme .bg-red-500\/30,
+    html.light-theme .bg-red-500\/35,
+    html.light-theme .bg-red-500\/40 {
+      background-color: #fee2e2 !important;
+    }
+
+    /* Brand Logo & Gradients */
+    html.light-theme .from-amber-400.to-orange-500 {
+      background-image: linear-gradient(to bottom right, #2563eb, #0ea5e9) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28) !important;
+    }
+    html.light-theme #quizProgressBar {
+      background-image: linear-gradient(to left, #2563eb, #38bdf8) !important;
+    }
+    html.light-theme #flashProgressBar {
+      background-image: linear-gradient(to left, #0284c7, #2563eb) !important;
+    }
+    html.light-theme .bg-gradient-to-l.from-amber-500\/12 {
+      background-image: linear-gradient(to left, #dbeafe 0%, #eff6ff 55%, #ffffff 100%) !important;
+    }
+    html.light-theme .bg-gradient-to-l.from-sky-500\/12 {
+      background-image: linear-gradient(to left, #e0f2fe 0%, #f0f9ff 55%, #ffffff 100%) !important;
+    }
+    html.light-theme .bg-gradient-to-l.from-emerald-500\/12 {
+      background-image: linear-gradient(to left, #e0e7ff 0%, #eef2ff 55%, #ffffff 100%) !important;
+    }
+    html.light-theme header .en-text.text-white {
+      color: #0f172a !important;
+    }
+    html.light-theme header .en-text .text-amber-400 {
+      color: #2563eb !important;
+    }
+    html.light-theme #audioBar .bg-amber-400 {
+      background-color: #2563eb !important;
+    }
+
+    /* Interactive Hover States */
+    html.light-theme .hover\:bg-amber-400:hover,
+    html.light-theme .hover\:bg-emerald-400:hover,
+    html.light-theme .hover\:bg-violet-400:hover {
+      background-color: #1d4ed8 !important;
+      color: #ffffff !important;
+    }
+    html.light-theme .hover\:bg-sky-400:hover {
+      background-color: #0369a1 !important;
+      color: #ffffff !important;
+    }
+    html.light-theme .hover\:bg-white\/5:hover,
+    html.light-theme .hover\:bg-white\/10:hover {
+      background-color: #dbeafe !important;
+    }
+    html.light-theme .hover\:bg-white\/15:hover,
+    html.light-theme .hover\:bg-white\/20:hover {
+      background-color: #bfdbfe !important;
+    }
+    html.light-theme .hover\:bg-amber-500\/20:hover,
+    html.light-theme .hover\:bg-amber-500\/25:hover,
+    html.light-theme .hover\:bg-amber-500\/30:hover,
+    html.light-theme .hover\:bg-amber-500\/35:hover {
+      background-color: #bfdbfe !important;
+    }
+    html.light-theme .hover\:bg-sky-500\/20:hover,
+    html.light-theme .hover\:bg-sky-500\/25:hover,
+    html.light-theme .hover\:bg-sky-500\/30:hover {
+      background-color: #bae6fd !important;
+    }
+    html.light-theme .hover\:bg-emerald-500\/20:hover,
+    html.light-theme .hover\:bg-violet-500\/20:hover {
+      background-color: #c7d2fe !important;
+    }
+    html.light-theme .hover\:bg-rose-500\/20:hover {
+      background-color: #fecdd3 !important;
+    }
+    html.light-theme .hover\:bg-red-500\/20:hover,
+    html.light-theme .hover\:bg-red-500\/30:hover,
+    html.light-theme .hover\:bg-red-500\/35:hover,
+    html.light-theme .hover\:bg-red-500\/40:hover {
+      background-color: #fecaca !important;
+    }
+    html.light-theme .hover\:text-white:hover,
+    html.light-theme .hover\:text-amber-300:hover,
+    html.light-theme .hover\:text-sky-200:hover {
+      color: #1d4ed8 !important;
+    }
+    html.light-theme .hover\:text-red-300:hover {
+      color: #b91c1c !important;
+    }
+    html.light-theme .hover\:border-amber-400:hover,
+    html.light-theme .hover\:border-amber-400\/80:hover,
+    html.light-theme .hover\:border-sky-400\/85:hover,
+    html.light-theme .hover\:border-emerald-400\/85:hover {
+      border-color: #2563eb !important;
+    }
+
+    /* Card Glow Refinement on Light White Canvas */
+    html.light-theme article[id^="lesson-card-"] {
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06) !important;
+    }
+    html.light-theme article[id^="lesson-card-"]:hover {
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.12) !important;
+    }
+
+    /* Leaderboard Podium Highlight */
+    html.light-theme #leaderboardPodium > div:nth-child(2) {
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%) !important;
+      border-color: #2563eb !important;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.16) !important;
+    }
+
+    /* Google Sign-In Button Crisp Contrast */
+    html.light-theme #authGoogleBtn {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 1.5px solid #93c5fd !important;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12) !important;
+    }
+    html.light-theme #authGoogleBtn:hover {
+      background-color: #eff6ff !important;
+      border-color: #2563eb !important;
+    }
+    html.light-theme #authFormView .bg-zinc-950\/90 {
+      background-color: #ffffff !important;
+      color: #64748b !important;
+    }
+
+    /* Keep Semantic Success/Error Status Clear in Quiz & System Health */
+    html.light-theme #quizOptionsContainer .quiz-opt-btn {
+      background-color: #f8fbff !important;
+      border-color: #bfdbfe !important;
+      color: #0f172a !important;
+    }
+    html.light-theme #quizOptionsContainer .quiz-opt-btn:hover:not(:disabled) {
+      background-color: #dbeafe !important;
+      border-color: #2563eb !important;
+    }
+    html.light-theme #quizOptionsContainer .bg-emerald-500\/20 {
+      background-color: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+    }
+    html.light-theme #quizOptionsContainer .bg-red-500\/20 {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b !important;
+    }
+    html.light-theme #quizFeedback.bg-emerald-500\/10 {
+      background-color: #ecfdf5 !important;
+      border-color: #10b981 !important;
+    }
+    html.light-theme #quizFeedback .text-emerald-300 {
+      color: #047857 !important;
+    }
+    html.light-theme #quizFeedback.bg-red-500\/10 {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+    }
+    html.light-theme #quizFeedback .text-red-300 {
+      color: #b91c1c !important;
+    }
+    html.light-theme #authSyncStatus.text-emerald-400,
+    html.light-theme #authConfigStatusBox.text-emerald-300,
+    html.light-theme #announcementStatusPill.text-emerald-300 {
+      color: #047857 !important;
+    }
+    html.light-theme #authConfigStatusBox.bg-emerald-500\/10,
+    html.light-theme #announcementStatusPill.bg-emerald-500\/20 {
+      background-color: #ecfdf5 !important;
+      border-color: #34d399 !important;
     }
   </style>
 </head>
@@ -129,6 +652,21 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+        <!-- Dark / Light Mode Segmented Switch -->
+        <div id="themeSwitcher" role="group" aria-label="اختيار وضع المظهر"
+          class="inline-flex items-center p-0.5 rounded-xl bg-white/5 border border-white/10 gap-0.5">
+          <button id="themeDarkBtn" type="button" onclick="setAppTheme('dark', true)"
+            title="الوضع الداكن"
+            class="px-2 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap">
+            🌙 داكن
+          </button>
+          <button id="themeLightBtn" type="button" onclick="setAppTheme('light', true)"
+            title="الوضع الفاتح (أبيض وأزرق)"
+            class="px-2 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap">
+            ☀️ فاتح
+          </button>
+        </div>
+
         <!-- Interactive XP Badge -> Opens Active Members Leaderboard -->
         <button id="xpBadge" type="button" onclick="openLeaderboardFromXp()"
           title="اضغط لعرض ترتيب الأعضاء النشطين حسب نقاط XP"
@@ -986,7 +1524,11 @@
   <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs text-zinc-500 space-y-2.5 border-t border-white/5 mt-8">
     <p>منصة <span class="text-amber-400 font-bold">English Shot</span> لتعلم الإنجليزية اليومية والهندسية والطبية</p>
     <p class="en-text text-center text-zinc-600">@EnglishShot_EG • All rights reserved</p>
-    <div class="pt-1 flex items-center justify-center">
+    <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+      <button id="footerThemeBtn" type="button" onclick="toggleAppTheme()"
+        class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white/5 hover:bg-white/15 text-zinc-200 border border-white/10 transition">
+        ☀️ الوضع الفاتح (أبيض وأزرق)
+      </button>
       <button id="footerAdminBtn" type="button"
         class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition">
         🔒 إدارة
@@ -996,6 +1538,59 @@
 
   <!-- Main Application Script (Classic JS - Strictly No HTML Comments Inside Script) -->
   <script>
+    // =========================================================================
+    // Theme Manager (Dark / Light White & Blue Shades)
+    // =========================================================================
+    const THEME_STORAGE_KEY = 'english_shot_theme_v1';
+
+    function getCurrentTheme() {
+      return document.documentElement.classList.contains('light-theme') ? 'light' : 'dark';
+    }
+
+    function updateThemeSwitcherUI(mode) {
+      const darkBtn = document.getElementById('themeDarkBtn');
+      const lightBtn = document.getElementById('themeLightBtn');
+      const footerBtn = document.getElementById('footerThemeBtn');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      if (metaTheme) {
+        metaTheme.setAttribute('content', mode === 'light' ? '#eff6ff' : '#030305');
+      }
+
+      if (darkBtn && lightBtn) {
+        if (mode === 'light') {
+          lightBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500 text-black shadow-sm transition whitespace-nowrap';
+          darkBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold text-zinc-300 hover:text-white transition whitespace-nowrap';
+        } else {
+          darkBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500 text-black shadow-sm transition whitespace-nowrap';
+          lightBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold text-zinc-300 hover:text-white transition whitespace-nowrap';
+        }
+      }
+
+      if (footerBtn) {
+        footerBtn.textContent = mode === 'light' ? '🌙 التبديل للوضع الداكن' : '☀️ الوضع الفاتح (أبيض وأزرق)';
+      }
+    }
+
+    function setAppTheme(mode, notify = false) {
+      const target = mode === 'light' ? 'light' : 'dark';
+      document.documentElement.classList.toggle('light-theme', target === 'light');
+      document.documentElement.setAttribute('data-theme', target);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, target);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateThemeSwitcherUI(target);
+      if (notify && typeof showToast === 'function') {
+        showToast(target === 'light' ? '☀️ تم تفعيل الوضع الفاتح (أبيض وأزرق)' : '🌙 تم تفعيل الوضع الداكن');
+      }
+    }
+
+    function toggleAppTheme() {
+      setAppTheme(getCurrentTheme() === 'light' ? 'dark' : 'light', true);
+    }
+
     // =========================================================================
     // Core State, Specialized Glossary (255-350 chars) & Local Persistence
     // =========================================================================
@@ -1030,6 +1625,103 @@
     const ANNOUNCEMENT_STORAGE_KEY = 'english_shot_announcement_v1';
     const LOCAL_PROGRESS_KEY_PREFIX = 'english_shot_progress_v1_';
     const LOCAL_LESSONS_KEY = 'english_shot_lessons_v1';
+    const LOCAL_RATINGS_KEY = 'english_shot_ratings_v1';
+    const LOCAL_MY_VOTES_KEY = 'english_shot_my_votes_v1';
+    let lessonRatings = {};
+    let myVotes = {};
+
+    function loadRatingsLocal() {
+      try {
+        const r = JSON.parse(localStorage.getItem(LOCAL_RATINGS_KEY) || '{}');
+        const v = JSON.parse(localStorage.getItem(LOCAL_MY_VOTES_KEY) || '{}');
+        lessonRatings = r && typeof r === 'object' ? r : {};
+        myVotes = v && typeof v === 'object' ? v : {};
+      } catch (e) {
+        lessonRatings = {};
+        myVotes = {};
+      }
+    }
+
+    function saveRatingsLocal() {
+      try {
+        localStorage.setItem(LOCAL_RATINGS_KEY, JSON.stringify(lessonRatings));
+        localStorage.setItem(LOCAL_MY_VOTES_KEY, JSON.stringify(myVotes));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function getRatingStats(itemId) {
+      const entry = lessonRatings[itemId] || { likes: 0, dislikes: 0 };
+      const likes = Math.max(0, Number(entry.likes) || 0);
+      const dislikes = Math.max(0, Number(entry.dislikes) || 0);
+      const total = likes + dislikes;
+      const pct = total > 0 ? Math.round((likes / total) * 100) : null;
+      return { likes, dislikes, total, pct, myVote: myVotes[itemId] || null };
+    }
+
+    function buildRatingWidgetHtml(itemId) {
+      const safeId = escapeJsAttr(itemId);
+      const { likes, dislikes, total, pct, myVote } = getRatingStats(itemId);
+      const likeActive = myVote === 'like'
+        ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300'
+        : 'bg-white/5 hover:bg-emerald-500/15 border-white/10 text-zinc-300 hover:text-emerald-300';
+      const dislikeActive = myVote === 'dislike'
+        ? 'bg-red-500/25 border-red-400 text-red-300'
+        : 'bg-white/5 hover:bg-red-500/15 border-white/10 text-zinc-300 hover:text-red-300';
+      const pctBadge = pct === null
+        ? `<span class="text-[10px] text-zinc-500 font-bold">قيّم الدقة</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${pct >= 70 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : (pct >= 40 ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30' : 'bg-red-500/15 text-red-300 border border-red-500/30')}">نسبة الترشيح: ${pct}% (${total})</span>`;
+
+      return `
+        <div class="rating-widget flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5" data-rating-id="${escapeHtml(itemId)}">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="voteItemRating('${safeId}', 'like')"
+              class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition flex items-center gap-1 ${likeActive}" title="إجابة صحيحة ومفيدة">
+              <span>👍</span><span>${likes}</span>
+            </button>
+            <button type="button" onclick="voteItemRating('${safeId}', 'dislike')"
+              class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition flex items-center gap-1 ${dislikeActive}" title="إجابة غير دقيقة أو خاطئة">
+              <span>👎</span><span>${dislikes}</span>
+            </button>
+          </div>
+          ${pctBadge}
+        </div>
+      `;
+    }
+
+    function refreshRatingWidgetsFor(itemId) {
+      document.querySelectorAll(`.rating-widget[data-rating-id="${CSS.escape ? CSS.escape(itemId) : itemId}"]`).forEach(el => {
+        el.outerHTML = buildRatingWidgetHtml(itemId);
+      });
+    }
+
+    function voteItemRating(itemId, voteType) {
+      if (!itemId || (voteType !== 'like' && voteType !== 'dislike')) return;
+      const prevVote = myVotes[itemId] || null;
+      const current = lessonRatings[itemId] ? { ...lessonRatings[itemId] } : { likes: 0, dislikes: 0 };
+      current.likes = Math.max(0, Number(current.likes) || 0);
+      current.dislikes = Math.max(0, Number(current.dislikes) || 0);
+
+      if (prevVote === voteType) {
+        if (voteType === 'like') current.likes = Math.max(0, current.likes - 1);
+        else current.dislikes = Math.max(0, current.dislikes - 1);
+        delete myVotes[itemId];
+        showToast('تم إلغاء تقييمك');
+      } else {
+        if (prevVote === 'like') current.likes = Math.max(0, current.likes - 1);
+        if (prevVote === 'dislike') current.dislikes = Math.max(0, current.dislikes - 1);
+        if (voteType === 'like') current.likes += 1;
+        else current.dislikes += 1;
+        myVotes[itemId] = voteType;
+        showToast(voteType === 'like' ? '👍 شكراً! تم تسجيل تقييمك بأن الإجابة صحيحة' : '👎 شكراً لملاحظتك! تم تسجيل تقييمك');
+      }
+
+      lessonRatings[itemId] = current;
+      saveRatingsLocal();
+      refreshRatingWidgetsFor(itemId);
+      window.__esCloud?.saveRating?.(itemId, current.likes, current.dislikes);
+    }
 
     let announcementDismissedInSession = false;
     let dismissedAnnouncementKey = null;
@@ -1156,6 +1848,7 @@
       saveLesson: (lesson) => saveLocalLessonUpsert(lesson),
       deleteLesson: (lessonId) => saveLocalLessonDelete(lessonId),
       saveAnnouncement: () => {},
+      saveRating: () => {},
       refreshLeaderboard: () => renderLeaderboard()
     };
 
@@ -2692,6 +3385,202 @@
     ];
 
     // =========================================================================
+    // Auto-Expand Weekly Schedule to Guarantee 15 New Words/Day per Section
+    // (3 sections × 15 words × 7 days = 315 total weekly drop slots)
+    // =========================================================================
+    const WEEKLY_EXTRA_SEEDS = {
+      daily: [
+        ['Very good → Superb', '/suːˈpɜːb/', 'ممتاز جداً ← رائع ومتفوق', 'daily_upgrades'],
+        ['Very bad → Awful', '/ˈɔː.fəl/', 'سيئ جداً ← مريع', 'daily_upgrades'],
+        ['Very fast → Rapid', '/ˈræp.ɪd/', 'سريع جداً ← متسارع', 'daily_upgrades'],
+        ['Very slow → Sluggish', '/ˈslʌɡ.ɪʃ/', 'بطيء جداً ← خامل / متثاقل', 'daily_upgrades'],
+        ['Very smart → Brilliant', '/ˈbrɪl.jənt/', 'ذكي جداً ← عبقري / لامع', 'daily_upgrades'],
+        ['Very clean → Spotless', '/ˈspɒt.ləs/', 'نظيف جداً ← بلا أي بقعة', 'daily_upgrades'],
+        ['Very dirty → Filthy', '/ˈfɪl.θi/', 'متسخ جداً ← شديد الاتساخ', 'daily_upgrades'],
+        ['Very easy → Effortless', '/ˈef.ət.ləs/', 'سهل جداً ← بلا أي مجهود', 'daily_upgrades'],
+        ['Very hard → Demanding', '/dɪˈmɑːn.dɪŋ/', 'صعب جداً ← يتطلب جهداً كبيراً', 'daily_upgrades'],
+        ['Very loud → Deafening', '/ˈdef.ən.ɪŋ/', 'صاخب جداً ← يصم الآذان', 'daily_upgrades'],
+        ['Very quiet → Silent', '/ˈsaɪ.lənt/', 'هادئ جداً ← صامت تماماً', 'daily_upgrades'],
+        ['Very old → Ancient', '/ˈeɪn.ʃənt/', 'قديم جداً ← عتيق / أثري', 'daily_upgrades'],
+        ['Very rich → Wealthy', '/ˈwel.θi/', 'غني جداً ← ثري', 'daily_upgrades'],
+        ['Very poor → Destitute', '/ˈdes.tɪ.tjuːt/', 'فقير جداً ← مُعدَم', 'daily_upgrades'],
+        ['Very short → Brief', '/briːf/', 'قصير جداً ← موجز / مقتضب', 'daily_upgrades'],
+        ['Hit the road', '/hɪt ðə rəʊd/', 'ينطلق في رحلة أو يغادر المكان', 'daily_idioms'],
+        ['Spill the beans', '/spɪl ðə biːnz/', 'يفشي سراً عن قصد أو غير قصد', 'daily_idioms'],
+        ['Cost an arm and a leg', '/kɒst ən ɑːm/', 'مكلف جداً / سعره مبالغ فيه', 'daily_idioms'],
+        ['Beat around the bush', '/biːt əˈraʊnd/', 'يلف ويدور ولا يدخل في الموضوع', 'daily_idioms'],
+        ['Get out of hand', '/ɡet aʊt əv hænd/', 'يخرج عن السيطرة', 'daily_idioms'],
+        ['Miss the boat', '/mɪs ðə bəʊt/', 'يفوّت فرصة مهمة', 'daily_idioms'],
+        ['Pull someone’s leg', '/pʊl leɡ/', 'يمزح مع شخص أو يمازحه', 'daily_idioms'],
+        ['See eye to eye', '/siː aɪ tə aɪ/', 'يتفق تماماً في الرأي', 'daily_idioms'],
+        ['Speak of the devil', '/spiːk əv ðə dev.əl/', 'افتكرنا القط جه ينط', 'daily_idioms'],
+        ['The ball is in your court', '/bɔːl ɪn jɔː kɔːt/', 'القرار الآن في ملعبك', 'daily_idioms'],
+        ['Time flies', '/taɪm flaɪz/', 'الوقت يمضي بسرعة شديدة', 'daily_idioms'],
+        ['Back to square one', '/bæk tə skweər wʌn/', 'العودة إلى نقطة البداية', 'daily_idioms'],
+        ['A blessing in disguise', '/ˈbles.ɪŋ ɪn dɪsˈɡaɪz/', 'رُبّ ضارة نافعة', 'daily_idioms'],
+        ['Call it a night', '/kɔːl ɪt ə naɪt/', 'يتوقف عن السهر أو العمل لليوم', 'daily_idioms'],
+        ['Let the cat out of the bag', '/let ðə kæt aʊt/', 'يكشف سراً بالخطأ', 'daily_idioms'],
+        ['Break down', '/breɪk daʊn/', 'يتعطل (جهاز) / ينهار أو يحلّل', 'daily_phrasal'],
+        ['Check out', '/tʃek aʊt/', 'يتحقق من شيء / يغادر الفندق', 'daily_phrasal'],
+        ['Come up with', '/kʌm ʌp wɪð/', 'يبتكر فكرة أو حلاً جديداً', 'daily_phrasal'],
+        ['Drop by', '/drɒp baɪ/', 'يمر لزيارة سريعة', 'daily_phrasal'],
+        ['End up', '/end ʌp/', 'ينتهي به الأمر في حالة ما', 'daily_phrasal'],
+        ['Find out', '/faɪnd aʊt/', 'يكتشف معلومة أو حقيقة', 'daily_phrasal'],
+        ['Get along with', '/ɡet əˈlɒŋ wɪð/', 'ينسجم ويتوافق مع شخص', 'daily_phrasal'],
+        ['Give up', '/ɡɪv ʌp/', 'يستسلم أو يتوقف عن محاولة', 'daily_phrasal'],
+        ['Go over', '/ɡəʊ ˈəʊ.vər/', 'يراجع تفاصيل أو خطة', 'daily_phrasal'],
+        ['Hold on', '/həʊld ɒn/', 'ينتظر لحظة قصيرة', 'daily_phrasal'],
+        ['Look up', '/lʊk ʌp/', 'يبحث عن كلمة أو معلومة', 'daily_phrasal'],
+        ['Make up', '/meɪk ʌp/', 'يتصالح / يختلق قصة', 'daily_phrasal'],
+        ['Pick up', '/pɪk ʌp/', 'يلتقط / يتعلم بسرعة / يوصّل', 'daily_phrasal'],
+        ['Run into', '/rʌn ˈɪn.tuː/', 'يقابل شخصاً صدفة', 'daily_phrasal'],
+        ['Set up', '/set ʌp/', 'يجهّز أو يُنشئ نظاماً', 'daily_phrasal'],
+        ['Action item', '/ˈæk.ʃən ˈaɪ.təm/', 'مهمة تنفيذية متفق عليها في الاجتماع', 'daily_work'],
+        ['Benchmark', '/ˈbentʃ.mɑːk/', 'معيار مرجعي لقياس الأداء', 'daily_work'],
+        ['Brainstorm', '/ˈbreɪn.stɔːm/', 'عصف ذهني لتوليد أفكار', 'daily_work'],
+        ['Collaborate', '/kəˈlæb.ə.reɪt/', 'يتعاون مع فريق لإنجاز هدف', 'daily_work'],
+        ['Deliverable', '/dɪˈlɪv.ər.ə.bəl/', 'مخرج نهائي مطلوب تسليمه', 'daily_work'],
+        ['Feedback', '/ˈfiːd.bæk/', 'ملاحظات وتقييم للتحسين', 'daily_work'],
+        ['Milestone', '/ˈmaɪl.stəʊn/', 'محطة إنجاز رئيسية في المشروع', 'daily_work'],
+        ['Prioritize', '/praɪˈɒr.ɪ.taɪz/', 'يرتّب المهام حسب الأولوية', 'daily_work'],
+        ['Streamline', '/ˈstriːm.laɪn/', 'يبسّط ويسرّع إجراءات العمل', 'daily_work'],
+        ['Takeaway', '/ˈteɪk.ə.weɪ/', 'الخلاصة والفكرة الأساسية المستفادة', 'daily_work']
+      ],
+      eng: [
+        ['Axial Load', '/ˈæk.si.əl ləʊd/', 'حمل محوري يؤثر على طول العنصر', 'math_statics'],
+        ['Buckling', '/ˈbʌk.lɪŋ/', 'الانبعاج الجانبي للأعمدة تحت الضغط', 'math_statics'],
+        ['Centroid', '/ˈsen.trɔɪd/', 'مركز الثقل الهندسي للشكل', 'math_statics'],
+        ['Cross Product', '/krɒs ˈprɒd.ʌkt/', 'الضرب الاتجاهي للمتجهات', 'math_statics'],
+        ['Dot Product', '/dɒt ˈprɒd.ʌkt/', 'الضرب القياسي للمتجهات', 'math_statics'],
+        ['Free Body Diagram', '/friː ˈbɒd.i/', 'مخطط الجسم الحر لتحليل القوى', 'math_statics'],
+        ['Integral', '/ˈɪn.tɪ.ɡrəl/', 'التكامل لحساب المساحات والتراكم', 'math_statics'],
+        ['Normal Force', '/ˈnɔː.məl fɔːrs/', 'القوة العمودية المؤثرة على المقطع', 'math_statics'],
+        ['Torsion', '/ˈtɔː.ʃən/', 'الالتواء الناتج عن عزم دوران', 'math_statics'],
+        ['Truss', '/trʌs/', 'جمالون إنشائي من مثلثات مترابطة', 'math_statics'],
+        ['Acceleration', '/əkˌsel.əˈreɪ.ʃən/', 'التسارع (معدل تغير السرعة)', 'physics'],
+        ['Convection', '/kənˈvek.ʃən/', 'الحمل الحراري لانتقال الحرارة في الموائع', 'physics'],
+        ['Conduction', '/kənˈdʌk.ʃən/', 'التوصيل الحراري عبر المواد الصلبة', 'physics'],
+        ['Frequency', '/ˈfriː.kwən.si/', 'التردد (عدد الدورات في الثانية بالهرتز)', 'physics'],
+        ['Impedance', '/ɪmˈpiː.dəns/', 'المعاوقة الكلية في دوائر التيار المتردد', 'physics'],
+        ['Inductor', '/ɪnˈdʌk.tər/', 'ملف حثي يخزن الطاقة في مجال مغناطيسي', 'physics'],
+        ['Momentum', '/məˈmen.təm/', 'كمية التحرك (الكتلة × السرعة)', 'physics'],
+        ['Radiation', '/ˌreɪ.diˈeɪ.ʃən/', 'الإشعاع الحراري أو الكهرومغناطيسي', 'physics'],
+        ['Refraction', '/rɪˈfræk.ʃən/', 'انكسار الضوء عند انتقاله بين وسطين', 'physics'],
+        ['Resistor', '/rɪˈzɪs.tər/', 'مقاومة كهربائية تحد من مرور التيار', 'physics'],
+        ['Absorption', '/əbˈzɔːp.ʃən/', 'الامتصاص الكيميائي أو الفيزيائي للمادة', 'chemical'],
+        ['Acidic', '/əˈsɪd.ɪk/', 'حمضي (درجة حموضة pH أقل من 7)', 'chemical'],
+        ['Alkaline', '/ˈæl.kə.laɪn/', 'قلوي (درجة حموضة pH أعلى من 7)', 'chemical'],
+        ['Composite', '/ˈkɒm.pə.zɪt/', 'مادة مركّبة تجمع خواص مادتين أو أكثر', 'chemical'],
+        ['Crystallization', '/ˌkrɪs.təl.aɪˈzeɪ.ʃən/', 'التبلور وتشكّل البنية البلورية الصلبة', 'chemical'],
+        ['Ductility', '/dʌkˈtɪl.ə.ti/', 'المطيلية (قابلية المادة للسحب والانحناء)', 'chemical'],
+        ['Elasticity', '/ˌiː.læsˈtɪs.ə.ti/', 'المرونة (استعادة الشكل الأصلي بعد زوال الحمل)', 'chemical'],
+        ['Hardness', '/ˈhɑːd.nəs/', 'الصلادة (مقاومة المادة للخدش والاختراق)', 'chemical'],
+        ['Malleability', '/ˌmæl.i.əˈbɪl.ə.ti/', 'قابلية الطرق والتشكيل دون كسر', 'chemical'],
+        ['Viscosity Index', '/vɪˈskɒs.ə.ti ˈɪn.deks/', 'مؤشر تغيّر لزوجة الزيت مع الحرارة', 'chemical'],
+        ['Asynchronous', '/eɪˈsɪŋ.krə.nəs/', 'غير متزامن (تنفيذ مهام دون انتظار)', 'computer'],
+        ['Authentication', '/ɔːˌθen.tɪˈkeɪ.ʃən/', 'المصادقة والتحقق من هوية المستخدم', 'computer'],
+        ['Authorization', '/ˌɔː.θər.aɪˈzeɪ.ʃən/', 'التفويض وتحديد صلاحيات الوصول', 'computer'],
+        ['Deployment', '/dɪˈplɔɪ.mənt/', 'نشر التطبيق وإتاحته على الخادم', 'computer'],
+        ['Endpoint', '/ˈend.pɔɪnt/', 'نقطة نهاية للاتصال عبر API', 'computer'],
+        ['Firewall', '/ˈfaɪə.wɔːl/', 'جدار حماية لتأمين الشبكة', 'computer'],
+        ['Framework', '/ˈfreɪm.wɜːk/', 'إطار عمل برمجي لتسريع التطوير', 'computer'],
+        ['Indexing', '/ˈɪn.dek.sɪŋ/', 'الفهرسة لتسريع البحث في قواعد البيانات', 'computer'],
+        ['Scalability', '/ˌskeɪ.ləˈbɪl.ə.ti/', 'قابلية النظام للتوسع مع زيادة المستخدمين', 'computer'],
+        ['Syntax', '/ˈsɪn.tæks/', 'القواعد النحوية لكتابة الكود البرمجي', 'computer'],
+        ['Aggregate', '/ˈæɡ.rɪ.ɡət/', 'الركام (الرمل والزلط المستخدم في الخرسانة)', 'civil_mfg'],
+        ['Beam', '/biːm/', 'كمرة أفقية لنقل الأحمال إلى الأعمدة', 'civil_mfg'],
+        ['Column', '/ˈkɒl.əm/', 'عمود رأسي ينقل الأحمال إلى الأساسات', 'civil_mfg'],
+        ['Curing', '/ˈkjʊə.rɪŋ/', 'معالجة الخرسانة بالماء لتحقيق مقاومتها', 'civil_mfg'],
+        ['Excavation', '/ˌek.skəˈveɪ.ʃən/', 'أعمال الحفر وتجهيز الموقع للأساسات', 'civil_mfg'],
+        ['Formwork', '/ˈfɔːm.wɜːk/', 'الشدّة الخشبية أو المعدنية لصب الخرسانة', 'civil_mfg'],
+        ['Grout', '/ɡraʊt/', 'مونة حقن لملء الفراغات وتثبيت القطع', 'civil_mfg'],
+        ['Rebar', '/ˈriː.bɑːr/', 'حديد التسليح المستخدم لتقوية الخرسانة', 'civil_mfg'],
+        ['Slab', '/slæb/', 'بلاطة سقف خرسانية', 'civil_mfg'],
+        ['Surveying', '/səˈveɪ.ɪŋ/', 'المساحة الهندسية ورفع المناسيب والأبعاد', 'civil_mfg']
+      ],
+      med: [
+        ['Alveoli', '/ˌæl.viˈəʊ.laɪ/', 'الحويصلات الهوائية لتبادل الغازات بالرئة', 'anatomy'],
+        ['Aorta', '/eɪˈɔː.tə/', 'الشريان الأورطي أكبر شريان في الجسم', 'anatomy'],
+        ['Atrium', '/ˈeɪ.tri.əm/', 'الأُذين (الغرفة العلوية بالقلب)', 'anatomy'],
+        ['Bone Marrow', '/bəʊn ˈmær.əʊ/', 'نخاع العظم المنتج لخلايا الدم', 'anatomy'],
+        ['Cerebellum', '/ˌser.əˈbel.əm/', 'المُخيخ المسؤول عن التوازن والتناسق الحركي', 'anatomy'],
+        ['Cortex', '/ˈkɔː.teks/', 'القشرة الخارجية لعضو مثل المخ أو الكلية', 'anatomy'],
+        ['Endocrine', '/ˈen.də.kraɪn/', 'الغدد الصماء المفرزة للهرمونات في الدم', 'anatomy'],
+        ['Epidermis', '/ˌep.ɪˈdɜː.mɪs/', 'البشرة (الطبقة السطحية الخارجية للجلد)', 'anatomy'],
+        ['Esophagus', '/ɪˈsɒf.ə.ɡəs/', 'المريء (القناة الواصلة بين الحلق والمعدة)', 'anatomy'],
+        ['Hemoglobin', '/ˌhiː.məˈɡləʊ.bɪn/', 'الهيموجلوبين الحامل للأكسجين في الدم', 'anatomy'],
+        ['Arrhythmia', '/əˈrɪð.mi.ə/', 'اضطراب في نظم وضربات القلب', 'pathology'],
+        ['Asthma', '/ˈæz.mə/', 'الربو الشعبي (التهاب وضيق الشعب الهوائية)', 'pathology'],
+        ['Concussion', '/kənˈkʌʃ.ən/', 'ارتجاج المخ نتيجة ضربة على الرأس', 'pathology'],
+        ['Dehydration', '/ˌdiː.haɪˈdreɪ.ʃən/', 'الجفاف الناتج عن نقص سوائل الجسم', 'pathology'],
+        ['Fracture', '/ˈfræk.tʃər/', 'كسر في العظام', 'pathology'],
+        ['Hemorrhage', '/ˈhem.ər.ɪdʒ/', 'نزيف دموي داخلي أو خارجي', 'pathology'],
+        ['Hypotension', '/ˌhaɪ.pəʊˈten.ʃən/', 'انخفاض ضغط الدم', 'pathology'],
+        ['Infection', '/ɪnˈfek.ʃən/', 'عدوى ميكروبية (بكتيرية أو فيروسية أو فطرية)', 'pathology'],
+        ['Jaundice', '/ˈdʒɔːn.dɪs/', 'اليرقان (اصفرار الجلد والعينين)', 'pathology'],
+        ['Sepsis', '/ˈsep.sɪs/', 'تعفّن الدم (استجابة التهابية خطيرة للعدوى)', 'pathology'],
+        ['Blood Culture', '/blʌd ˈkʌl.tʃər/', 'مزرعة دم للكشف عن الميكروبات', 'diagnosis_er'],
+        ['Catheter', '/ˈkæθ.ɪ.tər/', 'قسطرة طبية لتصريف السوائل أو الحقن', 'diagnosis_er'],
+        ['Defibrillator', '/diːˈfɪb.rɪ.leɪ.tər/', 'جهاز الصدمات الكهربائية لإنعاش القلب', 'diagnosis_er'],
+        ['ECG / EKG', '/ˌiː.siːˈdʒiː/', 'رسم القلب الكهربائي', 'diagnosis_er'],
+        ['Endoscopy', '/enˈdɒs.kə.pi/', 'المنظار الطبي لفحص القنوات الداخلية', 'diagnosis_er'],
+        ['Intubation', '/ˌɪn.tjuːˈbeɪ.ʃən/', 'التنبيب الرغامي لفتح مجرى التنفس', 'diagnosis_er'],
+        ['Palpation', '/pælˈpeɪ.ʃən/', 'الفحص بالجس اليدوي للأعضاء والمناطق', 'diagnosis_er'],
+        ['Pulse Oximeter', '/pʌls ɒkˈsɪm.ɪ.tər/', 'جهاز قياس نسبة الأكسجين في الدم والنبض', 'diagnosis_er'],
+        ['Ultrasound', '/ˈʌl.trə.saʊnd/', 'السونار (التصوير بالموجات فوق الصوتية)', 'diagnosis_er'],
+        ['X-Ray', '/ˈeks.reɪ/', 'الأشعة السينية لتصوير العظام والصدر', 'diagnosis_er'],
+        ['Anticoagulant', '/ˌæn.ti.kəʊˈæɡ.jʊ.lənt/', 'مضاد للتجلط / مميّع للدم', 'pharmacology'],
+        ['Antihistamine', '/ˌæn.tiˈhɪs.tə.miːn/', 'مضاد للهيستامين لعلاج الحساسية', 'pharmacology'],
+        ['Antiseptic', '/ˌæn.tiˈsep.tɪk/', 'مطهّر موضعي لمنع نمو الميكروبات', 'pharmacology'],
+        ['Bronchodilator', '/ˌbrɒŋ.kəʊ.daɪˈleɪ.tər/', 'موسّع للشعب الهوائية', 'pharmacology'],
+        ['Diuretic', '/ˌdaɪ.ʊˈret.ɪk/', 'مدرّ للبول لتخفيف السوائل والضغط', 'pharmacology'],
+        ['Generic Drug', '/dʒəˈner.ɪk drʌɡ/', 'دواء جنيس (بديل مطابق للمادة الفعّالة)', 'pharmacology'],
+        ['Insulin', '/ˈɪn.sjʊ.lɪn/', 'الأنسولين المنظم لمستوى السكر في الدم', 'pharmacology'],
+        ['Intravenous (IV)', '/ˌɪn.trəˈviː.nəs/', 'عن طريق الحقن أو المحلول الوريدي', 'pharmacology'],
+        ['Overdose', '/ˈəʊ.və.dəʊs/', 'جرعة زائدة خطيرة من الدواء', 'pharmacology'],
+        ['Pharmacokinetics', '/ˌfɑː.mə.kəʊ.kɪˈnet.ɪks/', 'حركية الدواء (امتصاصه وتوزيعه وطرحه)', 'pharmacology']
+      ]
+    };
+
+    (function ensureWeeklyQuota15PerDay() {
+      const TARGET_PER_DAY = 15;
+      ['daily', 'eng', 'med'].forEach(cat => {
+        const seeds = WEEKLY_EXTRA_SEEDS[cat] || [];
+        let seedIdx = 0;
+        for (let day = 0; day < 7; day++) {
+          const dayStart = releaseIso(day, 0, 0);
+          const dayEnd = releaseIso(day + 1, 0, 0);
+          const existingCount = lessons.filter(l => {
+            const ts = getLessonReleaseTs(l);
+            return l.category === cat && l.isWeeklyDrop && ts >= dayStart && ts < dayEnd;
+          }).length;
+          const needed = Math.max(0, TARGET_PER_DAY - existingCount);
+          for (let k = 0; k < needed; k++) {
+            const s = seeds[seedIdx % seeds.length];
+            seedIdx++;
+            if (!s) continue;
+            const [term, phonetic, meaning, subCategory] = s;
+            const ts = releaseIso(day, 8, 12 + k);
+            lessons.push({
+              id: `${cat}_d${day}_w${k + 1}`,
+              category: cat,
+              subCategory,
+              term,
+              phonetic,
+              meaning,
+              example: `${term.split('→').pop().trim()} is an important term in today's English Shot lesson.`,
+              exampleAr: `مصطلح مهم ضمن جرعة اليوم (${meaning}).`,
+              isWeeklyDrop: true,
+              publishAt: ts,
+              createdAt: ts
+            });
+          }
+        }
+      });
+      lessons.sort((a, b) => getLessonReleaseTs(b) - getLessonReleaseTs(a));
+    })();
+
+    // =========================================================================
     // Helpers & Theme System
     // =========================================================================
     function escapeHtml(str) {
@@ -3413,6 +4302,7 @@
           ${specialized?.example ? `<p class="en-text border-l-2 ${borderClass} pl-2.5 text-xs text-zinc-300 italic">${makeWordsClickable(specialized.example)}</p>` : ''}
           ${extLinksHtml}
         </div>
+        ${buildRatingWidgetHtml(`dict_${scope}_${lowerKey.replace(/[^a-z0-9\u0600-\u06FF]/g, '_')}`)}
       ` : '';
 
       const meaningsHtml = meanings.map(m => {
@@ -3662,6 +4552,7 @@
               </div>
             ` : ''}
           </div>
+          ${buildRatingWidgetHtml(item.id)}
         </article>
       `;
     }
@@ -4036,10 +4927,10 @@
         quizState.earnedXp += 10;
         addXp(10);
         fb.className = 'rounded-xl p-3 border border-emerald-500/40 bg-emerald-500/10 space-y-1.5';
-        fb.innerHTML = `<p class="text-sm font-extrabold text-emerald-300">✅ إجابة صحيحة! (+10 XP)</p><p class="en-text text-xs text-zinc-200">${escapeHtml(q.target.term)}: ${escapeHtml(q.target.example || '')}</p>`;
+        fb.innerHTML = `<p class="text-sm font-extrabold text-emerald-300">✅ إجابة صحيحة! (+10 XP)</p><p class="en-text text-xs text-zinc-200">${escapeHtml(q.target.term)}: ${escapeHtml(q.target.example || '')}</p>${buildRatingWidgetHtml(q.target.id)}`;
       } else {
         fb.className = 'rounded-xl p-3 border border-red-500/40 bg-red-500/10 space-y-1.5';
-        fb.innerHTML = `<p class="text-sm font-extrabold text-red-300">❌ إجابة خاطئة — الإجابة الصحيحة:</p><p class="text-xs text-white font-bold"><span class="en-text inline text-amber-300">${escapeHtml(q.target.term)}</span> = ${escapeHtml(q.target.meaning)}</p>`;
+        fb.innerHTML = `<p class="text-sm font-extrabold text-red-300">❌ إجابة خاطئة — الإجابة الصحيحة:</p><p class="text-xs text-white font-bold"><span class="en-text inline text-amber-300">${escapeHtml(q.target.term)}</span> = ${escapeHtml(q.target.meaning)}</p>${buildRatingWidgetHtml(q.target.id)}`;
       }
 
       document.getElementById('quizScoreBadge').textContent = `النقاط: ${quizState.score}`;
@@ -4758,7 +5649,10 @@
     // Initialization & Event Listeners
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      updateThemeSwitcherUI(getCurrentTheme());
+
       applyLocalLessonChanges();
+      loadRatingsLocal();
       knownPublishedIds = new Set(getPublishedLessons().map(l => l.id));
       loadLocalProgress(null);
       const xpEl = document.getElementById('xpBadge');
@@ -5175,8 +6069,11 @@
     let authMode = 'login';
     let isGoogleBusy = false;
     let cloudAvailable = false;
-    let cloudDeniedOnce = false;
+    let profileDeniedOnce = false;
+    let publicLessonsDeniedOnce = false;
+    let announcementDeniedOnce = false;
     let leaderboardDeniedOnce = false;
+    let lastCloudErrorCode = '';
     let configCheckDone = false;
     let configCheckInFlight = false;
 
@@ -5189,7 +6086,20 @@
     const announcementDocRef = () => doc(db, 'artifacts', APP_ID, 'public', 'data', 'settings', 'announcement');
     const leaderboardColRef = () => collection(db, 'artifacts', APP_ID, 'public', 'data', 'leaderboard');
     const leaderboardUserDocRef = (uid) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'leaderboard', uid);
+    const ratingsColRef = () => collection(db, 'artifacts', APP_ID, 'public', 'data', 'ratings');
+    const ratingDocRef = (itemId) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'ratings', itemId);
     const userProfileDocRef = (uid) => doc(db, 'artifacts', APP_ID, 'users', uid, 'profile', 'data');
+
+    function recordCloudPermissionError(scope, err) {
+      if (err?.code !== 'permission-denied') return false;
+      lastCloudErrorCode = scope;
+      if (scope === 'profile') profileDeniedOnce = true;
+      else if (scope === 'lessons') publicLessonsDeniedOnce = true;
+      else if (scope === 'announcement') announcementDeniedOnce = true;
+      else if (scope === 'leaderboard') leaderboardDeniedOnce = true;
+      console.warn(`[English Shot Firestore] permission-denied on "${scope}"`, err);
+      return true;
+    }
 
     function validateFirebaseConfigShape(cfg) {
       const issues = [];
@@ -5365,9 +6275,20 @@
         }
       }
       if (syncStatus) {
-        syncStatus.textContent = cloudDeniedOnce
-          ? '💾 محفوظ محلياً (صلاحيات السحابة مقيّدة)'
-          : '☁️ بياناتك محفوظة ومتزامنة';
+        if (profileDeniedOnce) {
+          syncStatus.className = 'text-xs text-amber-300 font-bold';
+          syncStatus.textContent = '💾 محفوظ محلياً — قواعد Firestore تقيّد حسابك (profile)';
+        } else if (publicLessonsDeniedOnce || announcementDeniedOnce || leaderboardDeniedOnce) {
+          const deniedPaths = [];
+          if (leaderboardDeniedOnce) deniedPaths.push('الأوائل');
+          if (publicLessonsDeniedOnce) deniedPaths.push('الدروس');
+          if (announcementDeniedOnce) deniedPaths.push('الإعلانات');
+          syncStatus.className = 'text-xs text-amber-300 font-bold';
+          syncStatus.textContent = `☁️ حسابك متزامن — صلاحية مقيّدة لـ: ${deniedPaths.join('، ')}`;
+        } else {
+          syncStatus.className = 'text-xs text-emerald-400 font-bold';
+          syncStatus.textContent = '☁️ بياناتك محفوظة ومتزامنة';
+        }
       }
       const pXp = document.getElementById('authProfileXp');
       const pFav = document.getElementById('authProfileFav');
@@ -5379,19 +6300,21 @@
 
     async function saveUserProgressCloud() {
       saveLocalProgress(currentUser);
-      if (!cloudAvailable || !currentUser || currentUser.isAnonymous || cloudDeniedOnce) return;
-      try {
-        await setDoc(userProfileDocRef(currentUser.uid), {
-          xp,
-          favIds: Array.from(favIds),
-          masteredIds: Array.from(masteredIds),
-          displayName: currentUser.displayName || currentUser.email?.split('@')[0] || '',
-          email: currentUser.email || '',
-          photoURL: currentUser.photoURL || '',
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-      } catch (err) {
-        if (err?.code === 'permission-denied') cloudDeniedOnce = true;
+      if (!cloudAvailable || !currentUser || currentUser.isAnonymous) return;
+      if (!profileDeniedOnce) {
+        try {
+          await setDoc(userProfileDocRef(currentUser.uid), {
+            xp,
+            favIds: Array.from(favIds),
+            masteredIds: Array.from(masteredIds),
+            displayName: currentUser.displayName || currentUser.email?.split('@')[0] || '',
+            email: currentUser.email || '',
+            photoURL: currentUser.photoURL || '',
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          if (recordCloudPermissionError('profile', err)) updateAuthUI();
+        }
       }
       await saveLeaderboardEntry();
     }
@@ -5411,32 +6334,35 @@
           updatedAt: serverTimestamp()
         }, { merge: true });
       } catch (err) {
-        if (err?.code === 'permission-denied') leaderboardDeniedOnce = true;
+        if (recordCloudPermissionError('leaderboard', err)) updateAuthUI();
       }
     }
 
     async function saveLessonCloud(lesson) {
       saveLocalLessonUpsert(lesson);
-      if (!cloudAvailable || !lesson?.id || cloudDeniedOnce) return;
+      if (!cloudAvailable || !lesson?.id || publicLessonsDeniedOnce) return;
       try {
         await setDoc(doc(lessonsColRef(), lesson.id), { ...lesson, updatedAt: serverTimestamp() }, { merge: true });
       } catch (err) {
-        if (err?.code === 'permission-denied') cloudDeniedOnce = true;
+        if (recordCloudPermissionError('lessons', err)) {
+          updateAuthUI();
+          showToast('⚠️ حُفظ الدرس محلياً — فعّل صلاحية كتابة الأدمن في Firestore Rules');
+        }
       }
     }
 
     async function deleteLessonCloud(lessonId) {
       saveLocalLessonDelete(lessonId);
-      if (!cloudAvailable || !lessonId || cloudDeniedOnce) return;
+      if (!cloudAvailable || !lessonId || publicLessonsDeniedOnce) return;
       try {
         await deleteDoc(doc(lessonsColRef(), lessonId));
       } catch (err) {
-        if (err?.code === 'permission-denied') cloudDeniedOnce = true;
+        if (recordCloudPermissionError('lessons', err)) updateAuthUI();
       }
     }
 
     async function saveAnnouncementCloud(annObj) {
-      if (!cloudAvailable || cloudDeniedOnce) return;
+      if (!cloudAvailable || announcementDeniedOnce) return;
       try {
         if (!annObj) {
           await deleteDoc(announcementDocRef());
@@ -5444,7 +6370,20 @@
           await setDoc(announcementDocRef(), { ...annObj, updatedAt: serverTimestamp() }, { merge: true });
         }
       } catch (err) {
-        if (err?.code === 'permission-denied') cloudDeniedOnce = true;
+        if (recordCloudPermissionError('announcement', err)) updateAuthUI();
+      }
+    }
+
+    async function saveRatingCloud(itemId, likes, dislikes) {
+      if (!cloudAvailable || !itemId) return;
+      try {
+        await setDoc(ratingDocRef(itemId), {
+          likes: Number(likes) || 0,
+          dislikes: Number(dislikes) || 0,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        // Keep local vote if Firestore rules are not updated yet
       }
     }
 
@@ -5457,7 +6396,7 @@
         const snap = await getDocs(leaderboardColRef());
         cloudLeaderboardEntries = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
       } catch (err) {
-        if (err?.code === 'permission-denied') leaderboardDeniedOnce = true;
+        if (recordCloudPermissionError('leaderboard', err)) updateAuthUI();
       }
       renderLeaderboard();
     }
@@ -5493,58 +6432,49 @@
 
       try {
         unsubLessons = onSnapshot(lessonsColRef(), (snap) => {
+          publicLessonsDeniedOnce = false;
           applyCloudLessonsSnapshot(snap);
         }, (err) => {
-          if (err?.code === 'permission-denied') cloudDeniedOnce = true;
+          if (recordCloudPermissionError('lessons', err)) updateAuthUI();
         });
       } catch (e) { /* Ignore */ }
 
       try {
         unsubAnnouncement = onSnapshot(announcementDocRef(), (snap) => {
+          announcementDeniedOnce = false;
           if (!snap.exists()) return;
           const data = snap.data();
           if (data && typeof data === 'object') {
             saveAnnouncement(data, false);
             renderAnnouncementBanner();
           }
-        }, () => { /* Ignore */ });
+        }, (err) => {
+          if (recordCloudPermissionError('announcement', err)) updateAuthUI();
+        });
       } catch (e) { /* Ignore */ }
 
       try {
         unsubLeaderboard = onSnapshot(leaderboardColRef(), (snap) => {
+          leaderboardDeniedOnce = false;
           cloudLeaderboardEntries = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
           if (currentTab === 'leaderboard') renderLeaderboard();
         }, (err) => {
-          if (err?.code === 'permission-denied') leaderboardDeniedOnce = true;
+          if (recordCloudPermissionError('leaderboard', err)) updateAuthUI();
         });
       } catch (e) { /* Ignore */ }
-    }
 
-    function subscribeUserProfile(uid) {
-      if (unsubUserProfile) { unsubUserProfile(); unsubUserProfile = null; }
-      if (!uid) return;
       try {
-        unsubUserProfile = onSnapshot(userProfileDocRef(uid), (snap) => {
-          if (!snap.exists()) {
-            saveUserProgressCloud();
-            return;
-          }
-          const data = snap.data() || {};
-          if (typeof data.xp === 'number' && data.xp > xp) xp = data.xp;
-          if (Array.isArray(data.favIds)) data.favIds.forEach(id => favIds.add(id));
-          if (Array.isArray(data.masteredIds)) data.masteredIds.forEach(id => masteredIds.add(id));
-          saveLocalProgress(currentUser);
-          const badge = document.getElementById('xpBadge');
-          if (badge) badge.textContent = `⚡ ${xp} XP`;
-          updateStatsUI();
-          updateAuthUI();
-          renderLessons();
-          if (currentTab === 'flashcards') renderFlashcard();
-          if (currentTab === 'leaderboard') renderLeaderboard();
-        }, (err) => {
-          if (err?.code === 'permission-denied') cloudDeniedOnce = true;
-          updateAuthUI();
-        });
+        onSnapshot(ratingsColRef(), (snap) => {
+          snap.docs.forEach(d => {
+            const data = d.data() || {};
+            lessonRatings[d.id] = {
+              likes: Math.max(0, Number(data.likes) || 0),
+              dislikes: Math.max(0, Number(data.dislikes) || 0)
+            };
+            refreshRatingWidgetsFor(d.id);
+          });
+          saveRatingsLocal();
+        }, () => { /* Keep local ratings on permission errors */ });
       } catch (e) { /* Ignore */ }
     }
 
@@ -5587,23 +6517,29 @@
 
       if (unsubUserProfile) { unsubUserProfile(); unsubUserProfile = null; }
 
+      // Single reference avoids redeclaring the XP badge across branches
+      const xpBadge = document.getElementById('xpBadge');
+
       if (!currentUser || currentUser.isAnonymous) {
         loadLocalProgress(null, { resetIfMissing: true });
-        const badge = document.getElementById('xpBadge');
-        if (badge) badge.textContent = `⚡ ${xp} XP`;
+        if (xpBadge) xpBadge.textContent = `⚡ ${xp} XP`;
         updateStatsUI();
         renderLessons();
         renderLeaderboard();
         return;
       }
 
-      // Reset prior unauthenticated permission flags when a real user signs in
-      cloudDeniedOnce = false;
+      // Reset permission flags & re-subscribe public/user listeners after sign-in
+      profileDeniedOnce = false;
+      publicLessonsDeniedOnce = false;
+      announcementDeniedOnce = false;
       leaderboardDeniedOnce = false;
+      lastCloudErrorCode = '';
       loadLocalProgress(currentUser);
-      const badge = document.getElementById('xpBadge');
-      if (badge) badge.textContent = `⚡ ${xp} XP`;
+      if (xpBadge) xpBadge.textContent = `⚡ ${xp} XP`;
       updateStatsUI();
+      updateAuthUI();
+      subscribePublicListeners();
       subscribeUserProfile(currentUser.uid);
       saveLeaderboardEntry();
     });
@@ -5615,6 +6551,7 @@
     window.__esCloud.saveLesson = saveLessonCloud;
     window.__esCloud.deleteLesson = deleteLessonCloud;
     window.__esCloud.saveAnnouncement = saveAnnouncementCloud;
+    window.__esCloud.saveRating = saveRatingCloud;
     window.__esCloud.refreshLeaderboard = refreshLeaderboardOnce;
 
     // Auth Modal & Google Login Controls
